@@ -375,7 +375,6 @@
 
 <main class="app-grid">
   <section class="editor-col">
-    <!-- CLEANLY SEPARATED TABS: Knowledge vs Formatting vs Beats vs Links/SEO vs Saved -->
     <nav class="tab-bar" id="tabNav">
       <button type="button" class="tab-btn active" data-tab="knowledge">1. Book &amp; 10 Scripts</button>
       <button type="button" class="tab-btn" data-tab="format">2. Video Format</button>
@@ -384,7 +383,7 @@
       <button type="button" class="tab-btn" data-tab="saved">Saved</button>
     </nav>
 
-    <!-- TAB 1: KNOWLEDGE & 10 SCRIPT OPTIONS (ZERO VISUAL FORMATTING CLUTTER) -->
+    <!-- TAB 1: KNOWLEDGE & 10 SCRIPT OPTIONS -->
     <div id="panel_knowledge" class="tab-panel active">
       <div class="card knowledge-card">
         <div class="card-title">
@@ -460,7 +459,6 @@
         <div id="genStatus" class="status-line"></div>
       </div>
 
-      <!-- 10 SCRIPT OPTIONS PICKER -->
       <div class="card knowledge-card" id="opt10Card">
         <div class="card-title">
           <span>10 Script Options from This Book <span id="opt10BatchPill" class="section-tag">Batch 1</span></span>
@@ -472,7 +470,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: FORMATTING & VISUALS (SEPARATED FROM KNOWLEDGE) -->
+    <!-- TAB 2: FORMATTING & VISUALS -->
     <div id="panel_format" class="tab-panel">
       <div class="card format-card">
         <div class="card-title">
@@ -711,7 +709,6 @@
 
       <button type="button" id="renderAudioBtn" class="secondary-btn" style="margin-bottom:7px;">1. Synthesize Gemini TTS Audio</button>
 
-      <!-- EXPLICIT WITH AUDIO / WITHOUT AUDIO EXPORT BUTTONS -->
       <div class="btn-row-eq">
         <button type="button" id="exportWithAudioBtn" class="primary-btn" style="background:linear-gradient(135deg,#22c55e,#10b981);box-shadow:0 4px 0 #15803d;font-size:0.8rem;padding:11px 8px;">🎬 Export WITH Audio</button>
         <button type="button" id="exportNoAudioBtn" class="primary-btn" style="background:linear-gradient(135deg,#60a5fa,#3b82f6);box-shadow:0 4px 0 #1d4ed8;font-size:0.8rem;padding:11px 8px;">🔇 Export NO Audio</button>
@@ -1439,7 +1436,7 @@
   function idbGetAll(store) { return idbOpen().then(function (db) { if (!db) return []; return new Promise(function (res) { try { var tx = db.transaction(store, 'readonly'); var rq = tx.objectStore(store).getAll(); rq.onsuccess = function () { res(Array.isArray(rq.result) ? rq.result : []); }; rq.onerror = function () { res([]); }; } catch (e) { res([]); } }); }); }
   function idbDelete(store, key) { return idbOpen().then(function (db) { if (!db) return false; return new Promise(function (res) { try { var tx = db.transaction(store, 'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; } catch (e) { res(false); } }); }); }
 
-  // --- Gemini Structured JSON Caller (All-Options Retry, Supports 10-Script Batch) ---
+  // --- Gemini Structured JSON Caller ---
   function stripMarkdownFences(raw) {
     var s = String(raw || '').trim();
     if (s.toLowerCase().indexOf(FENCE + 'json') === 0) s = s.slice(7).trim();
@@ -1873,117 +1870,130 @@
     };
   }
 
-  // --- Pure-JS WebM EBML Duration Header Patcher (Fixes Chrome/Android ~3s duration bug) ---
-  function readEbmlVint(u8, pos) {
+  // --- Spec-Compliant WebM EBML Duration Patcher (Fixes ~3s duration in Gallery/Players) ---
+  function ebmlReadVint(u8, pos, keepMarker) {
     if (pos >= u8.length) return null;
     var first = u8[pos], mask = 0x80, len = 1;
     while (len <= 8 && (first & mask) === 0) { mask >>= 1; len++; }
     if (len > 8 || pos + len > u8.length) return null;
-    var val = first & (mask - 1), idVal = first;
+    var val = keepMarker ? first : (first & (mask - 1));
+    var isUnknown = !keepMarker && (first === (mask | (mask - 1)));
     for (var i = 1; i < len; i++) {
-      val = val * 256 + u8[pos + i];
-      idVal = idVal * 256 + u8[pos + i];
+      var b = u8[pos + i];
+      val = val * 256 + b;
+      if (b !== 0xFF) isUnknown = false;
     }
-    return { len: len, val: val, id: idVal };
+    if (isUnknown) val = -1;
+    return { len: len, val: val };
   }
 
-  function writeEbmlFloat64BE(arr, pos, num) {
-    var dv = new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
-    dv.setFloat64(pos, num, false);
+  function ebmlEncodeVintSize(size, width) {
+    var out = new Uint8Array(width);
+    var v = size;
+    for (var i = width - 1; i >= 0; i--) {
+      out[i] = v & 0xFF;
+      v = Math.floor(v / 256);
+    }
+    out[0] |= (0x80 >> (width - 1));
+    return out;
   }
 
   async function fixWebmDuration(blob, durationMs) {
-    if (!blob || !durationMs || durationMs <= 0) return blob;
+    if (!blob || !isFinite(durationMs) || durationMs <= 0) return blob;
     try {
       var buf = await blob.arrayBuffer();
       var u8 = new Uint8Array(buf);
-      if (u8.length < 32 || u8[0] !== 0x1A || u8[1] !== 0x45 || u8[2] !== 0xDF || u8[3] !== 0xA3) return blob;
+      if (u8.length < 40 || u8[0] !== 0x1A || u8[1] !== 0x45 || u8[2] !== 0xDF || u8[3] !== 0xA3) return blob;
 
-      // Scan first 64 KB for Segment Info (0x1549A966) and TimecodeScale (0x2AD7B1) / Duration (0x4489)
-      var scanLimit = Math.min(u8.length - 12, 65536);
-      var infoStart = -1, infoEnd = -1, timecodeScale = 1000000;
+      var ebmlSz = ebmlReadVint(u8, 4, false);
+      if (!ebmlSz || ebmlSz.val < 0) return blob;
+      var segIdPos = 4 + ebmlSz.len + ebmlSz.val;
+      var segId = ebmlReadVint(u8, segIdPos, true);
+      if (!segId || segId.val !== 0x18538067) return blob;
+      var segSz = ebmlReadVint(u8, segIdPos + segId.len, false);
+      if (!segSz) return blob;
+      var segDataPos = segIdPos + segId.len + segSz.len;
 
-      for (var i = 4; i < scanLimit; i++) {
-        if (u8[i] === 0x15 && u8[i + 1] === 0x49 && u8[i + 2] === 0xA9 && u8[i + 3] === 0x66) {
-          var sz = readEbmlVint(u8, i + 4);
-          if (sz && sz.val > 0 && sz.val < 65536) {
-            infoStart = i + 4 + sz.len;
-            infoEnd = Math.min(u8.length, infoStart + sz.val);
-            break;
-          }
-        }
-      }
-      if (infoStart === -1) return blob;
-
-      // Find TimecodeScale and existing Duration inside Segment Info
-      var p = infoStart, durPos = -1, durSize = 0;
-      while (p + 2 < infoEnd) {
-        if (u8[p] === 0x2A && u8[p + 1] === 0xD7 && u8[p + 2] === 0xB1) {
-          var tsSz = readEbmlVint(u8, p + 3);
-          if (tsSz && p + 3 + tsSz.len + tsSz.val <= infoEnd) {
-            var tv = 0;
-            for (var k = 0; k < tsSz.val; k++) tv = tv * 256 + u8[p + 3 + tsSz.len + k];
-            if (tv > 0) timecodeScale = tv;
-            p += 3 + tsSz.len + tsSz.val; continue;
-          }
-        }
-        if (u8[p] === 0x44 && u8[p + 1] === 0x89) {
-          var dSz = readEbmlVint(u8, p + 2);
-          if (dSz && (dSz.val === 4 || dSz.val === 8) && p + 2 + dSz.len + dSz.val <= infoEnd) {
-            durPos = p + 2 + dSz.len; durSize = dSz.val;
-            break;
-          }
-        }
-        // Skip unknown element safely
-        var elId = readEbmlVint(u8, p);
+      var pos = segDataPos, limit = Math.min(u8.length - 4, segDataPos + 131072);
+      var infoIdPos = -1, infoSzPos = -1, infoSzLen = 0, infoDataPos = -1, infoDataEnd = -1;
+      while (pos < limit) {
+        var elId = ebmlReadVint(u8, pos, true);
         if (!elId) break;
-        var elSz = readEbmlVint(u8, p + elId.len);
+        var elSz = ebmlReadVint(u8, pos + elId.len, false);
         if (!elSz) break;
-        p += elId.len + elSz.len + elSz.val;
+        if (elId.val === 0x1549A966 && elSz.val > 0) {
+          infoIdPos = pos;
+          infoSzPos = pos + elId.len;
+          infoSzLen = elSz.len;
+          infoDataPos = infoSzPos + infoSzLen;
+          infoDataEnd = Math.min(u8.length, infoDataPos + elSz.val);
+          break;
+        }
+        if (elSz.val < 0) break;
+        pos += elId.len + elSz.len + elSz.val;
+      }
+      if (infoIdPos === -1) return blob;
+
+      var p = infoDataPos, timecodeScale = 1000000;
+      var hasTimecodeScale = false, durValPos = -1, durValSize = 0;
+      while (p < infoDataEnd) {
+        var cid = ebmlReadVint(u8, p, true);
+        if (!cid) break;
+        var csz = ebmlReadVint(u8, p + cid.len, false);
+        if (!csz || csz.val < 0) break;
+        var cData = p + cid.len + csz.len;
+        if (cid.val === 0x2AD7B1 && csz.val > 0 && csz.val <= 8) {
+          var tv = 0;
+          for (var k = 0; k < csz.val; k++) tv = tv * 256 + u8[cData + k];
+          if (tv > 0) { timecodeScale = tv; hasTimecodeScale = true; }
+        } else if (cid.val === 0x4489 && (csz.val === 4 || csz.val === 8)) {
+          durValPos = cData;
+          durValSize = csz.val;
+        }
+        p = cData + csz.val;
       }
 
       var durInUnits = durationMs * (1000000 / timecodeScale);
-      if (durPos !== -1) {
+
+      if (durValPos !== -1) {
         var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
-        if (durSize === 8) dv.setFloat64(durPos, durInUnits, false);
-        else dv.setFloat32(durPos, durInUnits, false);
+        if (durValSize === 8) dv.setFloat64(durValPos, durInUnits, false);
+        else dv.setFloat32(durValPos, durInUnits, false);
         return new Blob([u8], { type: blob.type || 'video/webm' });
       }
 
-      // If no Duration element existed, splice an 8-byte Duration (0x44 0x89 0x88 <float64>) right into Segment Info
+      var extras = [];
+      if (!hasTimecodeScale) {
+        extras.push(new Uint8Array([0x2A, 0xD7, 0xB1, 0x83, 0x0F, 0x42, 0x40]));
+      }
       var durElem = new Uint8Array(11);
       durElem[0] = 0x44; durElem[1] = 0x89; durElem[2] = 0x88;
-      writeEbmlFloat64BE(durElem, 3, durInUnits);
+      new DataView(durElem.buffer).setFloat64(3, durInUnits, false);
+      extras.push(durElem);
 
-      var infoHeaderPos = infoStart;
-      var back = 1;
-      while (back <= 8 && infoStart - back - 4 >= 0) {
-        var chk = infoStart - back - 4;
-        if (u8[chk] === 0x15 && u8[chk + 1] === 0x49 && u8[chk + 2] === 0xA9 && u8[chk + 3] === 0x66) {
-          infoHeaderPos = chk + 4; break;
-        }
-        back++;
-      }
-      var oldSzLen = infoStart - infoHeaderPos;
-      var oldInfoPayloadLen = infoEnd - infoStart;
-      var newInfoPayloadLen = oldInfoPayloadLen + durElem.length;
-      var canGrowInPlace = (oldSzLen === 1 && newInfoPayloadLen < 127) || (oldSzLen === 2 && newInfoPayloadLen < 16383) || (oldSzLen === 4 && newInfoPayloadLen < 268435455);
-      if (!canGrowInPlace) return blob;
+      var extraLen = extras.reduce(function (a, b) { return a + b.length; }, 0);
+      var oldInfoLen = infoDataEnd - infoDataPos;
+      var newInfoLen = oldInfoLen + extraLen;
+      var newSzWidth = newInfoLen < 127 ? 1 : (newInfoLen < 16383 ? 2 : 4);
+      var encodedNewSz = ebmlEncodeVintSize(newInfoLen, Math.max(infoSzLen, newSzWidth));
+      var sizeDelta = encodedNewSz.length - infoSzLen;
+      var totalDelta = sizeDelta + extraLen;
 
-      var patched = new Uint8Array(u8.length + durElem.length);
-      patched.set(u8.subarray(0, infoEnd), 0);
-      patched.set(durElem, infoEnd);
-      patched.set(u8.subarray(infoEnd), infoEnd + durElem.length);
-      // Update Segment Info size
-      if (oldSzLen === 1) patched[infoHeaderPos] = 0x80 | newInfoPayloadLen;
-      else if (oldSzLen === 2) { patched[infoHeaderPos] = 0x40 | (newInfoPayloadLen >> 8); patched[infoHeaderPos + 1] = newInfoPayloadLen & 0xFF; }
-      else if (oldSzLen === 4) {
-        patched[infoHeaderPos] = 0x10 | ((newInfoPayloadLen >> 24) & 0x0F);
-        patched[infoHeaderPos + 1] = (newInfoPayloadLen >> 16) & 0xFF;
-        patched[infoHeaderPos + 2] = (newInfoPayloadLen >> 8) & 0xFF;
-        patched[infoHeaderPos + 3] = newInfoPayloadLen & 0xFF;
+      var out = new Uint8Array(u8.length + totalDelta);
+      out.set(u8.subarray(0, infoSzPos), 0);
+      out.set(encodedNewSz, infoSzPos);
+      out.set(u8.subarray(infoDataPos, infoDataEnd), infoSzPos + encodedNewSz.length);
+      var wPos = infoSzPos + encodedNewSz.length + oldInfoLen;
+      extras.forEach(function (ex) { out.set(ex, wPos); wPos += ex.length; });
+      out.set(u8.subarray(infoDataEnd), wPos);
+
+      if (segSz.val > 0) {
+        var newSegVal = segSz.val + totalDelta;
+        var newSegSzBytes = ebmlEncodeVintSize(newSegVal, segSz.len);
+        out.set(newSegSzBytes, segIdPos + segId.len);
       }
-      return new Blob([patched], { type: blob.type || 'video/webm' });
+
+      return new Blob([out], { type: blob.type || 'video/webm' });
     } catch (e) {
       return blob;
     }
@@ -2346,7 +2356,7 @@
     ctx.restore();
   }
 
-  // --- Playback & Dual Video Export (WITH Audio vs. NO Audio + WebM Duration Fix) ---
+  // --- Playback & Dual Video Export (WITH Audio vs. NO Audio + Fixed Self-Cancel & WebM Duration) ---
   function pickSupportedVideoMime(includeAudio) {
     if (typeof MediaRecorder === 'undefined') return null;
     var list = includeAudio ? [
@@ -2382,7 +2392,8 @@
   }
 
   function startPlayback(fromSec, onComplete, extraDest, muteAllAudio) {
-    stopPlayback(Boolean(extraDest));
+    // Keep recorder alive for BOTH WITH Audio (extraDest set) and NO Audio (isRecording = true)
+    stopPlayback(Boolean(extraDest) || isRecording);
     if (!timeline) timeline = buildTimedPreviewTimeline(currentProject);
     if (!timeline) return;
     var ctx = muteAllAudio ? null : ensureAudioCtx();
@@ -2498,7 +2509,8 @@
     try { recorder = new MediaRecorder(stream, opts); } catch (e) { recorder = new MediaRecorder(stream); }
 
     var chunks = [], recStartWallMs = performance.now();
-    activeRecorder = recorder; isRecording = true;
+    activeRecorder = recorder;
+    isRecording = true;
     $('exportWithAudioBtn').disabled = true; $('exportNoAudioBtn').disabled = true; $('renderAudioBtn').disabled = true;
     $('exportProgBar').style.display = 'block'; $('exportProgFill').style.width = '0%';
     $('exportStatus').textContent = 'Recording ' + currentAspect + (withAudio ? ' (WITH Audio)' : ' (NO Audio)') + ' — keep tab open...';
@@ -2511,7 +2523,9 @@
       $('exportStatus').textContent = 'Recording failed on this browser.';
     };
     recorder.onstop = async function () {
-      var actualDurMs = Math.max(500, Math.round(performance.now() - recStartWallMs));
+      var wallMs = Math.round(performance.now() - recStartWallMs);
+      var tlMs = (timeline && timeline.totalDur) ? Math.round((timeline.totalDur / currentSpeed) * 1000) : wallMs;
+      var actualDurMs = Math.max(500, Math.max(wallMs, tlMs));
       if (keepAliveOsc) { try { keepAliveOsc.stop(); keepAliveOsc.disconnect(); } catch (e) {} keepAliveOsc = null; }
       stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
       isRecording = false; activeRecorder = null; activeRecordDest = null;
@@ -2522,7 +2536,7 @@
       var outExt = outType.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
       var blob = new Blob(chunks, { type: outType });
       if (outExt === 'webm') {
-        $('exportStatus').textContent = 'Patching WebM duration metadata (' + (actualDurMs / 1000).toFixed(1) + 's)...';
+        $('exportStatus').textContent = 'Patching WebM duration (' + (actualDurMs / 1000).toFixed(1) + 's)...';
         blob = await fixWebmDuration(blob, actualDurMs);
       }
       var fname = slugKey((currentProject && currentProject.headline) || 'short') + '_' + currentAspect.replace(':', 'x') + (withAudio ? '' : '_silent') + '.' + outExt;
@@ -2534,7 +2548,7 @@
     };
 
     renderStudioFrame(0, true);
-    recorder.start(250);
+    recorder.start(500);
     recStartWallMs = performance.now();
     startPlayback(0, function () {
       setTimeout(function () {
@@ -2542,7 +2556,7 @@
           try { activeRecorder.requestData(); } catch (e) {}
           activeRecorder.stop();
         }
-      }, 300);
+      }, 350);
     }, recordDest, !withAudio);
   }
 
@@ -2666,7 +2680,6 @@
     var cfg = MODES[modeKey];
     renderModeGrid();
     $('kavyaSubtypeWrap').style.display = modeKey === 'kavya' ? 'block' : 'none';
-    // Keep existing book script intact — only switch visual mode & suggest matching palette
     if (currentProject) currentProject.mode = modeKey;
     currentPalId = cfg.defaultPal || currentPalId;
     if ($('voicePairSelect')) $('voicePairSelect').value = cfg.defaultVoice || $('voicePairSelect').value;
@@ -2791,7 +2804,7 @@
     loadProject(deepClone(scriptOptions10[idx]), false);
   });
 
-  // Formatting Tab Events (all mark video dirty + provide explicit Refresh Formatting)
+  // Formatting Tab Events
   $('modeCatBar').addEventListener('click', function (e) {
     var b = e.target.closest('[data-mcat]'); if (!b) return;
     currentModeCat = b.getAttribute('data-mcat');
