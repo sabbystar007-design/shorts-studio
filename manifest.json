@@ -1,0 +1,8 @@
+{
+  "name": "SUAESTHETIC Shorts Studio",
+  "short_name": "ShortsStudio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090c14",
+  "theme_color": "#090c14"
+}
