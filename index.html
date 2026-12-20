@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Shorts Studio — 9:16 Viral Video &amp; TTS Engine</title>
+  <meta name="theme-color" content="#090c14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <script>
+    window.__SHORTS_OK = false;
+    (function () {
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        var m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.json'; document.head.appendChild(m);
+      }
+    })();
+    function __ssShowErr(msg) {
+      var b = document.getElementById('bootError');
+      if (!b) {
+        b = document.createElement('div'); b.id = 'bootError';
+        b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#7f1d1d;color:#fef2f2;padding:10px 14px;font:600 12px/1.45 sans-serif;border-bottom:1px solid #f87171;word-break:break-word;';
+        (document.body || document.documentElement).appendChild(b);
+      }
+      b.textContent = 'Shorts Studio Error: ' + msg;
+    }
+    window.addEventListener('error', function (e) { __ssShowErr((e.message || 'Script error') + (e.lineno ? ' (line ' + e.lineno + ')' : '')); });
+    window.addEventListener('unhandledrejection', function (e) { var r = e.reason; __ssShowErr((r && r.message) ? r.message : String(r || 'Promise error')); });
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        if (!window.__SHORTS_OK) __ssShowErr('App script did not finish loading. Make sure Parts 1, 2, and 3 are all pasted through </html>.');
+      }, 900);
+    });
+  </script>
+  <style>
+    :root {
+      --bg: #090c14;
+      --bg-elev: #0f1421;
+      --surface: #141b2c;
+      --surface-hi: #1c253b;
+      --inset: #0b101b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-dim: #cbd5e1;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --glow: rgba(56, 189, 248, 0.2);
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #fb7185;
+      --ui-font: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --disp-font: "Outfit", "Plus Jakarta Sans", sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--ui-font);
+      color: var(--text);
+      background: radial-gradient(ellipse 75% 40% at 50% -10%, var(--glow), transparent 65%), var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
+
+    button, select, .mode-card, .pal-btn, .preset-chip, .tab-btn { cursor: pointer; font-family: inherit; touch-action: manipulation; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11, 16, 27, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hi);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      display: flex; align-items: center; justify-content: center; color: #06101b; font-weight: 900;
+      box-shadow: 0 5px 14px -4px var(--glow);
+    }
+    .brand-title { font-family: var(--disp-font); font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 0.61rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+
+    .pill-btn {
+      background: var(--surface); border: 1px solid var(--border-hi); color: var(--text);
+      padding: 7px 11px; border-radius: 11px; font-size: 0.74rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .pill-btn:hover { background: var(--surface-hi); border-color: var(--accent); }
+    .pill-btn.active { background: var(--glow); border-color: var(--accent); color: var(--accent); }
+    .pill-btn.small { padding: 5px 9px; font-size: 0.68rem; border-radius: 9px; }
+
+    .origin-alert {
+      display: none; align-items: flex-start; gap: 9px; margin: 10px 14px 0;
+      background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a; border-radius: 13px; padding: 10px 12px; font-size: 0.74rem; line-height: 1.45;
+    }
+    .origin-alert button { margin-left: auto; background: #f59e0b; color: #090c14; border: none; border-radius: 8px; padding: 5px 9px; font-size: 0.68rem; font-weight: 800; flex-shrink: 0; }
+
+    .app-grid {
+      max-width: 1260px; margin: 0 auto; padding: 14px 14px 80px;
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    @media (min-width: 960px) {
+      .app-grid { grid-template-columns: minmax(0, 1.25fr) 390px; align-items: start; padding: 18px 22px 60px; gap: 22px; }
+      .preview-col { position: sticky; top: 72px; }
+      .mob-jump-preview { display: none !important; }
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: var(--inset); border: 1px solid var(--border); padding: 5px; border-radius: 14px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted); padding: 9px 6px; border-radius: 10px;
+      font-size: 0.76rem; font-weight: 700; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: var(--surface-hi); color: var(--accent); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border-hi); border-radius: 18px;
+      padding: 15px; margin-bottom: 13px;
+    }
+    .card-title { font-family: var(--disp-font); font-size: 0.96rem; font-weight: 800; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 11px; line-height: 1.4; }
+    .lbl { display: block; font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 5px; }
+
+    /* Mode Selector */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 600px) { .mode-grid { grid-template-columns: repeat(3, 1fr); } }
+    .mode-card {
+      background: var(--inset); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px 10px 9px; text-align: left; transition: all 0.16s ease;
+    }
+    .mode-card:hover { border-color: var(--m-col, var(--accent)); background: var(--bg-elev); }
+    .mode-card.active { background: var(--surface-hi); border-color: var(--m-col, var(--accent)); box-shadow: 0 0 0 1px var(--m-col, var(--accent)); }
+    .mode-head { display: flex; align-items: center; gap: 6px; font-family: var(--disp-font); font-size: 0.86rem; font-weight: 800; color: var(--text); }
+    .mode-card.active .mode-head { color: var(--m-col, var(--accent)); }
+    .mode-desc { font-size: 0.66rem; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 10px; }
+    @media (min-width: 540px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 10px; }
+    @media (min-width: 580px) { .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%; background: var(--inset); border: 1px solid var(--border-hi); color: var(--text);
+      padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; font-family: var(--ui-font); outline: none;
+    }
+    textarea { resize: vertical; min-height: 62px; line-height: 1.45; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 10px; }
+    .preset-chip {
+      background: var(--inset); border: 1px solid var(--border-hi); color: var(--text-dim);
+      padding: 5px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+    }
+    .preset-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    @media (min-width: 600px) { .pal-grid { grid-template-columns: repeat(6, 1fr); } }
+    .pal-btn {
+      background: var(--inset); border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 7px 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-dim); font-size: 0.64rem; font-weight: 700;
+    }
+    .pal-btn.active { border-color: var(--accent); color: var(--text); background: var(--surface-hi); }
+    .pal-swatch { width: 100%; height: 18px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); }
+
+    .toggle-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+
+    .primary-btn {
+      width: 100%; border: none; border-radius: 13px; padding: 12px 16px;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9); color: #05101a;
+      font-family: var(--disp-font); font-size: 0.92rem; font-weight: 800;
+      box-shadow: 0 4px 0 var(--accent-dark); transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .primary-btn:hover { filter: brightness(1.07); }
+    .primary-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark); }
+    .primary-btn:disabled { opacity: 0.55; }
+
+    .secondary-btn {
+      width: 100%; border: 1px solid var(--border-hi); border-radius: 13px; padding: 10px 14px;
+      background: var(--bg-elev); color: var(--accent); font-family: var(--disp-font); font-size: 0.84rem; font-weight: 800;
+    }
+    .secondary-btn:hover { background: var(--surface-hi); border-color: var(--accent); }
+    .secondary-btn:disabled { opacity: 0.5; }
+
+    .btn-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 12px; }
+    .status-line { font-size: 0.74rem; color: var(--accent); font-weight: 600; margin-top: 9px; min-height: 16px; line-height: 1.45; }
+
+    /* Beat Editor */
+    .beat-card {
+      background: var(--inset); border: 1px solid var(--border-hi); border-left: 4px solid var(--b-col, var(--accent));
+      border-radius: 14px; padding: 11px; margin-bottom: 10px;
+    }
+    .beat-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .beat-badge { font-family: var(--mono); font-size: 0.65rem; font-weight: 700; color: var(--b-col, var(--accent)); text-transform: uppercase; }
+    .beat-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+    @media (min-width: 540px) { .beat-meta-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+    /* SEO Boxes */
+    .seo-block { background: var(--inset); border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; margin-bottom: 9px; }
+    .seo-block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .seo-val { font-size: 0.81rem; color: var(--text-dim); line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; }
+
+    /* Saved List */
+    .saved-item {
+      background: var(--inset); border: 1px solid var(--border-hi); border-radius: 13px; padding: 11px; margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+    }
+    .saved-meta { min-width: 0; flex: 1; }
+    .saved-title { font-family: var(--disp-font); font-size: 0.9rem; font-weight: 800; overflow-wrap: break-word; }
+    .saved-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    /* 9:16 Live Preview Column */
+    .preview-card { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 20px; padding: 14px; }
+    .stage-wrap {
+      position: relative; width: 100%; max-width: 300px; aspect-ratio: 9 / 16;
+      margin: 0 auto 12px; border-radius: 18px; overflow: hidden;
+      background: #04060b; border: 2px solid var(--border-hi);
+      box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.75);
+    }
+    #studioCanvas { display: block; width: 100%; height: 100%; }
+    .safe-badge {
+      position: absolute; top: 8px; left: 8px; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; background: rgba(0, 0, 0, 0.65); color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.45);
+      padding: 2px 6px; border-radius: 6px; pointer-events: none; display: none;
+    }
+    .stage-wrap.show-safe .safe-badge { display: inline-block; }
+
+    .transport-row { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+    .scrub-row { display: flex; align-items: center; gap: 7px; margin-bottom: 11px; font-family: var(--mono); font-size: 0.67rem; color: var(--muted); }
+    .scrub-row input[type="range"] { flex: 1; accent-color: var(--accent); padding: 0; border: none; background: transparent; height: 6px; }
+
+    .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+    .prog-track { width: 100%; height: 7px; background: var(--inset); border-radius: 99px; overflow: hidden; margin-top: 8px; display: none; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); transition: width 0.12s linear; }
+
+    /* Modal & Toast */
+    .modal { position: fixed; inset: 0; z-index: 120; background: rgba(5, 8, 15, 0.84); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 20px; padding: 20px; width: 100%; max-width: 440px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65); }
+    .modal-box h3 { font-family: var(--disp-font); margin-bottom: 8px; font-size: 1.12rem; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(18px);
+      background: var(--text); color: #090c14; padding: 9px 17px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 480px) {
+      .btn-row { grid-template-columns: 1fr; }
+      .mode-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<video id="brollVideo" playsinline muted loop crossorigin="anonymous" style="display:none;"></video>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </div>
+    <div>
+      <div class="brand-title">Shorts Studio</div>
+      <div class="brand-sub" id="brandSubtitle">SUAESTHETIC • 9:16 Video Engine</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="mobJumpPreviewBtn" class="pill-btn small mob-jump-preview">↓ Preview</button>
+    <button type="button" id="keyBtn" class="pill-btn small">API Key</button>
+  </div>
+</header>
+
+<div id="originAlert" class="origin-alert"></div>
+
+<main class="app-grid">
+  <!-- LEFT: Controls / Beats / SEO / Saved -->
+  <section class="editor-col">
+    <nav class="tab-bar" id="tabNav">
+      <button type="button" class="tab-btn active" data-tab="create">Create</button>
+      <button type="button" class="tab-btn" data-tab="beats">Beats (<span id="beatCountTab">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="seo">SEO &amp; Veo</button>
+      <button type="button" class="tab-btn" data-tab="saved">Saved</button>
+    </nav>
+
+    <!-- TAB 1: CREATE -->
+    <div id="panel_create" class="tab-panel active">
+      <div class="card">
+        <div class="card-title"><span>1. Choose Viral Template</span></div>
+        <div class="card-sub">Every script skips slow intros, breaks into short punchy beats, and ends with a comment hook or seamless loop.</div>
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-card active" data-mode="debate" style="--m-col:#38bdf8;">
+            <div class="mode-head">⚔️ ClashCut</div>
+            <div class="mode-desc">Dual-voice Book vs. Book split-screen arena</div>
+          </button>
+          <button type="button" class="mode-card" data-mode="story" style="--m-col:#f59e0b;">
+            <div class="mode-head">♟️ LawDrop</div>
+            <div class="mode-desc">Dark psychology &amp; power cold-open micro-story</div>
+          </button>
+          <button type="button" class="mode-card" data-mode="quiz" style="--m-col:#22c55e;">
+            <div class="mode-head">🧠 BrainTrap</div>
+            <div class="mode-desc">3-choice trap + 5s countdown + bias reveal</div>
+          </button>
+          <button type="button" class="mode-card" data-mode="kavya" style="--m-col:#f472b6;">
+            <div class="mode-head">✨ Kavya / Loop</div>
+            <div class="mode-desc">Hinglish poetry or seamless Stoic loop</div>
+          </button>
+          <button type="button" class="mode-card" data-mode="lens" style="--m-col:#a78bfa;">
+            <div class="mode-head">🔮 LensFlip</div>
+            <div class="mode-desc">1 mental model across 4 rapid tone shifts</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>2. Topic &amp; Hook Setup</span></div>
+        <div class="preset-row" id="presetRow"></div>
+
+        <div class="grid-2">
+          <div>
+            <label class="lbl" id="topicALabel" for="topicInput">Book A / Side A</label>
+            <input type="text" id="topicInput" placeholder="e.g. Atomic Habits" value="Atomic Habits" />
+          </div>
+          <div id="topicBWrap">
+            <label class="lbl" id="topicBLabel" for="topicBInput">Book B / Side B</label>
+            <input type="text" id="topicBInput" placeholder="e.g. Four Thousand Weeks" value="Four Thousand Weeks" />
+          </div>
+          <div id="kavyaSubtypeWrap" style="display:none;">
+            <label class="lbl" for="kavyaSubtypeSelect">Style</label>
+            <select id="kavyaSubtypeSelect">
+              <option value="hinglish">Hinglish / Urdu-Inspired Poetry</option>
+              <option value="stoic_loop">Stoic Seamless Loop (6–15s)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="lbl" for="voicePairSelect">Voice / Pair (Gemini 3.8 TTS)</label>
+            <select id="voicePairSelect">
+              <option value="Orus|Kore">Orus vs. Kore (Commanding / Articulate)</option>
+              <option value="Charon|Aoede">Charon vs. Aoede (Measured / Warm)</option>
+              <option value="Algieba|Despina">Algieba vs. Despina (Smooth / Reflective)</option>
+              <option value="Orus|Orus">Orus Solo (Commanding / Power)</option>
+              <option value="Charon|Charon">Charon Solo (Deep / Measured)</option>
+              <option value="Despina|Despina">Despina Solo (Warm / Poetic)</option>
+              <option value="Algieba|Algieba">Algieba Solo (Narrative / Calm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="lengthSelect">Target Length</label>
+            <select id="lengthSelect">
+              <option value="short">Punchy (~20–30 sec)</option>
+              <option value="medium" selected>Viral Sweet Spot (~35–48 sec)</option>
+              <option value="long">Deep Cut (~50–65 sec)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="generateBtn" class="primary-btn">Generate Hook Script (AI)</button>
+          <button type="button" id="loadDemoBtn" class="secondary-btn">Load Instant Demo</button>
+        </div>
+        <div id="genStatus" class="status-line"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>3. Look, SFX &amp; Custom B-Roll</span></div>
+        <label class="lbl">9:16 Video Palette</label>
+        <div class="pal-grid" id="paletteGrid"></div>
+
+        <div class="grid-2" style="margin-top:11px;margin-bottom:4px;">
+          <div>
+            <label class="lbl" for="watermarkInput">Brand Watermark</label>
+            <input type="text" id="watermarkInput" value="SUAESTHETIC" placeholder="SUAESTHETIC" />
+          </div>
+          <div>
+            <label class="lbl" for="brollInput">Optional 9:16 B-Roll (Veo / Kling / Image)</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="file" id="brollInput" accept="video/*,image/*" style="font-size:0.72rem;padding:7px 8px;" />
+              <button type="button" id="clearBrollBtn" class="pill-btn small" style="display:none;">Clear</button>
+            </div>
+            <div id="brollStatus" style="font-size:0.65rem;color:var(--muted);margin-top:3px;">Using procedural animated background</div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <button type="button" id="sfxToggleBtn" class="pill-btn small active">SFX: ON</button>
+          <button type="button" id="droneToggleBtn" class="pill-btn small active">Ambient Drone: ON</button>
+          <button type="button" id="safeZoneToggleBtn" class="pill-btn small">Safe Zones: OFF</button>
+          <button type="button" id="saveProjectBtn" class="pill-btn small">💾 Save Project</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BEATS EDITOR -->
+    <div id="panel_beats" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Edit Spoken Beats</span>
+          <button type="button" id="addBeatBtn" class="pill-btn small">+ Add Beat</button>
+        </div>
+        <div class="card-sub">Edit lines, change speaker voice (`A` or `B`), tone, or beat role. Click <strong>Build Audio</strong> after editing so captions and timing stay locked.</div>
+        <div id="beatsList"></div>
+        <button type="button" id="rebuildAudioBtn" class="primary-btn" style="margin-top:6px;">Build / Sync Gemini TTS Audio</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: SEO & VEO PROMPTS -->
+    <div id="panel_seo" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>YouTube Shorts SEO &amp; Veo Prompts</span>
+          <button type="button" id="copyAllSeoBtn" class="pill-btn small">Copy All</button>
+        </div>
+        <div class="card-sub">Generated with every script. Copy the per-beat prompts into Google Veo, Kling, or Whisk, download your clip, then drop it under <strong>Custom B-Roll</strong> in Create.</div>
+        <div class="seo-block">
+          <div class="seo-block-head"><span class="lbl" style="margin:0;">Title</span><button type="button" class="pill-btn small" data-copy="seoTitle">Copy</button></div>
+          <div id="seoTitle" class="seo-val">—</div>
+        </div>
+        <div class="seo-block">
+          <div class="seo-block-head"><span class="lbl" style="margin:0;">Hook Psychology Note</span></div>
+          <div id="seoHookNote" class="seo-val">—</div>
+        </div>
+        <div class="seo-block">
+          <div class="seo-block-head"><span class="lbl" style="margin:0;">Description</span><button type="button" class="pill-btn small" data-copy="seoDesc">Copy</button></div>
+          <div id="seoDesc" class="seo-val">—</div>
+        </div>
+        <div class="seo-block">
+          <div class="seo-block-head"><span class="lbl" style="margin:0;">Hashtags / Tags</span><button type="button" class="pill-btn small" data-copy="seoTags">Copy</button></div>
+          <div id="seoTags" class="seo-val">—</div>
+        </div>
+        <div class="lbl" style="margin-top:12px;">Per-Beat 9:16 Visual Prompts (Veo / Kling / Whisk)</div>
+        <div id="veoPromptsList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: SAVED PROJECTS -->
+    <div id="panel_saved" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>Saved Studio Projects (IndexedDB)</span></div>
+        <div class="card-sub">Scripts, SEO packs, and generated audio stays locally inside your browser so you can re-export anytime.</div>
+        <div id="savedList"></div>
+        <div id="savedEmpty" style="font-size:0.8rem;color:var(--muted);padding:10px 0;">No saved projects yet. Generate a script and tap <strong>Save Project</strong>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: Sticky 9:16 Canvas Monitor & Exporter -->
+  <aside class="preview-col" id="previewSection">
+    <div class="preview-card">
+      <div class="card-title" style="margin-bottom:9px;">
+        <span>9:16 Live Monitor</span>
+        <span id="audioModePill" style="font-size:0.62rem;font-family:var(--mono);color:var(--muted);">TIMED PREVIEW</span>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="studioCanvas" width="1080" height="1920"></canvas>
+        <span class="safe-badge">Safe Zone Overlay (Hidden on Export)</span>
+      </div>
+
+      <div class="transport-row">
+        <button type="button" id="playPreviewBtn" class="primary-btn" style="flex:1;padding:10px 12px;font-size:0.86rem;">▶ Preview</button>
+        <button type="button" id="stopPreviewBtn" class="pill-btn" style="padding:10px 13px;">■</button>
+      </div>
+      <div class="scrub-row">
+        <span id="timeCur">0:00</span>
+        <input type="range" id="timelineRange" min="0" max="1000" value="0" aria-label="Timeline scrubber" />
+        <span id="timeDur">0:00</span>
+      </div>
+
+      <button type="button" id="renderAudioBtn" class="secondary-btn" style="margin-bottom:7px;">1. Synthesize Gemini TTS Audio</button>
+      <button type="button" id="exportVideoBtn" class="primary-btn" style="background:linear-gradient(135deg,#22c55e,#10b981);box-shadow:0 4px 0 #15803d;">2. Record &amp; Download 9:16 Video</button>
+
+      <div class="export-grid">
+        <button type="button" id="exportWavBtn" class="pill-btn" style="justify-content:center;">♪ Audio .wav</button>
+        <button type="button" id="exportThumbBtn" class="pill-btn" style="justify-content:center;">▣ 9:16 Cover</button>
+      </div>
+
+      <div class="prog-track" id="exportProgBar"><div class="prog-fill" id="exportProgFill"></div></div>
+      <div id="exportStatus" class="status-line" style="text-align:center;"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- API Key Modal -->
+<div id="settingsModal" class="modal">
+  <div class="modal-box">
+    <h3>API Access</h3>
+    <p id="keyModalInfo" style="font-size:0.79rem;color:var(--muted);margin-bottom:10px;line-height:1.45;">Built-in access is active on GitHub Pages via your Cloudflare proxy — no personal key needed.</p>
+    <p id="originHelpNote" style="display:none;font-size:0.73rem;color:#fde68a;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.38);padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;"></p>
+    <input type="password" id="apiKeyInput" placeholder="Optional personal Gemini API key (AIza / AQ...)" />
+    <button type="button" id="saveKeyBtn" class="primary-btn" style="margin-top:11px;">Save Key</button>
+    <button type="button" id="clearKeyBtn" class="pill-btn" style="width:100%;margin-top:9px;justify-content:center;display:none;">Use Built-In Proxy (Clear Key)</button>
+    <button type="button" id="closeSettingsBtn" class="pill-btn" style="width:100%;margin-top:9px;justify-content:center;">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="toast">Ready</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PROXY_URL = 'https://mindlib-proxy.sabbystar007.workers.dev';
+  var ALLOWED_PROXY_ORIGIN = 'https://sabbystar007-design.github.io';
+  var FENCE = String.fromCharCode(96, 96, 96);
+  var TARGET_SR = 24000;
+  var CW = 1080, CH = 1920;
+
+  var MODEL_CONFIGS = [
+    { id: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal', dropTemp: true },
+    { id: 'gemini-3-flash-preview', thinkingLevel: 'minimal', dropTemp: true },
+    { id: 'gemini-2.5-flash-lite', thinkingLevel: null, dropTemp: false }
+  ];
+  var TTS_MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
+
+  var PALETTES = [
+    { id: 'midnight', name: 'Midnight', bg1: '#070b14', bg2: '#111c33', accent: '#38bdf8', accentB: '#fb7185', text: '#f8fafc', muted: '#94a3b8' },
+    { id: 'noir',     name: 'Noir Gold', bg1: '#070709', bg2: '#17130d', accent: '#f59e0b', accentB: '#ef4444', text: '#fef3c7', muted: '#b0a186' },
+    { id: 'emerald',  name: 'Stoic', bg1: '#05120f', bg2: '#0e2820', accent: '#22c55e', accentB: '#eab308', text: '#ecfdf5', muted: '#7fb39f' },
+    { id: 'crimson',  name: 'Power', bg1: '#12070a', bg2: '#291017', accent: '#fb7185', accentB: '#f59e0b', text: '#fff1f2', muted: '#c2939e' },
+    { id: 'royal',    name: 'Royal', bg1: '#0a0717', bg2: '#1d1438', accent: '#a78bfa', accentB: '#38bdf8', text: '#f5f3ff', muted: '#a495cc' },
+    { id: 'paper',    name: 'Paper', bg1: '#f4efe2', bg2: '#e7dcc5', accent: '#b45309', accentB: '#0f766e', text: '#1c150e', muted: '#6b5a47' }
+  ];
+
+  var MODES = {
+    debate: {
+      label: 'ClashCut Debate', color: '#38bdf8', labelA: 'Book A / Side A', labelB: 'Book B / Side B', showB: true, defaultPal: 'midnight', defaultVoice: 'Orus|Kore',
+      presets: [
+        { a: 'Atomic Habits', b: 'Four Thousand Weeks', lbl: 'Habits vs. Limits' },
+        { a: 'Meditations', b: 'The 48 Laws of Power', lbl: 'Stoicism vs. Power' },
+        { a: 'Deep Work', b: 'Range', lbl: 'Depth vs. Breadth' }
+      ]
+    },
+    story: {
+      label: 'LawDrop Story', color: '#f59e0b', labelA: 'Law, Power Tactic or Book', labelB: '', showB: false, defaultPal: 'noir', defaultVoice: 'Orus|Orus',
+      presets: [
+        { a: 'Law 4: Always Say Less Than Necessary', lbl: 'Law 4: Silence' },
+        { a: 'Why telling friends your goal ruins your odds', lbl: 'Premature Praise' },
+        { a: 'The Benjamin Franklin Effect in everyday persuasion', lbl: 'Franklin Effect' }
+      ]
+    },
+    quiz: {
+      label: 'BrainTrap Quiz', color: '#22c55e', labelA: 'Bias, Money or Career Trap', labelB: '', showB: false, defaultPal: 'emerald', defaultVoice: 'Charon|Charon',
+      presets: [
+        { a: 'Sunk Cost Fallacy in salary & career', lbl: 'Sunk Cost Trap' },
+        { a: 'Negotiating a raise using anchoring', lbl: 'Salary Anchoring' },
+        { a: 'Spot manipulation during an argument', lbl: 'Gaslight Trap' }
+      ]
+    },
+    kavya: {
+      label: 'Kavya / Loop', color: '#f472b6', labelA: 'Emotion, Theme or Stoic Idea', labelB: '', showB: false, defaultPal: 'royal', defaultVoice: 'Despina|Despina',
+      presets: [
+        { a: 'Unsent messages & quiet distance (Hinglish)', lbl: 'Unsent Distance' },
+        { a: 'Discipline beats mood on hard evenings', lbl: 'Stoic Loop' },
+        { a: 'Growing quietly while everyone shouts', lbl: 'Silent Growth' }
+      ]
+    },
+    lens: {
+      label: 'LensFlip 4 Angles', color: '#a78bfa', labelA: 'Mental Model or Concept', labelB: '', showB: false, defaultPal: 'royal', defaultVoice: 'Algieba|Algieba',
+      presets: [
+        { a: 'Antifragility', lbl: 'Antifragility' },
+        { a: 'Dichotomy of Control', lbl: 'Control Circle' },
+        { a: 'Second-Order Thinking', lbl: '2nd-Order Effects' }
+      ]
+    }
+  };
+
+  var SCRIPT_SCHEMA = {
+    type: 'OBJECT',
+    properties: {
+      headline: { type: 'STRING' },
+      side_a_label: { type: 'STRING' },
+      side_b_label: { type: 'STRING' },
+      hook_note: { type: 'STRING' },
+      seo_title: { type: 'STRING' },
+      seo_description: { type: 'STRING' },
+      seo_tags: { type: 'STRING' },
+      beats: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            speaker: { type: 'STRING' },
+            tag: { type: 'STRING' },
+            hook_role: { type: 'STRING' },
+            text: { type: 'STRING' },
+            voice_style: { type: 'STRING' },
+            accent_hex: { type: 'STRING' },
+            veo_prompt: { type: 'STRING' },
+            countdown_sec: { type: 'INTEGER' },
+            quiz_options: { type: 'ARRAY', items: { type: 'STRING' } },
+            quiz_correct: { type: 'INTEGER' },
+            quiz_reveal: { type: 'STRING' }
+          },
+          required: ['speaker', 'tag', 'hook_role', 'text', 'voice_style', 'accent_hex', 'veo_prompt'],
+          propertyOrdering: ['speaker', 'tag', 'hook_role', 'text', 'voice_style', 'accent_hex', 'veo_prompt', 'countdown_sec', 'quiz_options', 'quiz_correct', 'quiz_reveal']
+        }
+      }
+    },
+    required: ['headline', 'side_a_label', 'side_b_label', 'hook_note', 'seo_title', 'seo_description', 'seo_tags', 'beats'],
+    propertyOrdering: ['headline', 'side_a_label', 'side_b_label', 'hook_note', 'seo_title', 'seo_description', 'seo_tags', 'beats']
+  };
+
+  var DEMO_PROJECTS = {
+    debate: {
+      mode: 'debate', headline: 'Habits vs. Limits', side_a_label: 'Atomic Habits', side_b_label: '4,000 Weeks',
+      hook_note: 'Cold-opens mid-disagreement to trigger immediate curiosity and ends with a binary poll comment prompt.',
+      seo_title: 'Atomic Habits vs. Four Thousand Weeks — Who Actually Wins? #Shorts',
+      seo_description: 'Optimizing every minute vs. accepting human limits. Comment A or B for who wins this clash.',
+      seo_tags: '#books #atomichabits #productivity #philosophy #shorts #selfimprovement',
+      beats: [
+        { speaker: 'A', tag: 'ATOMIC HABITS', hook_role: 'scroll_stopper', text: 'Tiny one percent daily upgrades beat heroic willpower every single week.', voice_style: 'sharp commanding debate opener', accent_hex: '#38bdf8', veo_prompt: '9:16 moody glowing blue clockwork gears accelerating cleanly, shallow depth of field, cinematic dark background, no text' },
+        { speaker: 'B', tag: '4,000 WEEKS', hook_role: 'tension', text: 'Obsessing over optimization just turns life into a treadmill you never step off.', voice_style: 'incisive calm rebuttal', accent_hex: '#fb7185', veo_prompt: '9:16 vertical slow motion hourglass golden sand falling in dark misty room, warm rim light, no text' },
+        { speaker: 'A', tag: 'ATOMIC HABITS', hook_role: 'tension', text: 'Wrong. Systems reduce friction so the actions you care about happen on autopilot.', voice_style: 'firm confident counter', accent_hex: '#38bdf8', veo_prompt: '9:16 crisp minimalist dominoes cascading smoothly in neon cyan studio light, dark slate backdrop, no text' },
+        { speaker: 'B', tag: '4,000 WEEKS', hook_role: 'twist', text: 'And what happens when you clear ten tasks? Twelve more magically show up tomorrow.', voice_style: 'sharp knowing pause', accent_hex: '#fb7185', veo_prompt: '9:16 surreal infinite glowing staircase receding into dark fog, dramatic contrast, moody cinema, no text' },
+        { speaker: 'A', tag: 'ATOMIC HABITS', hook_role: 'cta_loop', text: 'Systems win output. Limits win peace. Comment A or B — which side won?', voice_style: 'decisive punchy close', accent_hex: '#22c55e', veo_prompt: '9:16 split beam blue and rose light meeting in dark minimal hall, clean cinematic symmetry, no text' }
+      ]
+    },
+    story: {
+      mode: 'story', headline: 'Why Silence Commands Rooms', side_a_label: 'LAW 4', side_b_label: '',
+      hook_note: 'Opens with an immediate social sting, names the psychological law mid-clip, and closes with a crisp tactical line.',
+      seo_title: 'Why Talking Too Much Quietly Ruins Your Respect (Law 4) #Shorts',
+      seo_description: 'The less you say after a high-stakes statement, the more weight your words carry.',
+      seo_tags: '#48lawsofpower #psychology #darkpsychology #strategy #shorts',
+      beats: [
+        { speaker: 'A', tag: 'COLD OPEN', hook_role: 'scroll_stopper', text: 'Notice who looks nervous in a tough meeting: the person explaining too much.', voice_style: 'low commanding suspenseful whisper', accent_hex: '#f59e0b', veo_prompt: '9:16 noir boardroom silhouette behind Venetian blind shadows, drifting gold dust motes, no text' },
+        { speaker: 'A', tag: 'THE TRAP', hook_role: 'tension', text: 'Every extra sentence leaks insecurity and hands the other person fresh leverage.', voice_style: 'measured deliberate tension', accent_hex: '#fb7185', veo_prompt: '9:16 extreme closeup chess king standing alone in warm spotlight on dark marble board, no text' },
+        { speaker: 'A', tag: 'LAW 4', hook_role: 'twist', text: 'Power bends toward restraint: always say less than necessary and hold the silence.', voice_style: 'authoritative dramatic reveal', accent_hex: '#f59e0b', veo_prompt: '9:16 slow push in antique golden balance scale settling calmly in deep shadows, no text' },
+        { speaker: 'A', tag: 'RULE', hook_role: 'cta_loop', text: 'Next time someone pushes you, answer once — then count three quiet seconds.', voice_style: 'crisp decisive closing', accent_hex: '#22c55e', veo_prompt: '9:16 lone figure standing calm at tall rainy window overlooking city lights at night, no text' }
+      ]
+    },
+    quiz: {
+      mode: 'quiz', headline: 'The Raise Trap', side_a_label: 'BRAINTRAP', side_b_label: '',
+      hook_note: 'Creates instant pause-and-guess engagement using a 5-second countdown before naming the behavioral bias.',
+      seo_title: 'Can You Beat This Salary Negotiation Trap? #Shorts',
+      seo_description: 'Lock your answer before the 5-second timer hits zero. Comment your pick!',
+      seo_tags: '#psychology #cognitivebias #negotiation #quiz #shorts',
+      beats: [
+        { speaker: 'A', tag: 'THE TRAP', hook_role: 'scroll_stopper', text: 'Your boss asks your expected salary before giving a budget range. What wins?', voice_style: 'crisp energetic hook', accent_hex: '#22c55e', veo_prompt: '9:16 moody minimalist desk with glowing neon emerald lamp at dusk, cinematic bokeh, no text' },
+        { speaker: 'A', tag: 'PICK A, B OR C', hook_role: 'countdown', text: 'Lock your guess in five seconds. A, B, or C.', voice_style: 'tight rhythmic pace', accent_hex: '#f59e0b', countdown_sec: 5, quiz_options: ['A) Give your lowest safe number', 'B) Say a fair anchored range first', 'C) Ask them to decide what feels right'], quiz_correct: 1, quiz_reveal: 'Anchoring Effect', veo_prompt: '9:16 dark futuristic glowing emerald stopwatch ring ticking softly, minimal abstract cinema, no text' },
+        { speaker: 'A', tag: 'REVEAL', hook_role: 'cta_loop', text: 'It is B — Anchoring. The first solid number bends the entire negotiation room around it.', voice_style: 'sharp satisfied reveal', accent_hex: '#22c55e', veo_prompt: '9:16 sleek golden compass needle snapping smoothly into alignment over dark slate, no text' }
+      ]
+    },
+    kavya: {
+      mode: 'kavya', headline: 'Khamosh Waqt', side_a_label: 'KAVYA', side_b_label: '',
+      hook_note: 'Short evocative Hinglish lines designed for late-night replays and WhatsApp Status sharing.',
+      seo_title: 'Wo Log Jo Khamoshi Se Sab Badal Dete Hain ✨ #Shorts #Hinglish',
+      seo_description: 'A quiet Hinglish thought for anyone building silently right now.',
+      seo_tags: '#hinglish #poetry #shayari #motivation #status #shorts',
+      beats: [
+        { speaker: 'A', tag: 'SHURUAAT', hook_role: 'scroll_stopper', text: 'Har shor ka jawab lafzon mein zaroori nahi hota.', voice_style: 'soft intimate reflective urdu poetry cadence', accent_hex: '#f472b6', veo_prompt: '9:16 slow falling rain on warm twilight window reflecting soft pink streetlights, dreamy bokeh, no text' },
+        { speaker: 'A', tag: 'EHSAAS', hook_role: 'tension', text: 'Kuch log muskura kar khud ko bacha lete hain, aur kuch chupchaap duniya badal dete hain.', voice_style: 'warm emotional unhurried delivery', accent_hex: '#a78bfa', veo_prompt: '9:16 solitary traveler watching lanterns drift softly across misty lake at midnight, no text' },
+        { speaker: 'A', tag: 'AKHIRI BAAT', hook_role: 'cta_loop', text: 'Isliye apni raftaar kisi ko mat dikhao — jab nateeja aayega, khamoshi khud bolegi.', voice_style: 'serene resonant poetic close', accent_hex: '#38bdf8', veo_prompt: '9:16 first silver dawn rays breaking silently over mountain horizon clouds, ultra calm, no text' }
+      ]
+    },
+    lens: {
+      mode: 'lens', headline: 'Antifragility in 4 Angles', side_a_label: 'LENSFLIP', side_b_label: '',
+      hook_note: 'Shifts color theme and framing every ~7 seconds so attention stays fresh from start to finish.',
+      seo_title: 'Antifragility Explained in 4 Different Angles #Shorts',
+      seo_description: 'One mental model across ELI15, Workplace, Stoic, and One-Line Rule.',
+      seo_tags: '#mentalmodels #antifragile #learning #stoicism #shorts',
+      beats: [
+        { speaker: 'A', tag: 'ELI15', hook_role: 'scroll_stopper', text: 'Glass breaks when dropped. Plastic survives. Muscles actually grow back stronger. That is antifragility.', voice_style: 'clear punchy engaging opener', accent_hex: '#38bdf8', veo_prompt: '9:16 glowing cyan crystal cracking beside resilient neon wave reforming stronger, dark studio, no text' },
+        { speaker: 'A', tag: 'OFFICE TRAP', hook_role: 'tension', text: 'Relying on one skill feels safe — until layoffs hit. Small side skills turn shocks into leverage.', voice_style: 'sharp practical mentor', accent_hex: '#f59e0b', veo_prompt: '9:16 dramatic amber light cutting across sleek modern glass office corridor at night, no text' },
+        { speaker: 'A', tag: 'STOIC LENS', hook_role: 'twist', text: 'Stop praying for zero storms. Build a ship that catches wind from every bad day.', voice_style: 'calm deep stoic cadence', accent_hex: '#22c55e', veo_prompt: '9:16 emerald ocean waves under calm starlit sky with glowing distant lighthouse, no text' },
+        { speaker: 'A', tag: 'ONE-LINE RULE', hook_role: 'cta_loop', text: 'Protect your downside completely, then let small bold bets keep surprising you.', voice_style: 'crisp confident finale', accent_hex: '#a78bfa', veo_prompt: '9:16 minimalist glowing violet geometric prism rotating smoothly in pure dark void, no text' }
+      ]
+    }
+  };
+
+  // ===== END OF PART 1 OF 3 (Reply "Part 2" to continue) =====
+  // --- Runtime State ---
+  var currentMode = 'debate';
+  var currentPalId = 'midnight';
+  var currentProject = null; // cloned active project object
+  var sfxEnabled = true;
+  var droneEnabled = true;
+  var showSafeZones = false;
+
+  // Custom B-Roll State
+  var brollType = 'none'; // 'none' | 'video' | 'image'
+  var brollUrl = '';
+  var brollImgEl = null;
+
+  // Audio & Sync Timeline State
+  var beatAudioCache = new Map(); // cacheKey -> { float32: Float32Array, sr: number }
+  var timeline = null; // { isRealAudio, totalDur, beats: [...], energyBins: Float32Array, binDt: 0.05 }
+  var masterFloat32 = null; // stitched mono Float32Array at TARGET_SR
+  var masterWavBlob = null;
+  var audioCtx = null;
+  var masterAudioBuffer = null;
+
+  // Playback / Recording State
+  var isPlaying = false;
+  var isRecording = false;
+  var isScrubbing = false;
+  var playStartCtxTime = 0;
+  var playStartPerfTime = 0;
+  var playOffsetSec = 0;
+  var playheadSec = 0;
+  var activeVoiceNode = null;
+  var activeDroneNodes = null;
+  var activeSynthRunId = 0;
+  var rafId = null;
+  var lastBeatIdxFired = -1;
+  var lastCountdownTickFired = -1;
+  var lastRevealFiredBeat = -1;
+  var beatFlashStartSec = -99;
+  var currentBeatFlashColor = '#38bdf8';
+
+  // Decorative Canvas Particles (deterministic seed array)
+  var particles = [];
+  for (var pi = 0; pi < 48; pi++) {
+    particles.push({
+      x: Math.random(), y: Math.random(),
+      r: 1.5 + Math.random() * 3.8,
+      vx: (Math.random() - 0.5) * 0.025,
+      vy: -(0.015 + Math.random() * 0.055),
+      alpha: 0.16 + Math.random() * 0.42,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  // --- Safe Storage & DOM Helpers ---
+  var memStore = {};
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; } }
+  function safeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function safeRemove(k) { delete memStore[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escapeAttr(str) { return escapeHtml(str).replace(/"/g, '&quot;'); }
+  function cleanText(str) { return String(str || '').replace(/[*_#`]+/g, '').replace(/[ \t]+/g, ' ').trim(); }
+  function slugKey(str) { return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48) || 'short'; }
+  function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+  function formatSec(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    var t = Math.floor(sec), m = Math.floor(t / 60), s = t % 60;
+    return m + ':' + String(s).padStart(2, '0');
+  }
+  function hexToRgb(hex) {
+    var clean = String(hex || '#38bdf8').replace('#', '');
+    if (clean.length === 3) clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+    var n = parseInt(clean, 16);
+    if (isNaN(n)) return [56, 189, 248];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgba(hex, a) { var c = hexToRgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function getPalette(id) { return PALETTES.find(function (p) { return p.id === (id || currentPalId); }) || PALETTES[0]; }
+  function getVoicePair() {
+    var val = ($('voicePairSelect') && $('voicePairSelect').value) || 'Orus|Kore';
+    var parts = val.split('|');
+    return { A: parts[0] || 'Orus', B: parts[1] || parts[0] || 'Kore' };
+  }
+  function isFemaleVoice(v) { return v === 'Kore' || v === 'Aoede' || v === 'Despina'; }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function copyText(str, okMsg) {
+    var text = String(str || '').trim();
+    if (!text) { showToast('Nothing to copy yet'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg || 'Copied!'); }).catch(function () { prompt('Copy text:', text); });
+    } else {
+      prompt('Copy text:', text);
+    }
+  }
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 2500);
+  }
+
+  // --- Proxy & Origin Diagnostic ---
+  function isProxyOriginAllowed() { return location.origin === ALLOWED_PROXY_ORIGIN; }
+  function hasProxyConfigured() { return Boolean(PROXY_URL && /^https:\/\//i.test(PROXY_URL)); }
+  function buildGeminiRequest(model, personalKey) {
+    var path = '/v1beta/models/' + model + ':generateContent';
+    if (personalKey) {
+      return {
+        url: 'https://generativelanguage.googleapis.com' + path,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': personalKey }
+      };
+    }
+    if (hasProxyConfigured()) {
+      return { url: PROXY_URL.replace(/\/+$/, '') + path, headers: { 'Content-Type': 'application/json' } };
+    }
+    return null;
+  }
+  function renderOriginBanner() {
+    var banner = $('originAlert'), modalNote = $('originHelpNote');
+    if (!banner) return;
+    var personalKey = safeGet('gemini_api_key') || '';
+    var blocked = hasProxyConfigured() && !personalKey && !isProxyOriginAllowed();
+    if (!blocked) {
+      banner.style.display = 'none';
+      if (modalNote) modalNote.style.display = 'none';
+      return;
+    }
+    var loc = location.protocol === 'file:' ? 'file://' : (location.origin || 'this origin');
+    banner.innerHTML = '<span><strong>Origin Notice:</strong> Running from <code>' + escapeHtml(loc) +
+      '</code>. Your Cloudflare proxy accepts <code>' + escapeHtml(ALLOWED_PROXY_ORIGIN) +
+      '</code> only. Demo previews work offline; for AI scripts &amp; TTS here, open GitHub Pages or add a personal Gemini key.</span>' +
+      '<button type="button" id="originFixBtn">Add Key</button>';
+    banner.style.display = 'flex';
+    var fixBtn = $('originFixBtn');
+    if (fixBtn && typeof openSettings === 'function') fixBtn.addEventListener('click', openSettings);
+    if (modalNote) {
+      modalNote.textContent = 'Running from ' + loc + '. Deploy to ' + ALLOWED_PROXY_ORIGIN + '/shorts-studio/ for key-free proxy access, or save a personal key below.';
+      modalNote.style.display = 'block';
+    }
+  }
+
+  // --- IndexedDB (Saved Projects) ---
+  var idbPromise = null;
+  function idbOpen() {
+    if (idbPromise) return idbPromise;
+    idbPromise = new Promise(function (resolve) {
+      if (!('indexedDB' in window)) { resolve(null); return; }
+      try {
+        var req = indexedDB.open('shorts_studio_db', 1);
+        req.onupgradeneeded = function (e) {
+          var db = e.target.result;
+          if (!db.objectStoreNames.contains('projects')) db.createObjectStore('projects', { keyPath: 'id' });
+        };
+        req.onsuccess = function (e) { resolve(e.target.result); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+    return idbPromise;
+  }
+  function idbPut(store, rec) {
+    return idbOpen().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(store, 'readwrite');
+          tx.objectStore(store).put(rec);
+          tx.oncomplete = function () { res(true); };
+          tx.onerror = function () { res(false); };
+        } catch (e) { res(false); }
+      });
+    });
+  }
+  function idbGet(store, key) {
+    return idbOpen().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(store, 'readonly');
+          var rq = tx.objectStore(store).get(key);
+          rq.onsuccess = function () { res(rq.result || null); };
+          rq.onerror = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    });
+  }
+  function idbGetAll(store) {
+    return idbOpen().then(function (db) {
+      if (!db) return [];
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(store, 'readonly');
+          var rq = tx.objectStore(store).getAll();
+          rq.onsuccess = function () { res(Array.isArray(rq.result) ? rq.result : []); };
+          rq.onerror = function () { res([]); };
+        } catch (e) { res([]); }
+      });
+    });
+  }
+  function idbDelete(store, key) {
+    return idbOpen().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(store, 'readwrite');
+          tx.objectStore(store).delete(key);
+          tx.oncomplete = function () { res(true); };
+          tx.onerror = function () { res(false); };
+        } catch (e) { res(false); }
+      });
+    });
+  }
+
+  // --- Gemini Structured JSON Caller ---
+  function stripMarkdownFences(raw) {
+    var s = String(raw || '').trim();
+    if (s.toLowerCase().indexOf(FENCE + 'json') === 0) s = s.slice(7).trim();
+    else if (s.indexOf(FENCE) === 0) s = s.slice(3).trim();
+    if (s.slice(-3) === FENCE) s = s.slice(0, -3).trim();
+    return s;
+  }
+  function repairJsonControlChars(str) {
+    var out = '', inStr = false, esc = false;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i];
+      if (inStr) {
+        if (esc) { out += ch; esc = false; }
+        else if (ch === '\\') { out += ch; esc = true; }
+        else if (ch === '"') { out += ch; inStr = false; }
+        else if (ch === '\n') out += '\\n';
+        else if (ch === '\r') out += '\\r';
+        else if (ch === '\t') out += '\\t';
+        else if (ch.charCodeAt(0) < 32) out += ' ';
+        else out += ch;
+      } else { out += ch; if (ch === '"') inStr = true; }
+    }
+    return out;
+  }
+  function tryParseJson(rawText) {
+    var stripped = stripMarkdownFences(rawText), attempts = [stripped];
+    var f = stripped.indexOf('{'), l = stripped.lastIndexOf('}');
+    if (f !== -1 && l > f) attempts.push(stripped.slice(f, l + 1));
+    for (var i = 0; i < attempts.length; i++) {
+      var variants = [attempts[i], repairJsonControlChars(attempts[i])];
+      for (var v = 0; v < variants.length; v++) {
+        try {
+          var parsed = JSON.parse(variants[v]);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+      }
+    }
+    return null;
+  }
+  async function callGeminiStructured(personalKey, prompt, schema, statusCb) {
+    var lastError = 'Service busy. Please retry.';
+    for (var m = 0; m < MODEL_CONFIGS.length; m++) {
+      var cfg = MODEL_CONFIGS[m], useSchema = Boolean(schema), useThink = Boolean(cfg.thinkingLevel);
+      var req = buildGeminiRequest(cfg.id, personalKey);
+      if (!req) throw new Error('Proxy URL missing.');
+      for (var attempt = 1; attempt <= 2; attempt++) {
+        var genCfg = { responseMimeType: 'application/json', maxOutputTokens: 16384 };
+        if (useSchema) genCfg.responseSchema = schema;
+        if (useThink && cfg.thinkingLevel) genCfg.thinkingConfig = { thinkingLevel: cfg.thinkingLevel };
+        if (!cfg.dropTemp) genCfg.temperature = 0.85;
+        var res, data;
+        try {
+          res = await fetch(req.url, {
+            method: 'POST', headers: req.headers,
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: genCfg })
+          });
+          data = await res.json();
+        } catch (netErr) {
+          if (!personalKey && !isProxyOriginAllowed()) {
+            throw new Error('Origin blocked by proxy (' + (location.origin || 'file://') + '). Open GitHub Pages or save a personal API key.');
+          }
+          lastError = (netErr && netErr.message) || 'Network error';
+          if (statusCb) statusCb('Connection hiccup — retrying (' + cfg.id + ')...');
+          await sleep(1100); continue;
+        }
+        var errMsg = (data && data.error && data.error.message) || '';
+        if (!res.ok || errMsg) {
+          if (res.status === 403 && /origin/i.test(errMsg)) {
+            throw new Error('Origin not allowed by proxy (' + (location.origin || 'file://') + '). Deploy on GitHub Pages or save a personal key.');
+          }
+          lastError = errMsg || ('HTTP ' + res.status);
+          if (res.status === 400 && /responseSchema|response_schema|thinkingConfig|thinking_config|thinkingLevel/i.test(errMsg)) {
+            if (/responseSchema|response_schema/i.test(errMsg)) useSchema = false;
+            if (/thinking/i.test(errMsg)) useThink = false;
+            continue;
+          }
+          if (res.status === 429 || res.status === 503 || /high demand|overloaded|unavailable/i.test(errMsg)) {
+            if (statusCb) statusCb('High demand — retrying (' + cfg.id + ')...');
+            await sleep(1400); continue;
+          }
+          break;
+        }
+        var cand = data.candidates && data.candidates[0];
+        var parts = (cand && cand.content && cand.content.parts) || [];
+        var rawText = parts.filter(function (p) { return !p.thought && typeof p.text === 'string'; }).map(function (p) { return p.text; }).join('');
+        if (!rawText.trim()) { lastError = 'Empty reply'; await sleep(900); continue; }
+        var parsed = tryParseJson(rawText);
+        if (parsed && Array.isArray(parsed.beats) && parsed.beats.length) return parsed;
+        lastError = 'Incomplete script JSON — retrying...';
+        if (statusCb) statusCb(lastError);
+        await sleep(800);
+      }
+    }
+    throw new Error(lastError);
+  }
+
+  // --- Web Audio API Context, SFX & Ambient Drone ---
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+    return audioCtx;
+  }
+
+  function triggerSfx(kind, extraDest) {
+    if (!sfxEnabled) return;
+    var ctx = ensureAudioCtx(); if (!ctx) return;
+    var now = ctx.currentTime;
+    var targets = [ctx.destination];
+    if (extraDest) targets.push(extraDest);
+
+    function route(node) { targets.forEach(function (dest) { try { node.connect(dest); } catch (e) {} }); }
+
+    try {
+      if (kind === 'hook') {
+        // Sub-bass punch drop
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(118, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.34);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.18, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(g); route(g);
+        osc.start(now); osc.stop(now + 0.4);
+      } else if (kind === 'whoosh') {
+        // Filtered noise whoosh on beat/speaker transition
+        var dur = 0.22, bufLen = Math.floor(ctx.sampleRate * dur);
+        var buf = ctx.createBuffer(1, bufLen, ctx.sampleRate), ch = buf.getChannelData(0);
+        for (var i = 0; i < bufLen; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+        var src = ctx.createBufferSource(); src.buffer = buf;
+        var flt = ctx.createBiquadFilter(); flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(380, now);
+        flt.frequency.exponentialRampToValueAtTime(1850, now + dur * 0.7);
+        flt.Q.value = 1.6;
+        var g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.001, now);
+        g2.gain.linearRampToValueAtTime(0.08, now + 0.04);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(flt); flt.connect(g2); route(g2);
+        src.start(now);
+      } else if (kind === 'tick') {
+        // Crisp clock click for quiz countdown
+        var tOsc = ctx.createOscillator(), tG = ctx.createGain();
+        tOsc.type = 'triangle';
+        tOsc.frequency.setValueAtTime(1120, now);
+        tOsc.frequency.exponentialRampToValueAtTime(520, now + 0.04);
+        tG.gain.setValueAtTime(0.09, now);
+        tG.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        tOsc.connect(tG); route(tG);
+        tOsc.start(now); tOsc.stop(now + 0.06);
+      } else if (kind === 'reveal') {
+        // Warm two-note major chime
+        [523.25, 659.25, 783.99].forEach(function (freq, idx) {
+          var o = ctx.createOscillator(), gn = ctx.createGain();
+          o.type = 'sine';
+          var st = now + idx * 0.045;
+          o.frequency.setValueAtTime(freq, st);
+          gn.gain.setValueAtTime(0.001, st);
+          gn.gain.linearRampToValueAtTime(0.065, st + 0.02);
+          gn.gain.exponentialRampToValueAtTime(0.001, st + 0.55);
+          o.connect(gn); route(gn);
+          o.start(st); o.stop(st + 0.58);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function stopAmbientDrone() {
+    if (!activeDroneNodes) return;
+    var ctx = audioCtx, dn = activeDroneNodes;
+    activeDroneNodes = null;
+    try {
+      if (ctx) dn.gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+      setTimeout(function () {
+        dn.oscs.forEach(function (o) { try { o.stop(); } catch (e) {} });
+        try { dn.gain.disconnect(); } catch (e) {}
+      }, 240);
+    } catch (e) {}
+  }
+
+  function startAmbientDrone(mode, extraDest) {
+    stopAmbientDrone();
+    if (!droneEnabled) return;
+    var ctx = ensureAudioCtx(); if (!ctx) return;
+    var freqs = mode === 'kavya' ? [110, 164.81, 220]
+              : mode === 'story' ? [65.41, 98.0, 130.81]
+              : mode === 'quiz' ? [130.81, 196.0, 261.63]
+              : [82.41, 123.47, 164.81];
+    var gain = ctx.createGain();
+    var flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.value = mode === 'kavya' ? 520 : (mode === 'story' ? 320 : 410);
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(mode === 'kavya' ? 0.038 : 0.028, ctx.currentTime + 0.6);
+
+    var oscs = freqs.map(function (f, i) {
+      var o = ctx.createOscillator();
+      o.type = i === 0 ? 'triangle' : 'sine';
+      o.frequency.value = f;
+      o.detune.value = (i - 1) * 5;
+      o.connect(flt);
+      o.start();
+      return o;
+    });
+    flt.connect(gain);
+    gain.connect(ctx.destination);
+    if (extraDest) gain.connect(extraDest);
+    activeDroneNodes = { oscs: oscs, gain: gain };
+  }
+
+  // --- PCM / WAV Encoding, Decoding & Word Alignment ---
+  function base64ToBytes(b64) {
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function buildWavHeader(pcmByteLen, sr) {
+    var header = new ArrayBuffer(44), view = new DataView(header);
+    var ws = function (o, s) { for (var i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0, 'RIFF'); view.setUint32(4, 36 + pcmByteLen, true);
+    ws(8, 'WAVE'); ws(12, 'fmt ');
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, sr, true); view.setUint32(28, sr * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    ws(36, 'data'); view.setUint32(40, pcmByteLen, true);
+    return new Uint8Array(header);
+  }
+  function bytesToWavBlob(bytes, mimeType) {
+    if (bytes.length >= 4 && bytes[0] === 82 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 70) {
+      return new Blob([bytes], { type: 'audio/wav' });
+    }
+    var m = /rate=(\d+)/i.exec(mimeType || '');
+    var sr = m ? parseInt(m[1], 10) : TARGET_SR;
+    return new Blob([buildWavHeader(bytes.length, sr), bytes], { type: 'audio/wav' });
+  }
+  function float32ToWavBlob(f32, sr) {
+    var pcm = new Int16Array(f32.length);
+    for (var i = 0; i < f32.length; i++) {
+      var s = Math.max(-1, Math.min(1, f32[i]));
+      pcm[i] = s < 0 ? Math.round(s * 32768) : Math.round(s * 32767);
+    }
+    return new Blob([buildWavHeader(pcm.byteLength, sr), new Uint8Array(pcm.buffer)], { type: 'audio/wav' });
+  }
+  function resampleFloat32(mono, inSr, outSr) {
+    if (inSr === outSr) return mono;
+    var outLen = Math.max(1, Math.round(mono.length * outSr / inSr));
+    var out = new Float32Array(outLen), ratio = inSr / outSr;
+    for (var i = 0; i < outLen; i++) {
+      var sp = i * ratio, i0 = Math.floor(sp), i1 = Math.min(mono.length - 1, i0 + 1);
+      out[i] = mono[i0] + (mono[i1] - mono[i0]) * (sp - i0);
+    }
+    return out;
+  }
+  async function wavBlobToFloat32(wavBlob, targetSr) {
+    var arr = await wavBlob.arrayBuffer(), u8 = new Uint8Array(arr), view = new DataView(arr);
+    // Fast direct PCM16 RIFF parser (bypasses decodeAudioData quirks on mobile)
+    if (u8.length >= 44 && u8[0] === 82 && u8[1] === 73 && u8[2] === 70 && u8[3] === 70 && u8[8] === 87 && u8[9] === 65 && u8[10] === 86 && u8[11] === 69) {
+      var pos = 12, afmt = 0, ch = 0, sr = 0, bps = 0;
+      while (pos + 8 <= u8.length) {
+        var cid = String.fromCharCode(u8[pos], u8[pos + 1], u8[pos + 2], u8[pos + 3]);
+        var csz = view.getUint32(pos + 4, true);
+        if (cid === 'fmt ' && pos + 24 <= u8.length) {
+          afmt = view.getUint16(pos + 8, true); ch = view.getUint16(pos + 10, true);
+          sr = view.getUint32(pos + 12, true); bps = view.getUint16(pos + 22, true);
+        } else if (cid === 'data' && afmt === 1 && bps === 16 && ch >= 1 && sr > 0) {
+          var dataStart = pos + 8, dataEnd = Math.min(u8.length, dataStart + csz);
+          var totalSamples = Math.floor((dataEnd - dataStart) / (2 * ch));
+          var mono = new Float32Array(totalSamples);
+          for (var i = 0; i < totalSamples; i++) {
+            var sum = 0;
+            for (var c = 0; c < ch; c++) sum += view.getInt16(dataStart + (i * ch + c) * 2, true) / 32768;
+            mono[i] = sum / ch;
+          }
+          return resampleFloat32(mono, sr, targetSr);
+        }
+        pos += 8 + csz + (csz % 2);
+      }
+    }
+    var ctx = ensureAudioCtx();
+    if (!ctx) throw new Error('AudioContext unavailable');
+    var buf = await ctx.decodeAudioData(arr.slice(0));
+    var outMono = new Float32Array(buf.length);
+    for (var cc = 0; cc < buf.numberOfChannels; cc++) {
+      var cd = buf.getChannelData(cc);
+      for (var ii = 0; ii < buf.length; ii++) outMono[ii] += cd[ii] / buf.numberOfChannels;
+    }
+    return resampleFloat32(outMono, buf.sampleRate, targetSr);
+  }
+
+  function estimateWordWeight(word) {
+    var bare = String(word || '').replace(/[^A-Za-z0-9\u00C0-\u024F\u0900-\u097F]/g, '');
+    if (!bare) return 0.5;
+    if (/^\d+$/.test(bare)) return Math.max(1.3, bare.length * 0.65);
+    return Math.max(0.75, ((bare.match(/[aeiouyAEIOUY]+/g) || []).length || Math.ceil(bare.length / 3)) * 0.65 + bare.length * 0.08);
+  }
+  function getPauseAfter(word, isLast) {
+    if (isLast) return 0;
+    if (/[.!?]+["'”’)\]]*$/.test(word)) return 1.5;
+    if (/(\.{3}|…|[—–])["'”’)\]]*$/.test(word)) return 1.0;
+    if (/[,;:]["'”’)\]]*$/.test(word)) return 0.6;
+    return 0;
+  }
+  function tokenizeBeat(text) {
+    var words = cleanText(text).split(/\s+/).filter(Boolean);
+    return words.map(function (w, i) {
+      return { idx: i, word: w, weight: estimateWordWeight(w), pauseAfter: getPauseAfter(w, i === words.length - 1), isSentEnd: /[.!?]+["'”’)\]]*$/.test(w) };
+    });
+  }
+  function buildWeightedWordTimes(tokens, startT, endT) {
+    if (!tokens.length) return [];
+    var span = Math.max(0.18, endT - startT), totalW = 0;
+    tokens.forEach(function (t) { totalW += t.weight + t.pauseAfter; });
+    totalW = Math.max(0.01, totalW);
+    var cur = startT;
+    return tokens.map(function (t) {
+      var s = cur, wd = span * (t.weight / totalW);
+      cur += span * ((t.weight + t.pauseAfter) / totalW);
+      return { startSec: s, endSec: s + wd };
+    });
+  }
+  function alignSegmentWords(f32, sr, tokens, absOffsetSec) {
+    var dur = f32.length / sr;
+    if (!tokens.length || dur < 0.1) return buildWeightedWordTimes(tokens, absOffsetSec, absOffsetSec + Math.max(0.2, dur));
+    var hop = Math.max(1, Math.floor(sr * 0.02)), fc = Math.floor(f32.length / hop);
+    var rms = new Float32Array(fc), peak = 0;
+    for (var f = 0; f < fc; f++) {
+      var sq = 0, off = f * hop;
+      for (var j = 0; j < hop; j++) { var s = f32[off + j]; sq += s * s; }
+      var val = Math.sqrt(sq / hop); rms[f] = val; if (val > peak) peak = val;
+    }
+    var thr = Math.max(0.006, peak * 0.06);
+    var fv = 0; while (fv < fc && rms[fv] < thr) fv++;
+    var lv = fc - 1; while (lv > fv && rms[lv] < thr) lv--;
+    var spStart = Math.max(0, fv * 0.02 - 0.02), spEnd = Math.min(dur, Math.max(spStart + 0.25, (lv + 1) * 0.02 + 0.04));
+    var gaps = [], rs = -1;
+    for (var g = fv; g <= lv; g++) {
+      if (rms[g] < thr) { if (rs === -1) rs = g; }
+      else if (rs !== -1) { if (g - rs >= 7) gaps.push({ mid: ((rs + g) / 2) * 0.02, dur: (g - rs) * 0.02 }); rs = -1; }
+    }
+    var cum = [], totalW = 0, sentEnds = [];
+    tokens.forEach(function (tk, idx) { totalW += tk.weight + tk.pauseAfter; cum.push(totalW); if (tk.isSentEnd && idx < tokens.length - 1) sentEnds.push(idx); });
+    totalW = Math.max(0.01, totalW);
+    var anchors = [{ tokenIdx: -1, time: spStart }], lastG = -1, span = spEnd - spStart;
+    sentEnds.forEach(function (ti, sp) {
+      var rem = sentEnds.length - sp, expT = spStart + (cum[ti] / totalW) * span;
+      var bestSc = Infinity, bestGi = -1;
+      for (var gi = lastG + 1; gi < gaps.length; gi++) {
+        var gp = gaps[gi];
+        if (gp.mid <= anchors[anchors.length - 1].time + 0.16) continue;
+        if (gp.mid >= spEnd - rem * 0.2) break;
+        var dist = Math.abs(gp.mid - expT);
+        if (dist > Math.max(0.9, span * 0.22)) continue;
+        var sc = dist - Math.min(gp.dur, 0.5) * 0.8;
+        if (sc < bestSc) { bestSc = sc; bestGi = gi; }
+      }
+      if (bestGi !== -1) { anchors.push({ tokenIdx: ti, time: gaps[bestGi].mid }); lastG = bestGi; }
+    });
+    anchors.push({ tokenIdx: tokens.length - 1, time: spEnd });
+    var times = new Array(tokens.length);
+    for (var a = 0; a < anchors.length - 1; a++) {
+      var fi = anchors[a].tokenIdx + 1, ti2 = anchors[a + 1].tokenIdx;
+      if (ti2 < fi) continue;
+      var t0 = anchors[a].time, t1 = anchors[a + 1].time, segSpan = Math.max(0.04, t1 - t0), sw = 0;
+      for (var x = fi; x <= ti2; x++) sw += tokens[x].weight + (x < ti2 ? tokens[x].pauseAfter : 0);
+      sw = Math.max(0.01, sw);
+      var c = t0;
+      for (var y = fi; y <= ti2; y++) {
+        var wd = segSpan * (tokens[y].weight / sw), pd = y < ti2 ? segSpan * (tokens[y].pauseAfter / sw) : 0;
+        times[y] = { startSec: absOffsetSec + c, endSec: absOffsetSec + c + wd };
+        c += wd + pd;
+      }
+    }
+    for (var z = 0; z < times.length; z++) if (!times[z]) times[z] = z > 0 ? times[z - 1] : { startSec: absOffsetSec, endSec: absOffsetSec + 0.1 };
+    return times;
+  }
+  function computeEnergyBins(f32, sr, binDt) {
+    var bs = Math.max(1, Math.floor(sr * binDt)), count = Math.ceil(f32.length / bs);
+    var bins = new Float32Array(count), peak = 0;
+    for (var b = 0; b < count; b++) {
+      var sq = 0, n = 0, s0 = b * bs, s1 = Math.min(f32.length, s0 + bs);
+      for (var i = s0; i < s1; i += 4) { var v = f32[i]; sq += v * v; n++; }
+      var rms = Math.sqrt(sq / Math.max(1, n)); bins[b] = rms; if (rms > peak) peak = rms;
+    }
+    var norm = Math.max(0.015, peak * 0.72);
+    for (var k = 0; k < count; k++) bins[k] = Math.min(1, bins[k] / norm);
+    return bins;
+  }
+
+  // --- Timed Preview Timeline (Instant Offline Mode before Gemini TTS) ---
+  function buildTimedPreviewTimeline(proj) {
+    var p = proj || currentProject;
+    if (!p || !Array.isArray(p.beats) || !p.beats.length) return null;
+    var cursor = 0.15, outBeats = [];
+    p.beats.forEach(function (b, idx) {
+      var tokens = tokenizeBeat(b.text);
+      var speakDur = Math.max(2.0, tokens.length * 0.34);
+      var wordTimes = buildWeightedWordTimes(tokens, cursor, cursor + speakDur);
+      var cdSec = Number(b.countdown_sec || 0);
+      var cdStart = cdSec > 0 ? (cursor + speakDur + 0.12) : -1;
+      var cdEnd = cdSec > 0 ? (cdStart + cdSec) : -1;
+      var beatEnd = cdSec > 0 ? (cdEnd + 0.25) : (cursor + speakDur + 0.32);
+      outBeats.push({
+        beatIdx: idx, beat: b, startSec: cursor, speechEndSec: cursor + speakDur,
+        endSec: beatEnd, countdownStartSec: cdStart, countdownEndSec: cdEnd,
+        tokens: tokens, wordTimes: wordTimes
+      });
+      cursor = beatEnd;
+    });
+    var totalDur = Math.max(1, cursor + 0.25);
+    var binDt = 0.05, binCount = Math.ceil(totalDur / binDt), eBins = new Float32Array(binCount);
+    for (var i = 0; i < binCount; i++) {
+      var t = i * binDt;
+      var activeB = outBeats.find(function (ob) { return t >= ob.startSec && t <= ob.speechEndSec; });
+      eBins[i] = activeB ? (0.35 + 0.4 * Math.abs(Math.sin(t * 7.4)) + 0.2 * Math.abs(Math.sin(t * 17.3))) : 0.06;
+    }
+    return { isRealAudio: false, totalDur: totalDur, beats: outBeats, energyBins: eBins, binDt: binDt };
+  }
+
+  // --- Fetch & Stitch Real Gemini 3.8 TTS Audio ---
+  async function fetchGeminiTtsFloat32(personalKey, text, voiceName, toneStyle) {
+    var cacheKey = voiceName + '|' + cleanText(toneStyle) + '|' + cleanText(text);
+    if (beatAudioCache.has(cacheKey)) return beatAudioCache.get(cacheKey);
+    var trimmed = cleanText(text).slice(0, 3800), lastErr = 'TTS request failed';
+    for (var i = 0; i < TTS_MODELS.length; i++) {
+      var model = TTS_MODELS[i], req = buildGeminiRequest(model, personalKey);
+      if (!req) throw new Error('Proxy URL missing');
+      var res = await fetch(req.url, {
+        method: 'POST', headers: req.headers,
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: trimmed, speechMetadata: { style: toneStyle || 'crisp engaging short video narration' } }] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: voiceName } } }
+        })
+      });
+      var data = await res.json();
+      if (res.status === 403 && data && data.error && /origin/i.test(data.error.message || '')) {
+        throw new Error('Origin blocked by proxy (' + (location.origin || 'file://') + '). Open GitHub Pages or save a personal API key.');
+      }
+      var parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+      var ap = parts.find(function (p) { return (p.inlineData && p.inlineData.data) || (p.inline_data && p.inline_data.data); });
+      if (ap) {
+        var inl = ap.inlineData || ap.inline_data;
+        var wavBlob = bytesToWavBlob(base64ToBytes(inl.data), inl.mimeType || inl.mime_type || '');
+        var f32 = await wavBlobToFloat32(wavBlob, TARGET_SR);
+        beatAudioCache.set(cacheKey, f32);
+        return f32;
+      }
+      lastErr = (data.error && data.error.message) || ('HTTP ' + res.status);
+    }
+    throw new Error(lastErr);
+  }
+
+  async function synthesizeFullAudioTimeline(statusCb, progCb) {
+    if (!currentProject || !currentProject.beats || !currentProject.beats.length) throw new Error('No beats to synthesize.');
+    var personalKey = safeGet('gemini_api_key') || '';
+    if (!personalKey && (!hasProxyConfigured() || !isProxyOriginAllowed())) {
+      throw new Error('Origin blocked — deploy on GitHub Pages or add a personal Gemini API key.');
+    }
+    var runId = ++activeSynthRunId;
+    var pair = getVoicePair();
+    var segs = [], outBeats = [], cursorSec = 0.14;
+    // Lead-in silence (0.14s) so hook SFX punch lands cleanly
+    segs.push(new Float32Array(Math.floor(TARGET_SR * 0.14)));
+
+    for (var i = 0; i < currentProject.beats.length; i++) {
+      if (runId !== activeSynthRunId) throw new Error('Cancelled');
+      var b = currentProject.beats[i];
+      var voice = b.speaker === 'B' ? pair.B : pair.A;
+      if (statusCb) statusCb('Synthesizing beat ' + (i + 1) + ' / ' + currentProject.beats.length + ' (' + voice + ')...');
+      if (progCb) progCb((i / currentProject.beats.length) * 90);
+
+      var f32 = await fetchGeminiTtsFloat32(personalKey, b.text, voice, b.voice_style);
+      if (runId !== activeSynthRunId) throw new Error('Cancelled');
+
+      var tokens = tokenizeBeat(b.text);
+      var wordTimes = alignSegmentWords(f32, TARGET_SR, tokens, cursorSec);
+      var speakDur = f32.length / TARGET_SR;
+      segs.push(f32);
+
+      var cdSec = Number(b.countdown_sec || 0);
+      var gapAfter = cdSec > 0 ? (0.14 + cdSec + 0.28) : 0.28;
+      var cdStart = cdSec > 0 ? (cursorSec + speakDur + 0.14) : -1;
+      var cdEnd = cdSec > 0 ? (cdStart + cdSec) : -1;
+      segs.push(new Float32Array(Math.floor(TARGET_SR * gapAfter)));
+
+      outBeats.push({
+        beatIdx: i, beat: b, startSec: cursorSec, speechEndSec: cursorSec + speakDur,
+        endSec: cursorSec + speakDur + gapAfter,
+        countdownStartSec: cdStart, countdownEndSec: cdEnd,
+        tokens: tokens, wordTimes: wordTimes
+      });
+      cursorSec += speakDur + gapAfter;
+      if (i < currentProject.beats.length - 1) await sleep(160);
+    }
+
+    // Tail padding (0.35s)
+    segs.push(new Float32Array(Math.floor(TARGET_SR * 0.35)));
+    cursorSec += 0.35;
+
+    var totalLen = 0;
+    segs.forEach(function (s) { totalLen += s.length; });
+    var stitched = new Float32Array(totalLen), off = 0;
+    segs.forEach(function (s) { stitched.set(s, off); off += s.length; });
+
+    masterFloat32 = stitched;
+    masterWavBlob = float32ToWavBlob(stitched, TARGET_SR);
+    var ctx = ensureAudioCtx();
+    if (ctx) {
+      masterAudioBuffer = ctx.createBuffer(1, stitched.length, TARGET_SR);
+      masterAudioBuffer.copyToChannel(stitched, 0);
+    }
+    var binDt = 0.05;
+    timeline = {
+      isRealAudio: true, totalDur: stitched.length / TARGET_SR,
+      beats: outBeats, energyBins: computeEnergyBins(stitched, TARGET_SR, binDt), binDt: binDt
+    };
+    if ($('audioModePill')) {
+      $('audioModePill').textContent = 'SYNCED TTS ✓';
+      $('audioModePill').style.color = '#22c55e';
+    }
+    if ($('timeDur')) $('timeDur').textContent = formatSec(timeline.totalDur);
+    if (progCb) progCb(100);
+    if (statusCb) statusCb('Synced ' + currentProject.beats.length + ' beats (' + timeline.totalDur.toFixed(1) + 's)!');
+    return timeline;
+  }
+
+  function invalidateAudioSync() {
+    masterFloat32 = null; masterWavBlob = null; masterAudioBuffer = null;
+    timeline = buildTimedPreviewTimeline(currentProject);
+    if ($('audioModePill')) {
+      $('audioModePill').textContent = 'TIMED PREVIEW';
+      $('audioModePill').style.color = 'var(--muted)';
+    }
+    if (timeline && $('timeDur')) $('timeDur').textContent = formatSec(timeline.totalDur);
+  }
+
+  // ===== END OF PART 2 OF 3 (Reply "Part 3" to finish through </html>) =====
+  // --- Canvas & Text Helpers ---
+  var canvas = $('studioCanvas');
+  var cctx = canvas ? canvas.getContext('2d') : null;
+  var activeRecordDest = null;
+
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var words = cleanText(text).split(/\s+/).filter(Boolean);
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var test = cur ? (cur + ' ' + w) : w;
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur);
+        cur = w;
+        if (maxLines && lines.length >= maxLines) return lines;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur && (!maxLines || lines.length < maxLines)) lines.push(cur);
+    return lines;
+  }
+
+  function drawCoverMedia(ctx, mediaEl, mw, mh, zoom) {
+    if (!mediaEl || !mw || !mh) return;
+    var canvasRatio = CW / CH;
+    var mediaRatio = mw / mh;
+    var drawW = CW, drawH = CH;
+    if (mediaRatio > canvasRatio) {
+      drawH = CH;
+      drawW = CH * mediaRatio;
+    } else {
+      drawW = CW;
+      drawH = CW / mediaRatio;
+    }
+    drawW *= zoom;
+    drawH *= zoom;
+    ctx.drawImage(mediaEl, (CW - drawW) / 2, (CH - drawH) / 2, drawW, drawH);
+  }
+
+  function getEnergyAt(sec) {
+    if (!timeline || !timeline.energyBins || !timeline.energyBins.length) return 0.1;
+    var idx = Math.floor(sec / (timeline.binDt || 0.05));
+    idx = Math.max(0, Math.min(timeline.energyBins.length - 1, idx));
+    return timeline.energyBins[idx] || 0;
+  }
+
+  function getActiveBeatState(sec) {
+    if (!timeline || !timeline.beats || !timeline.beats.length) return null;
+    var list = timeline.beats;
+    var foundIdx = list.length - 1;
+    for (var i = 0; i < list.length; i++) {
+      if (sec <= list[i].endSec) { foundIdx = i; break; }
+    }
+    var ob = list[foundIdx];
+    var activeWordIdx = -1;
+    for (var w = 0; w < ob.wordTimes.length; w++) {
+      if (sec >= ob.wordTimes[w].startSec) activeWordIdx = w;
+      else break;
+    }
+    var inCountdown = ob.countdownStartSec >= 0 && sec >= ob.countdownStartSec && sec <= ob.countdownEndSec;
+    var countdownRem = inCountdown ? Math.max(0, ob.countdownEndSec - sec) : 0;
+    return {
+      beatIdx: foundIdx,
+      ob: ob,
+      beat: ob.beat,
+      activeWordIdx: activeWordIdx,
+      inCountdown: inCountdown,
+      countdownRem: countdownRem,
+      beatAge: Math.max(0, sec - ob.startSec),
+      beatDur: Math.max(0.4, ob.endSec - ob.startSec)
+    };
+  }
+
+  function drawParticles(ctx, sec, accent, energy, mode) {
+    var count = mode === 'kavya' ? 42 : (mode === 'story' ? 32 : 20);
+    ctx.save();
+    for (var i = 0; i < Math.min(count, particles.length); i++) {
+      var p = particles[i];
+      if (mode === 'kavya') {
+        // Gentle slanted rain/glowing mist droplets
+        var ry = ((p.y + sec * (0.14 + (i % 5) * 0.03)) % 1.1) * CH - 80;
+        var rx = ((p.x + sec * 0.025) % 1.05) * CW - 20;
+        ctx.strokeStyle = rgba(accent, p.alpha * 0.45);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 8, ry + 34);
+        ctx.stroke();
+      } else {
+        var px = ((p.x + p.vx * sec + 10) % 1) * CW;
+        var py = ((p.y + p.vy * sec + 10) % 1) * CH;
+        var rad = p.r * (1 + energy * 0.75 + Math.sin(sec * 2 + p.phase) * 0.25);
+        ctx.fillStyle = rgba(accent, p.alpha * (0.55 + energy * 0.55));
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawKineticCaptions(ctx, ob, activeWordIdx, centerY, accent, pal, energy, opts) {
+    var tokens = ob.tokens || [];
+    if (!tokens.length) return;
+    var isSerif = Boolean(opts && opts.serif);
+    var chunkSize = (opts && opts.chunkSize) || 3;
+    var maxWidth = (opts && opts.maxWidth) || 880;
+    var baseSize = (opts && opts.fontSize) || 78;
+
+    var wi = Math.max(0, activeWordIdx);
+    var chunkStart = Math.floor(wi / chunkSize) * chunkSize;
+    var slice = tokens.slice(chunkStart, chunkStart + chunkSize);
+    if (!slice.length) return;
+
+    var fontFamily = isSerif ? '"Cormorant Garamond", "Playfair Display", Georgia, serif' : '"Outfit", "Plus Jakarta Sans", sans-serif';
+    var fontWeight = isSerif ? '700' : '900';
+
+    // Shrink font slightly if chunk words are long
+    var fontSize = baseSize;
+    var totalW = 0;
+    for (var s = 0; s < 4; s++) {
+      ctx.font = fontWeight + ' ' + fontSize + 'px ' + fontFamily;
+      totalW = 0;
+      for (var m = 0; m < slice.length; m++) {
+        totalW += ctx.measureText(slice[m].word + (m < slice.length - 1 ? ' ' : '')).width + 18;
+      }
+      if (totalW <= maxWidth || fontSize <= 48) break;
+      fontSize -= 8;
+    }
+
+    // Wrap into max 2 centered rows if still wider than maxWidth
+    ctx.font = fontWeight + ' ' + fontSize + 'px ' + fontFamily;
+    var rows = [[]], rowW = 0;
+    slice.forEach(function (tok, idx) {
+      var wordText = isSerif ? tok.word : tok.word.toUpperCase();
+      var w = ctx.measureText(wordText).width + 24;
+      if (rowW + w > maxWidth && rows[rows.length - 1].length > 0 && rows.length < 2) {
+        rows.push([]);
+        rowW = 0;
+      }
+      rows[rows.length - 1].push({ word: wordText, globalIdx: chunkStart + idx, w: w });
+      rowW += w;
+    });
+
+    var lineH = fontSize * 1.24;
+    var startY = centerY - ((rows.length - 1) * lineH) / 2;
+
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    rows.forEach(function (row, rIdx) {
+      var rw = row.reduce(function (acc, it) { return acc + it.w; }, 0);
+      var x = (CW - rw) / 2;
+      var y = startY + rIdx * lineH;
+
+      row.forEach(function (item) {
+        var isCurrent = item.globalIdx === activeWordIdx;
+        var isSpoken = item.globalIdx < activeWordIdx;
+        var cx = x + item.w / 2;
+        var cy = y;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (isCurrent) {
+          var pop = 1.07 + energy * 0.08;
+          ctx.scale(pop, pop);
+          var padW = item.w + 10;
+          var padH = fontSize * 1.12;
+          ctx.fillStyle = isSerif ? rgba(accent, 0.22) : accent;
+          drawRoundRect(ctx, -padW / 2, -padH / 2, padW, padH, 18);
+          ctx.fill();
+          ctx.shadowColor = rgba(accent, 0.65);
+          ctx.shadowBlur = 24;
+          ctx.fillStyle = isSerif ? '#ffffff' : (pal.id === 'paper' ? '#ffffff' : '#050b14');
+        } else {
+          ctx.fillStyle = isSpoken ? pal.text : rgba(pal.text, 0.48);
+          ctx.shadowColor = 'rgba(0,0,0,0.75)';
+          ctx.shadowBlur = 14;
+        }
+        ctx.textAlign = 'center';
+        ctx.fillText(item.word, 0, 2);
+        ctx.restore();
+        x += item.w;
+      });
+    });
+    ctx.restore();
+  }
+
+  function drawBrandAndProgress(ctx, sec, pal, accent, watermark, modeLabel, isLoopHint) {
+    var totalDur = (timeline && timeline.totalDur) || 1;
+    var prog = Math.max(0, Math.min(1, sec / totalDur));
+
+    // Top thin progress track
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.fillRect(0, 0, CW, 12);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, CW * prog, 12);
+
+    // Subtle brand stamp above safe bottom zone
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = '800 24px "Outfit", sans-serif';
+    ctx.fillStyle = rgba(pal.text, 0.56);
+    var wm = (watermark || 'SUAESTHETIC').toUpperCase();
+    ctx.fillText(wm + (modeLabel ? '  •  ' + modeLabel : ''), CW / 2, 1520);
+    if (isLoopHint) {
+      ctx.font = '700 22px "Inter", sans-serif';
+      ctx.fillStyle = rgba(accent, 0.85);
+      ctx.fillText('↻ WATCH AGAIN FOR THE LOOP', CW / 2, 1468);
+    }
+    ctx.restore();
+  }
+
+  function drawSafeZonesOverlay(ctx) {
+    // Only visible on live monitor, never during MediaRecorder export
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+    ctx.fillRect(0, 0, CW, 160);
+    ctx.fillRect(0, CH - 360, CW, 360);
+    ctx.fillRect(CW - 150, 740, 150, 820);
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.72)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([12, 10]);
+    ctx.strokeRect(18, 160, CW - 168, CH - 520);
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '700 26px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('TOP UI ZONE (160px)', CW / 2, 92);
+    ctx.fillText('BOTTOM SHORTS / REELS UI (360px)', CW / 2, CH - 180);
+    ctx.restore();
+  }
+
+  function renderStudioFrame(sec, forExport) {
+    if (!cctx || !currentProject) return;
+    var ctx = cctx;
+    var pal = getPalette(currentPalId);
+    var mode = currentProject.mode || currentMode || 'debate';
+    var state = getActiveBeatState(sec);
+    var energy = getEnergyAt(sec);
+    var beat = state ? state.beat : currentProject.beats[0];
+    var accent = (beat && /^#[0-9a-f]{6}$/i.test(beat.accent_hex || '')) ? beat.accent_hex : pal.accent;
+    var watermark = ($('watermarkInput') && $('watermarkInput').value.trim()) || 'SUAESTHETIC';
+
+    ctx.save();
+    // 1. Background (Custom B-Roll or Procedural Gradient + Motion)
+    var hasCustomVid = brollType === 'video' && $('brollVideo') && $('brollVideo').readyState >= 2 && $('brollVideo').videoWidth > 0;
+    var hasCustomImg = brollType === 'image' && brollImgEl && brollImgEl.complete && brollImgEl.naturalWidth > 0;
+    var subtleZoom = 1.0 + Math.min(0.08, (state ? (state.beatAge / state.beatDur) * 0.065 : 0));
+
+    if (hasCustomVid) {
+      drawCoverMedia(ctx, $('brollVideo'), $('brollVideo').videoWidth, $('brollVideo').videoHeight, subtleZoom);
+      ctx.fillStyle = 'rgba(6, 9, 16, 0.56)';
+      ctx.fillRect(0, 0, CW, CH);
+    } else if (hasCustomImg) {
+      drawCoverMedia(ctx, brollImgEl, brollImgEl.naturalWidth, brollImgEl.naturalHeight, subtleZoom);
+      ctx.fillStyle = 'rgba(6, 9, 16, 0.58)';
+      ctx.fillRect(0, 0, CW, CH);
+    } else {
+      var bgGrad = ctx.createLinearGradient(0, 0, CW, CH);
+      bgGrad.addColorStop(0, pal.bg1);
+      bgGrad.addColorStop(1, pal.bg2);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, CW, CH);
+
+      // Ambient pulsing spotlight tied to energyBins
+      var spY = mode === 'debate' ? (beat && beat.speaker === 'B' ? 1280 : 540) : 780;
+      var rad = ctx.createRadialGradient(CW / 2, spY, 40, CW / 2, spY, 680 + energy * 180);
+      rad.addColorStop(0, rgba(accent, 0.24 + energy * 0.14));
+      rad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, CW, CH);
+    }
+
+    drawParticles(ctx, sec, accent, energy, mode);
+
+    // Subtle beat-transition flash
+    var flashAge = sec - beatFlashStartSec;
+    if (flashAge >= 0 && flashAge < 0.26) {
+      ctx.fillStyle = rgba(currentBeatFlashColor, (1 - flashAge / 0.26) * 0.18);
+      ctx.fillRect(0, 0, CW, CH);
+    }
+
+    // 2. Mode-Specific 9:16 Visual Choreography
+    if (state) {
+      if (mode === 'debate') {
+        var spA = state.beat.speaker !== 'B';
+        var colA = pal.accent, colB = pal.accentB;
+
+        // Top Panel (Side A)
+        ctx.fillStyle = spA ? rgba(colA, 0.16 + energy * 0.1) : 'rgba(5,8,15,0.42)';
+        drawRoundRect(ctx, 48, 195, CW - 96, 515, 34); ctx.fill();
+        ctx.strokeStyle = spA ? colA : rgba(colA, 0.25);
+        ctx.lineWidth = spA ? 6 + energy * 4 : 2.5;
+        ctx.stroke();
+
+        // Bottom Panel (Side B)
+        ctx.fillStyle = !spA ? rgba(colB, 0.16 + energy * 0.1) : 'rgba(5,8,15,0.42)';
+        drawRoundRect(ctx, 48, 995, CW - 96, 440, 34); ctx.fill();
+        ctx.strokeStyle = !spA ? colB : rgba(colB, 0.25);
+        ctx.lineWidth = !spA ? 6 + energy * 4 : 2.5;
+        ctx.stroke();
+
+        // Panel Labels & Energy Visualizer Bars
+        ctx.textAlign = 'center';
+        ctx.font = '800 30px "Outfit", sans-serif';
+        ctx.fillStyle = spA ? colA : rgba(colA, 0.55);
+        ctx.fillText('SIDE A  •  ' + (currentProject.side_a_label || 'BOOK A').toUpperCase().slice(0, 22), CW / 2, 268);
+
+        ctx.font = '900 54px "Outfit", sans-serif';
+        ctx.fillStyle = spA ? pal.text : rgba(pal.text, 0.42);
+        wrapLines(ctx, currentProject.side_a_label || 'Book A', 820, 2).forEach(function (ln, li) {
+          ctx.fillText(ln, CW / 2, 385 + li * 66);
+        });
+
+        ctx.font = '800 30px "Outfit", sans-serif';
+        ctx.fillStyle = !spA ? colB : rgba(colB, 0.55);
+        ctx.fillText('SIDE B  •  ' + (currentProject.side_b_label || 'BOOK B').toUpperCase().slice(0, 22), CW / 2, 1072);
+
+        ctx.font = '900 54px "Outfit", sans-serif';
+        ctx.fillStyle = !spA ? pal.text : rgba(pal.text, 0.42);
+        wrapLines(ctx, currentProject.side_b_label || 'Book B', 820, 2).forEach(function (ln, li) {
+          ctx.fillText(ln, CW / 2, 1185 + li * 66);
+        });
+
+        // Radial audio bars for active speaker
+        var barY = spA ? 565 : 1345;
+        var barCol = spA ? colA : colB;
+        ctx.fillStyle = barCol;
+        for (var bi = -6; bi <= 6; bi++) {
+          var bh = 18 + Math.max(0, (1 - Math.abs(bi) / 7)) * (energy * 95 + Math.abs(Math.sin(sec * 11 + bi)) * 28);
+          drawRoundRect(ctx, CW / 2 + bi * 28 - 8, barY - bh / 2, 16, bh, 8);
+          ctx.fill();
+        }
+
+        // VS center seam + Kinetic captions right in the center
+        ctx.fillStyle = '#090c14';
+        drawRoundRect(ctx, 28, 728, CW - 56, 248, 28); ctx.fill();
+        ctx.strokeStyle = spA ? colA : colB;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        drawKineticCaptions(ctx, state.ob, state.activeWordIdx, 852, spA ? colA : colB, pal, energy, { chunkSize: 3, fontSize: 66, maxWidth: 920 });
+
+        if (state.beat.hook_role === 'cta_loop') {
+          ctx.fillStyle = '#22c55e';
+          drawRoundRect(ctx, CW / 2 - 220, 1455, 440, 56, 28); ctx.fill();
+          ctx.fillStyle = '#041b0d'; ctx.font = '900 26px "Outfit", sans-serif';
+          ctx.fillText('COMMENT A OR B ▼', CW / 2, 1492);
+        }
+
+      } else if (mode === 'story') {
+        // Noir border frame + spotlight + glowing badge
+        ctx.strokeStyle = rgba(accent, 0.45 + energy * 0.25);
+        ctx.lineWidth = 4;
+        drawRoundRect(ctx, 46, 184, CW - 92, CH - 560, 26); ctx.stroke();
+
+        // Subtle dark radial vignette
+        var vig = ctx.createRadialGradient(CW / 2, 780, 140, CW / 2, 780, 860);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.68)');
+        ctx.fillStyle = vig; ctx.fillRect(0, 0, CW, CH);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = rgba(accent, 0.18);
+        drawRoundRect(ctx, CW / 2 - 210, 250, 420, 62, 31); ctx.fill();
+        ctx.strokeStyle = accent; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = accent; ctx.font = '900 28px "JetBrains Mono", monospace';
+        ctx.fillText((state.beat.tag || 'LAW').toUpperCase().slice(0, 20), CW / 2, 290);
+
+        ctx.fillStyle = rgba(pal.text, 0.8);
+        ctx.font = '700 40px "Playfair Display", Georgia, serif';
+        wrapLines(ctx, currentProject.headline || '', 840, 2).forEach(function (ln, li) {
+          ctx.fillText(ln, CW / 2, 410 + li * 52);
+        });
+
+        // Expanding central waveform line
+        ctx.fillStyle = accent;
+        var lineW = 140 + energy * 420;
+        drawRoundRect(ctx, CW / 2 - lineW / 2, 540, lineW, 6, 3); ctx.fill();
+
+        drawKineticCaptions(ctx, state.ob, state.activeWordIdx, 890, accent, pal, energy, { chunkSize: 3, fontSize: 80, maxWidth: 860 });
+
+      } else if (mode === 'quiz') {
+        // BrainTrap Interactive Quiz Card + 5s Countdown Arc
+        ctx.textAlign = 'center';
+        ctx.fillStyle = accent;
+        drawRoundRect(ctx, CW / 2 - 200, 206, 400, 58, 29); ctx.fill();
+        ctx.fillStyle = '#041b0d'; ctx.font = '900 26px "Outfit", sans-serif';
+        ctx.fillText((state.beat.tag || 'BRAINTRAP QUIZ').toUpperCase().slice(0, 20), CW / 2, 244);
+
+        var quizBeat = currentProject.beats.find(function (b) { return Array.isArray(b.quiz_options) && b.quiz_options.length; });
+        var isReveal = state.beatIdx > (quizBeat ? currentProject.beats.indexOf(quizBeat) : 99);
+
+        if (state.inCountdown && state.ob.countdownStartSec >= 0) {
+          // Shrinking countdown ring
+          var frac = Math.max(0, Math.min(1, state.countdownRem / Math.max(1, Number(state.beat.countdown_sec || 5))));
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 18;
+          ctx.beginPath(); ctx.arc(CW / 2, 465, 110, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = frac < 0.35 ? '#fb7185' : '#f59e0b'; ctx.lineWidth = 18; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(CW / 2, 465, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke();
+          ctx.fillStyle = pal.text; ctx.font = '900 84px "Outfit", sans-serif';
+          ctx.fillText(String(Math.ceil(state.countdownRem)), CW / 2, 492);
+          ctx.restore();
+        } else {
+          drawKineticCaptions(ctx, state.ob, state.activeWordIdx, 455, accent, pal, energy, { chunkSize: 4, fontSize: 60, maxWidth: 880 });
+        }
+
+        if (quizBeat && Array.isArray(quizBeat.quiz_options)) {
+          var yOpt = 700;
+          quizBeat.quiz_options.slice(0, 3).forEach(function (optText, oi) {
+            var isRight = oi === Number(quizBeat.quiz_correct);
+            var bgCol = isReveal ? (isRight ? 'rgba(34,197,94,0.28)' : 'rgba(251,113,133,0.14)') : 'rgba(255,255,255,0.07)';
+            var brCol = isReveal ? (isRight ? '#22c55e' : 'rgba(251,113,133,0.45)') : 'rgba(255,255,255,0.2)';
+            ctx.fillStyle = bgCol;
+            drawRoundRect(ctx, 76, yOpt, CW - 152, 165, 26); ctx.fill();
+            ctx.strokeStyle = brCol; ctx.lineWidth = (isReveal && isRight) ? 7 : 3; ctx.stroke();
+            ctx.fillStyle = (isReveal && isRight) ? '#86efac' : pal.text;
+            ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'left';
+            wrapLines(ctx, optText, CW - 250, 2).forEach(function (ln, li) {
+              ctx.fillText(ln, 126, yOpt + 72 + li * 48);
+            });
+            if (isReveal && isRight) {
+              ctx.textAlign = 'right'; ctx.fillStyle = '#22c55e'; ctx.font = '900 42px sans-serif';
+              ctx.fillText('✓', CW - 115, yOpt + 95);
+            }
+            yOpt += 196;
+          });
+          if (isReveal && quizBeat.quiz_reveal) {
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#22c55e'; ctx.font = '900 34px "JetBrains Mono", monospace';
+            ctx.fillText('BIAS: ' + quizBeat.quiz_reveal.toUpperCase().slice(0, 26), CW / 2, 1365);
+          }
+        }
+
+      } else if (mode === 'kavya') {
+        // Breathing minimalist Bauhaus rings + glowing serif poetry
+        ctx.save();
+        for (var ri = 0; ri < 3; ri++) {
+          var ringR = 230 + ri * 95 + energy * 40 + Math.sin(sec * 1.6 + ri) * 14;
+          ctx.strokeStyle = rgba(accent, 0.22 - ri * 0.055);
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(CW / 2, 820, ringR, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = rgba(accent, 0.9);
+        ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(currentProject.headline || 'Khamosh Alfaaz', CW / 2, 290);
+
+        drawKineticCaptions(ctx, state.ob, state.activeWordIdx, 820, accent, pal, energy, { serif: true, chunkSize: 5, fontSize: 74, maxWidth: 850 });
+
+      } else {
+        // LensFlip: bold shifting angle card & glowing geometric prism
+        ctx.save();
+        ctx.translate(CW / 2, 410);
+        ctx.rotate(sec * 0.25);
+        ctx.strokeStyle = rgba(accent, 0.52);
+        ctx.lineWidth = 5;
+        var s = 120 + energy * 32;
+        ctx.strokeRect(-s / 2, -s / 2, s, s);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = rgba(pal.text, 0.25);
+        ctx.strokeRect(-s / 2, -s / 2, s, s);
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = accent;
+        drawRoundRect(ctx, CW / 2 - 220, 560, 440, 68, 34); ctx.fill();
+        ctx.fillStyle = '#060c14'; ctx.font = '900 30px "Outfit", sans-serif';
+        ctx.fillText('ANGLE ' + (state.beatIdx + 1) + '  •  ' + (state.beat.tag || 'LENS').toUpperCase().slice(0, 14), CW / 2, 604);
+
+        ctx.fillStyle = rgba(pal.text, 0.65); ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText((currentProject.headline || '').slice(0, 32), CW / 2, 250);
+
+        drawKineticCaptions(ctx, state.ob, state.activeWordIdx, 960, accent, pal, energy, { chunkSize: 3, fontSize: 76, maxWidth: 880 });
+      }
+    }
+
+    var isLoopEnding = mode === 'kavya' && ($('kavyaSubtypeSelect') && $('kavyaSubtypeSelect').value === 'stoic_loop');
+    drawBrandAndProgress(ctx, sec, pal, accent, watermark, (MODES[mode] && MODES[mode].label.toUpperCase()) || '', isLoopEnding);
+
+    if (!forExport && showSafeZones) drawSafeZonesOverlay(ctx);
+    ctx.restore();
+  }
+
+  // --- Playback & MediaRecorder Video Export ---
+  function pickSupportedVideoMime() {
+    if (typeof MediaRecorder === 'undefined') return null;
+    var candidates = [
+      { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4' },
+      { mime: 'video/mp4', ext: 'mp4' },
+      { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+      { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+      { mime: 'video/webm', ext: 'webm' }
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      try {
+        if (MediaRecorder.isTypeSupported(candidates[i].mime)) return candidates[i];
+      } catch (e) {}
+    }
+    return { mime: '', ext: 'webm' };
+  }
+
+  function resetSfxTrackers() {
+    lastBeatIdxFired = -1;
+    lastCountdownTickFired = -1;
+    lastRevealFiredBeat = -1;
+    beatFlashStartSec = -99;
+  }
+
+  function stopPlayback() {
+    isPlaying = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (activeVoiceNode) { try { activeVoiceNode.onended = null; activeVoiceNode.stop(); activeVoiceNode.disconnect(); } catch (e) {} activeVoiceNode = null; }
+    stopAmbientDrone();
+    activeRecordDest = null;
+    if (brollType === 'video' && $('brollVideo')) { try { $('brollVideo').pause(); } catch (e) {} }
+    if ($('playPreviewBtn')) $('playPreviewBtn').textContent = '▶ Preview';
+  }
+
+  function startPlayback(fromSec, onComplete, extraDest) {
+    stopPlayback();
+    if (!timeline) timeline = buildTimedPreviewTimeline(currentProject);
+    if (!timeline) return;
+
+    var ctx = ensureAudioCtx();
+    activeRecordDest = extraDest || null;
+    playOffsetSec = Math.max(0, Math.min(fromSec || 0, Math.max(0, timeline.totalDur - 0.05)));
+    playheadSec = playOffsetSec;
+    isPlaying = true;
+    resetSfxTrackers();
+    if ($('playPreviewBtn')) $('playPreviewBtn').textContent = '⏸ Pause';
+
+    if (brollType === 'video' && $('brollVideo')) {
+      try {
+        var vd = $('brollVideo');
+        if (vd.duration > 0) vd.currentTime = playOffsetSec % vd.duration;
+        vd.play().catch(function () {});
+      } catch (e) {}
+    }
+
+    if (ctx) startAmbientDrone(currentProject.mode || currentMode, extraDest);
+
+    if (masterAudioBuffer && ctx) {
+      var src = ctx.createBufferSource();
+      src.buffer = masterAudioBuffer;
+      src.connect(ctx.destination);
+      if (extraDest) src.connect(extraDest);
+      src.start(0, playOffsetSec);
+      activeVoiceNode = src;
+      playStartCtxTime = ctx.currentTime;
+    } else {
+      playStartPerfTime = performance.now();
+    }
+
+    function tick() {
+      if (!isPlaying) return;
+      var elapsed = (masterAudioBuffer && ctx) ? (ctx.currentTime - playStartCtxTime) : ((performance.now() - playStartPerfTime) / 1000);
+      playheadSec = playOffsetSec + elapsed;
+
+      var st = getActiveBeatState(playheadSec);
+      if (st) {
+        if (st.beatIdx !== lastBeatIdxFired) {
+          if (st.beatIdx === 0) triggerSfx('hook', activeRecordDest);
+          else triggerSfx('whoosh', activeRecordDest);
+          lastBeatIdxFired = st.beatIdx;
+          beatFlashStartSec = playheadSec;
+          currentBeatFlashColor = st.beat.accent_hex || getPalette().accent;
+        }
+        if (st.inCountdown) {
+          var tickSec = Math.ceil(st.countdownRem);
+          if (tickSec !== lastCountdownTickFired && tickSec > 0) {
+            lastCountdownTickFired = tickSec;
+            triggerSfx('tick', activeRecordDest);
+          }
+        }
+        if (currentMode === 'quiz' && st.beat.hook_role === 'cta_loop' && lastRevealFiredBeat !== st.beatIdx) {
+          lastRevealFiredBeat = st.beatIdx;
+          triggerSfx('reveal', activeRecordDest);
+        }
+      }
+
+      if (playheadSec >= timeline.totalDur) {
+        playheadSec = timeline.totalDur;
+        renderStudioFrame(playheadSec, isRecording);
+        if ($('timeCur')) $('timeCur').textContent = formatSec(playheadSec);
+        if ($('timelineRange')) $('timelineRange').value = '1000';
+        stopPlayback();
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+
+      renderStudioFrame(playheadSec, isRecording);
+      if ($('timeCur')) $('timeCur').textContent = formatSec(playheadSec);
+      if (!isScrubbing && $('timelineRange')) $('timelineRange').value = String(Math.round((playheadSec / timeline.totalDur) * 1000));
+      if (isRecording && $('exportProgFill')) $('exportProgFill').style.width = Math.round((playheadSec / timeline.totalDur) * 100) + '%';
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  async function ensureAudioReadyForExport(btnEl) {
+    if (masterAudioBuffer && masterWavBlob && timeline && timeline.isRealAudio) return true;
+    var personalKey = safeGet('gemini_api_key') || '';
+    if (!personalKey && (!hasProxyConfigured() || !isProxyOriginAllowed())) return false;
+    $('exportProgBar').style.display = 'block';
+    if (btnEl) btnEl.disabled = true;
+    try {
+      await synthesizeFullAudioTimeline(
+        function (m) { $('exportStatus').textContent = m; },
+        function (p) { $('exportProgFill').style.width = p.toFixed(0) + '%'; }
+      );
+      return true;
+    } catch (e) {
+      $('exportStatus').textContent = 'TTS error: ' + ((e && e.message) || 'failed');
+      return false;
+    } finally {
+      if (btnEl) btnEl.disabled = false;
+    }
+  }
+
+  async function exportVideoFile() {
+    if (isRecording) return;
+    if (!canvas || !canvas.captureStream || typeof MediaRecorder === 'undefined') {
+      showToast('MediaRecorder / canvas capture is not supported in this browser');
+      return;
+    }
+    ensureAudioCtx();
+    var hasVoice = await ensureAudioReadyForExport($('exportVideoBtn'));
+    if (!hasVoice) {
+      var okSilent = confirm('Gemini voice audio is not synthesized yet (blocked origin or error). Record a visual + SFX/drone preview video with no voiceover?');
+      if (!okSilent) return;
+    }
+
+    var pick = pickSupportedVideoMime();
+    var ctx = ensureAudioCtx();
+    var recordDest = ctx ? ctx.createMediaStreamDestination() : null;
+    var videoStream = canvas.captureStream(30);
+    var combinedTracks = videoStream.getVideoTracks().slice();
+    if (recordDest) combinedTracks = combinedTracks.concat(recordDest.stream.getAudioTracks());
+    var combinedStream = new MediaStream(combinedTracks);
+
+    var opts = pick && pick.mime ? { mimeType: pick.mime, videoBitsPerSecond: 4500000 } : { videoBitsPerSecond: 4000000 };
+    var recorder;
+    try { recorder = new MediaRecorder(combinedStream, opts); }
+    catch (e) { recorder = new MediaRecorder(combinedStream); }
+
+    var chunks = [];
+    isRecording = true;
+    $('exportVideoBtn').disabled = true;
+    $('renderAudioBtn').disabled = true;
+    $('exportProgBar').style.display = 'block';
+    $('exportProgFill').style.width = '0%';
+    $('exportStatus').textContent = 'Recording live 9:16 .' + (pick ? pick.ext : 'webm') + ' — keep this tab open...';
+
+    recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+    recorder.onerror = function () {
+      isRecording = false;
+      $('exportVideoBtn').disabled = false; $('renderAudioBtn').disabled = false;
+      $('exportStatus').textContent = 'Recording failed on this browser.';
+    };
+    recorder.onstop = function () {
+      combinedStream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
+      isRecording = false;
+      $('exportVideoBtn').disabled = false; $('renderAudioBtn').disabled = false;
+      if (!chunks.length) { $('exportStatus').textContent = 'No video frames captured.'; return; }
+      var outType = (pick && pick.mime) || recorder.mimeType || 'video/webm';
+      var outExt = outType.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+      var blob = new Blob(chunks, { type: outType });
+      var fname = slugKey((currentProject && currentProject.headline) || 'short') + '_9x16.' + outExt;
+      triggerDownload(blob, fname);
+      var mb = (blob.size / (1024 * 1024)).toFixed(1);
+      $('exportStatus').textContent = 'Downloaded ' + fname + ' (' + mb + ' MB)!';
+      showToast('Video exported (' + mb + ' MB .' + outExt + ')');
+      renderStudioFrame(0, false);
+    };
+
+    recorder.start(200);
+    startPlayback(0, function () {
+      setTimeout(function () {
+        if (recorder && recorder.state === 'recording') recorder.stop();
+      }, 280);
+    }, recordDest);
+  }
+
+  function exportThumbnailCover() {
+    var sec = (timeline && timeline.totalDur) ? Math.min(0.8, timeline.totalDur * 0.1) : 0.4;
+    renderStudioFrame(sec, true);
+    canvas.toBlob(function (blob) {
+      if (blob) triggerDownload(blob, slugKey(currentProject.headline || 'short') + '_cover_9x16.jpg');
+      showToast('9:16 cover JPG saved!');
+      renderStudioFrame(playheadSec, false);
+    }, 'image/jpeg', 0.94);
+  }
+
+  // --- UI Renderers: Mode, Palette, Beats, SEO, Saved Projects ---
+  function renderPaletteGrid() {
+    $('paletteGrid').innerHTML = PALETTES.map(function (p) {
+      var act = p.id === currentPalId ? ' active' : '';
+      return '<button type="button" class="pal-btn' + act + '" data-pal="' + p.id + '">' +
+        '<span class="pal-swatch" style="background:linear-gradient(135deg,' + p.bg2 + ' 35%,' + p.accent + ' 100%);"></span>' +
+        '<span>' + escapeHtml(p.name) + '</span></button>';
+    }).join('');
+  }
+
+  function applyModeUI(modeKey, keepProject) {
+    if (!MODES[modeKey]) return;
+    currentMode = modeKey;
+    var cfg = MODES[modeKey];
+    document.querySelectorAll('#modeGrid .mode-card').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-mode') === modeKey); });
+    $('topicALabel').textContent = cfg.labelA;
+    $('topicBWrap').style.display = cfg.showB ? 'block' : 'none';
+    $('kavyaSubtypeWrap').style.display = modeKey === 'kavya' ? 'block' : 'none';
+    $('presetRow').innerHTML = cfg.presets.map(function (pr, idx) {
+      return '<button type="button" class="preset-chip" data-pidx="' + idx + '">' + escapeHtml(pr.lbl) + '</button>';
+    }).join('');
+    if (!keepProject) {
+      currentPalId = cfg.defaultPal;
+      if ($('voicePairSelect')) $('voicePairSelect').value = cfg.defaultVoice;
+      renderPaletteGrid();
+      if (cfg.presets[0]) {
+        $('topicInput').value = cfg.presets[0].a;
+        if (cfg.presets[0].b) $('topicBInput').value = cfg.presets[0].b;
+      }
+      loadProject(deepClone(DEMO_PROJECTS[modeKey]), true);
+    }
+  }
+
+  function loadProject(proj, silent) {
+    stopPlayback();
+    currentProject = proj;
+    if (proj.mode && MODES[proj.mode]) currentMode = proj.mode;
+    invalidateAudioSync();
+    playheadSec = 0;
+    if ($('timelineRange')) $('timelineRange').value = '0';
+    if ($('timeCur')) $('timeCur').textContent = '0:00';
+    if ($('beatCountTab')) $('beatCountTab').textContent = String((proj.beats || []).length);
+    renderBeatsEditor();
+    renderSeoPanel();
+    renderStudioFrame(0.3, false);
+    if (!silent) showToast('Loaded "' + (proj.headline || 'Short') + '"');
+  }
+
+  function renderBeatsEditor() {
+    if (!currentProject || !Array.isArray(currentProject.beats)) return;
+    $('beatCountTab').textContent = String(currentProject.beats.length);
+    $('beatsList').innerHTML = currentProject.beats.map(function (b, idx) {
+      var col = b.accent_hex || getPalette().accent;
+      return '<div class="beat-card" style="--b-col:' + escapeAttr(col) + ';" data-bidx="' + idx + '">' +
+        '<div class="beat-top">' +
+          '<span class="beat-badge">Beat ' + (idx + 1) + ' • ' + escapeHtml((b.hook_role || 'beat').toUpperCase()) + '</span>' +
+          '<div style="display:flex;gap:4px;">' +
+            '<button type="button" class="pill-btn small" data-bact="up" data-bidx="' + idx + '">↑</button>' +
+            '<button type="button" class="pill-btn small" data-bact="down" data-bidx="' + idx + '">↓</button>' +
+            '<button type="button" class="pill-btn small" data-bact="del" data-bidx="' + idx + '" style="color:var(--danger);">×</button>' +
+          '</div>' +
+        '</div>' +
+        '<textarea data-bfield="text" data-bidx="' + idx + '" placeholder="Spoken line (short & punchy)...">' + escapeHtml(b.text) + '</textarea>' +
+        '<div class="beat-meta-grid">' +
+          '<div><label class="lbl">Speaker</label><select data-bfield="speaker" data-bidx="' + idx + '"><option value="A"' + (b.speaker !== 'B' ? ' selected' : '') + '>Voice A</option><option value="B"' + (b.speaker === 'B' ? ' selected' : '') + '>Voice B</option></select></div>' +
+          '<div><label class="lbl">Tag Pill</label><input type="text" data-bfield="tag" data-bidx="' + idx + '" value="' + escapeAttr(b.tag || '') + '" /></div>' +
+          '<div><label class="lbl">Delivery Style</label><input type="text" data-bfield="voice_style" data-bidx="' + idx + '" value="' + escapeAttr(b.voice_style || '') + '" /></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderSeoPanel() {
+    if (!currentProject) return;
+    $('seoTitle').textContent = currentProject.seo_title || currentProject.headline || '—';
+    $('seoHookNote').textContent = currentProject.hook_note || '—';
+    $('seoDesc').textContent = currentProject.seo_description || '—';
+    $('seoTags').textContent = currentProject.seo_tags || '—';
+    $('veoPromptsList').innerHTML = (currentProject.beats || []).map(function (b, idx) {
+      return '<div class="seo-block">' +
+        '<div class="seo-block-head"><span class="lbl" style="margin:0;">Beat ' + (idx + 1) + ' • ' + escapeHtml(b.tag || '') + '</span>' +
+        '<button type="button" class="pill-btn small" data-copy-veo="' + idx + '">Copy Prompt</button></div>' +
+        '<div class="seo-val">' + escapeHtml(b.veo_prompt || '—') + '</div></div>';
+    }).join('');
+  }
+
+  // --- AI Script Generator ---
+  async function generateScriptWithAI() {
+    var topicA = $('topicInput').value.trim();
+    var topicB = $('topicBInput').value.trim();
+    if (!topicA) { showToast('Enter a topic or book name first'); return; }
+    if (currentMode === 'debate' && !topicB) { showToast('Enter Book B for a ClashCut debate'); return; }
+    var personalKey = safeGet('gemini_api_key') || '';
+    if (!personalKey && (!hasProxyConfigured() || !isProxyOriginAllowed())) { openSettings(); return; }
+
+    var lenMap = { short: '3 to 4 beats (~20-30s)', medium: '5 to 6 beats (~35-48s)', long: '7 to 8 beats (~50-65s)' };
+    var targetLen = lenMap[$('lengthSelect').value] || lenMap.medium;
+    var kavyaType = $('kavyaSubtypeSelect') ? $('kavyaSubtypeSelect').value : 'hinglish';
+    var modeInstructions = '';
+
+    if (currentMode === 'debate') {
+      modeInstructions = 'FORMAT: ClashCut Dual-Voice Book Debate between "' + topicA + '" (speaker "A", accent "#38bdf8") and "' + topicB + '" (speaker "B", accent "#fb7185"). Alternate A and B strictly. Cold-open mid-argument in beat 1. End with a sharp binary comment poll ("Comment A or B").';
+    } else if (currentMode === 'story') {
+      modeInstructions = 'FORMAT: LawDrop Dark Psychology & Power Micro-Story about "' + topicA + '". All speaker "A". Beat 1 opens on a relatable social sting. Reveal the law/mechanism mid-clip. End on a crisp 1-line tactical rule. Palette: gold "#f59e0b", rose "#fb7185", emerald "#22c55e".';
+    } else if (currentMode === 'quiz') {
+      modeInstructions = 'FORMAT: BrainTrap 3-Choice Trap Quiz about "' + topicA + '". All speaker "A". Beat 1 states the dilemma sharply. Beat 2 is the countdown beat (hook_role: "countdown", countdown_sec: 5, quiz_options: 3 short plausible choices prefixed "A) ", "B) ", "C) ", quiz_correct: 0/1/2 index, quiz_reveal: named cognitive bias/principle). Final beat (hook_role: "cta_loop") reveals the right answer and why.';
+    } else if (currentMode === 'kavya') {
+      modeInstructions = kavyaType === 'stoic_loop'
+        ? 'FORMAT: Stoic Seamless Loop Quote about "' + topicA + '". Speaker "A". Write 2-3 ultra-tight timeless beats so the final phrase flows grammatically right back into beat 1 on auto-replay.'
+        : 'FORMAT: Hinglish / Urdu-inspired poetic reel (Roman script, evocative, modern Javed Akhtar simplicity) about "' + topicA + '". Speaker "A". 3-4 short haunting lines. Accent colors "#f472b6", "#a78bfa", "#38bdf8".';
+    } else {
+      modeInstructions = 'FORMAT: LensFlip — explain "' + topicA + '" across 4 rapid angles ("ELI15", "OFFICE TRAP", "STOIC LENS", "ONE-LINE RULE"). Use a distinct accent_hex on each beat so the screen flashes into a new theme every ~7 seconds.';
+    }
+
+    var prompt = 'You are an elite viral YouTube Shorts & Reels director. Write a high-retention 9:16 vertical script.\n' +
+      modeInstructions + '\n' +
+      'LENGTH: ' + targetLen + '. Each beat "text" MUST be punchy spoken language (8-18 words, ZERO markdown, no stage directions inside text).\n' +
+      'VIRAL HOOK RULES: STRICTLY FORBID slow intros ("Today we are talking about", "Did you know", "In this video", "Welcome"). Beat 1 hook_role="scroll_stopper" must stop scrolling in 1.5 seconds.\n' +
+      'Include a 9:16 visual prompt ("veo_prompt") for Google Veo/Kling/Whisk per beat (must say "9:16", "no text"). Return valid JSON matching schema.';
+
+    $('generateBtn').disabled = true;
+    $('genStatus').textContent = 'Writing high-retention hook script...';
+    try {
+      var parsed = await callGeminiStructured(personalKey, prompt, SCRIPT_SCHEMA, function (m) { $('genStatus').textContent = m; });
+      parsed.mode = currentMode;
+      if (!parsed.side_a_label) parsed.side_a_label = topicA.slice(0, 22);
+      if (!parsed.side_b_label) parsed.side_b_label = topicB.slice(0, 22);
+      loadProject(parsed, false);
+      $('genStatus').textContent = 'Ready! Click "1. Synthesize Gemini TTS Audio" on the monitor, or edit lines in Beats.';
+    } catch (e) {
+      $('genStatus').textContent = 'Failed: ' + ((e && e.message) || 'error');
+      showToast('Generation failed — check status');
+    } finally {
+      $('generateBtn').disabled = false;
+    }
+  }
+
+  // --- Saved Projects (IndexedDB) ---
+  async function saveCurrentProject() {
+    if (!currentProject) return;
+    var rec = {
+      id: 'ss_' + slugKey(currentProject.headline || 'short') + '_' + Date.now().toString(36),
+      savedAt: Date.now(),
+      mode: currentMode,
+      palId: currentPalId,
+      voicePair: $('voicePairSelect').value,
+      watermark: $('watermarkInput').value.trim() || 'SUAESTHETIC',
+      project: deepClone(currentProject)
+    };
+    var ok = await idbPut('projects', rec);
+    showToast(ok ? 'Project saved locally!' : 'Could not save project');
+    renderSavedProjects();
+  }
+  async function renderSavedProjects() {
+    var list = await idbGetAll('projects');
+    list.sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
+    if (!list.length) { $('savedList').innerHTML = ''; $('savedEmpty').style.display = 'block'; return; }
+    $('savedEmpty').style.display = 'none';
+    $('savedList').innerHTML = list.map(function (r) {
+      var mLbl = (MODES[r.mode] && MODES[r.mode].label) || r.mode;
+      var dStr = new Date(r.savedAt || Date.now()).toLocaleDateString();
+      return '<div class="saved-item">' +
+        '<div class="saved-meta"><div class="saved-title">' + escapeHtml((r.project && r.project.headline) || 'Untitled Short') + '</div>' +
+        '<div class="saved-sub">' + escapeHtml(mLbl) + ' • ' + ((r.project && r.project.beats && r.project.beats.length) || 0) + ' beats • ' + dStr + '</div></div>' +
+        '<div style="display:flex;gap:5px;">' +
+          '<button type="button" class="pill-btn small" data-sload="' + escapeAttr(r.id) + '">Load</button>' +
+          '<button type="button" class="pill-btn small" data-sdel="' + escapeAttr(r.id) + '" style="color:var(--danger);">×</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  // --- Settings Modal ---
+  function openSettings() {
+    stopPlayback();
+    $('keyModalInfo').textContent = hasProxyConfigured()
+      ? 'Built-in free access is active on GitHub Pages via your Cloudflare proxy — no personal API key needed. Add one only for local testing or backup.'
+      : 'Proxy URL is missing. Paste a personal Gemini API key below.';
+    var ex = safeGet('gemini_api_key') || '';
+    $('apiKeyInput').value = ex;
+    $('clearKeyBtn').style.display = ex ? 'block' : 'none';
+    renderOriginBanner();
+    $('settingsModal').style.display = 'flex';
+  }
+  function closeSettings() { $('settingsModal').style.display = 'none'; }
+
+  // --- Event Listeners ---
+  $('tabNav').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab-btn'); if (!b) return;
+    var tab = b.getAttribute('data-tab');
+    document.querySelectorAll('#tabNav .tab-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+    ['create', 'beats', 'seo', 'saved'].forEach(function (k) { $('panel_' + k).classList.toggle('active', k === tab); });
+    if (tab === 'saved') renderSavedProjects();
+  });
+
+  $('modeGrid').addEventListener('click', function (e) {
+    var c = e.target.closest('.mode-card'); if (!c) return;
+    applyModeUI(c.getAttribute('data-mode'), false);
+  });
+  $('presetRow').addEventListener('click', function (e) {
+    var ch = e.target.closest('.preset-chip'); if (!ch) return;
+    var pr = MODES[currentMode].presets[parseInt(ch.getAttribute('data-pidx'), 10)];
+    if (!pr) return;
+    $('topicInput').value = pr.a || '';
+    if (pr.b) $('topicBInput').value = pr.b;
+  });
+  $('paletteGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('.pal-btn'); if (!b) return;
+    currentPalId = b.getAttribute('data-pal');
+    renderPaletteGrid();
+    renderStudioFrame(playheadSec, false);
+  });
+
+  $('generateBtn').addEventListener('click', generateScriptWithAI);
+  $('loadDemoBtn').addEventListener('click', function () { loadProject(deepClone(DEMO_PROJECTS[currentMode]), false); });
+  $('voicePairSelect').addEventListener('change', function () { invalidateAudioSync(); showToast('Voice changed — click Synthesize Audio to sync'); });
+  $('watermarkInput').addEventListener('input', function () { renderStudioFrame(playheadSec, false); });
+
+  // Custom B-Roll Loader
+  $('brollInput').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    if (brollUrl) { try { URL.revokeObjectURL(brollUrl); } catch (err) {} brollUrl = ''; }
+    brollUrl = URL.createObjectURL(file);
+    if (file.type.indexOf('video/') === 0) {
+      brollType = 'video'; brollImgEl = null;
+      var vd = $('brollVideo');
+      vd.src = brollUrl;
+      vd.onloadeddata = function () { $('brollStatus').textContent = 'Loaded video B-roll: ' + file.name; renderStudioFrame(playheadSec, false); };
+    } else {
+      brollType = 'image';
+      var im = new Image();
+      im.onload = function () { brollImgEl = im; $('brollStatus').textContent = 'Loaded image B-roll: ' + file.name; renderStudioFrame(playheadSec, false); };
+      im.src = brollUrl;
+    }
+    $('clearBrollBtn').style.display = 'inline-flex';
+  });
+  $('clearBrollBtn').addEventListener('click', function () {
+    if (brollUrl) { try { URL.revokeObjectURL(brollUrl); } catch (e) {} brollUrl = ''; }
+    brollType = 'none'; brollImgEl = null;
+    $('brollVideo').removeAttribute('src'); $('brollInput').value = '';
+    $('brollStatus').textContent = 'Using procedural animated background';
+    $('clearBrollBtn').style.display = 'none';
+    renderStudioFrame(playheadSec, false);
+  });
+
+  // Toggles
+  $('sfxToggleBtn').addEventListener('click', function () { sfxEnabled = !sfxEnabled; $('sfxToggleBtn').classList.toggle('active', sfxEnabled); $('sfxToggleBtn').textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF'; });
+  $('droneToggleBtn').addEventListener('click', function () {
+    droneEnabled = !droneEnabled;
+    $('droneToggleBtn').classList.toggle('active', droneEnabled);
+    $('droneToggleBtn').textContent = droneEnabled ? 'Ambient Drone: ON' : 'Ambient Drone: OFF';
+    if (!droneEnabled) stopAmbientDrone();
+    else if (isPlaying) startAmbientDrone(currentMode, activeRecordDest);
+  });
+  $('safeZoneToggleBtn').addEventListener('click', function () {
+    showSafeZones = !showSafeZones;
+    $('safeZoneToggleBtn').classList.toggle('active', showSafeZones);
+    $('safeZoneToggleBtn').textContent = showSafeZones ? 'Safe Zones: ON' : 'Safe Zones: OFF';
+    $('stageWrap').classList.toggle('show-safe', showSafeZones);
+    renderStudioFrame(playheadSec, false);
+  });
+  $('saveProjectBtn').addEventListener('click', saveCurrentProject);
+  $('mobJumpPreviewBtn').addEventListener('click', function () { $('previewSection').scrollIntoView({ behavior: 'smooth' }); });
+
+  // Beat Editor (no full re-render on typing so textarea keeps focus!)
+  $('beatsList').addEventListener('input', function (e) {
+    var el = e.target; var field = el.getAttribute('data-bfield'); if (!field) return;
+    var idx = parseInt(el.getAttribute('data-bidx'), 10);
+    if (!currentProject || !currentProject.beats[idx]) return;
+    currentProject.beats[idx][field] = el.value;
+    invalidateAudioSync();
+    renderStudioFrame(playheadSec, false);
+  });
+  $('beatsList').addEventListener('change', function (e) {
+    var el = e.target; if (el.tagName !== 'SELECT') return;
+    var field = el.getAttribute('data-bfield'), idx = parseInt(el.getAttribute('data-bidx'), 10);
+    if (field && currentProject && currentProject.beats[idx]) {
+      currentProject.beats[idx][field] = el.value;
+      invalidateAudioSync();
+      renderStudioFrame(playheadSec, false);
+    }
+  });
+  $('beatsList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-bact]'); if (!btn) return;
+    var act = btn.getAttribute('data-bact'), idx = parseInt(btn.getAttribute('data-bidx'), 10);
+    var arr = currentProject.beats;
+    if (act === 'del') {
+      if (arr.length <= 1) { showToast('Need at least 1 beat'); return; }
+      arr.splice(idx, 1);
+    } else if (act === 'up' && idx > 0) {
+      var tmp = arr[idx - 1]; arr[idx - 1] = arr[idx]; arr[idx] = tmp;
+    } else if (act === 'down' && idx < arr.length - 1) {
+      var tmp2 = arr[idx + 1]; arr[idx + 1] = arr[idx]; arr[idx] = tmp2;
+    }
+    invalidateAudioSync(); renderBeatsEditor(); renderSeoPanel(); renderStudioFrame(0, false);
+  });
+  $('addBeatBtn').addEventListener('click', function () {
+    currentProject.beats.push({
+      speaker: currentMode === 'debate' && currentProject.beats.length % 2 === 1 ? 'B' : 'A',
+      tag: 'NEXT POINT', hook_role: 'tension', text: 'Write your sharp spoken punchline here.',
+      voice_style: 'clear focused delivery', accent_hex: getPalette().accent,
+      veo_prompt: '9:16 minimalist moody glowing light sweep over dark slate background, no text'
+    });
+    invalidateAudioSync(); renderBeatsEditor(); renderSeoPanel();
+  });
+  $('rebuildAudioBtn').addEventListener('click', function () { $('renderAudioBtn').click(); });
+
+  // SEO Copy
+  $('panel_seo').addEventListener('click', function (e) {
+    var cBtn = e.target.closest('[data-copy]');
+    if (cBtn) { var target = $(cBtn.getAttribute('data-copy')); if (target) copyText(target.textContent, 'Copied!'); return; }
+    var vBtn = e.target.closest('[data-copy-veo]');
+    if (vBtn) { var bi = parseInt(vBtn.getAttribute('data-copy-veo'), 10); if (currentProject.beats[bi]) copyText(currentProject.beats[bi].veo_prompt, 'Veo prompt copied!'); }
+  });
+  $('copyAllSeoBtn').addEventListener('click', function () {
+    if (!currentProject) return;
+    var block = 'TITLE:\n' + (currentProject.seo_title || '') + '\n\nDESCRIPTION:\n' + (currentProject.seo_description || '') + '\n\nTAGS:\n' + (currentProject.seo_tags || '');
+    copyText(block, 'Full SEO pack copied!');
+  });
+
+  // Saved Projects Actions
+  $('savedList').addEventListener('click', async function (e) {
+    var ld = e.target.closest('[data-sload]');
+    if (ld) {
+      var rec = await idbGet('projects', ld.getAttribute('data-sload'));
+      if (rec && rec.project) {
+        currentPalId = rec.palId || currentPalId;
+        if (rec.voicePair) $('voicePairSelect').value = rec.voicePair;
+        if (rec.watermark) $('watermarkInput').value = rec.watermark;
+        renderPaletteGrid();
+        applyModeUI(rec.mode || rec.project.mode || 'debate', true);
+        loadProject(rec.project, false);
+        $('tabNav').querySelector('[data-tab="create"]').click();
+      }
+      return;
+    }
+    var dl = e.target.closest('[data-sdel]');
+    if (dl) { await idbDelete('projects', dl.getAttribute('data-sdel')); renderSavedProjects(); showToast('Deleted project'); }
+  });
+
+  // Transport & Export Buttons
+  $('playPreviewBtn').addEventListener('click', function () {
+    if (isPlaying) stopPlayback();
+    else startPlayback(playheadSec >= ((timeline && timeline.totalDur) || 1) - 0.15 ? 0 : playheadSec);
+  });
+  $('stopPreviewBtn').addEventListener('click', function () {
+    stopPlayback(); playheadSec = 0;
+    if ($('timelineRange')) $('timelineRange').value = '0';
+    if ($('timeCur')) $('timeCur').textContent = '0:00';
+    renderStudioFrame(0, false);
+  });
+  $('timelineRange').addEventListener('input', function () {
+    isScrubbing = true;
+    if (!timeline) return;
+    var t = (Number($('timelineRange').value) / 1000) * timeline.totalDur;
+    playheadSec = t;
+    if ($('timeCur')) $('timeCur').textContent = formatSec(t);
+    renderStudioFrame(t, false);
+  });
+  $('timelineRange').addEventListener('change', function () {
+    isScrubbing = false;
+    if (isPlaying) startPlayback(playheadSec);
+  });
+  $('renderAudioBtn').addEventListener('click', async function () {
+    stopPlayback();
+    $('renderAudioBtn').disabled = true;
+    $('exportProgBar').style.display = 'block';
+    try {
+      await synthesizeFullAudioTimeline(
+        function (m) { $('exportStatus').textContent = m; },
+        function (p) { $('exportProgFill').style.width = p.toFixed(0) + '%'; }
+      );
+      showToast('Gemini TTS audio synced!');
+    } catch (e) {
+      $('exportStatus').textContent = (e && e.message) || 'Audio error';
+      showToast('Synthesis failed');
+    } finally {
+      $('renderAudioBtn').disabled = false;
+    }
+  });
+  $('exportVideoBtn').addEventListener('click', exportVideoFile);
+  $('exportWavBtn').addEventListener('click', async function () {
+    var ok = await ensureAudioReadyForExport($('exportWavBtn'));
+    if (ok && masterWavBlob) {
+      triggerDownload(masterWavBlob, slugKey((currentProject && currentProject.headline) || 'short') + '_audio.wav');
+      showToast('Combined .wav downloaded!');
+    } else {
+      showToast('Synthesize Gemini TTS audio first');
+    }
+  });
+  $('exportThumbBtn').addEventListener('click', exportThumbnailCover);
+
+  // Settings Modal Wiring
+  $('keyBtn').addEventListener('click', openSettings);
+  $('closeSettingsBtn').addEventListener('click', closeSettings);
+  $('settingsModal').addEventListener('click', function (e) { if (e.target === $('settingsModal')) closeSettings(); });
+  $('saveKeyBtn').addEventListener('click', function () {
+    var val = $('apiKeyInput').value.trim();
+    if (val) { safeSet('gemini_api_key', val); showToast('Personal key saved'); }
+    else { safeRemove('gemini_api_key'); showToast('Using built-in proxy'); }
+    renderOriginBanner(); closeSettings();
+  });
+  $('clearKeyBtn').addEventListener('click', function () {
+    safeRemove('gemini_api_key'); $('apiKeyInput').value = ''; renderOriginBanner(); closeSettings(); showToast('Using built-in proxy');
+  });
+
+  // Keyboard Shortcuts
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSettings(); return; }
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'Space' && tag !== 'BUTTON') { e.preventDefault(); $('playPreviewBtn').click(); }
+  });
+
+  // Boot Sequence
+  idbOpen();
+  renderOriginBanner();
+  renderPaletteGrid();
+  applyModeUI('debate', false);
+  window.__SHORTS_OK = true;
+})();
+</script>
+</body>
+</html>
