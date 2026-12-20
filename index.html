@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Shorts Studio — 30 Viral Video Modes, 26 Themes &amp; Book Catalogues</title>
+  <title>Shorts Studio — 30 Viral Video Modes, 26 Themes, Hindi &amp; TTS</title>
   <meta name="theme-color" content="#090c14" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Noto+Serif+Devanagari:wght@500;700&family=Outfit:wght@600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <script>
     window.__SHORTS_OK = false;
     (function () {
@@ -50,8 +50,8 @@
       --success: #22c55e;
       --warn: #f59e0b;
       --danger: #fb7185;
-      --ui-font: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --disp-font: "Outfit", "Plus Jakarta Sans", sans-serif;
+      --ui-font: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --disp-font: "Outfit", "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
       --mono: "JetBrains Mono", monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -115,7 +115,6 @@
       .mob-jump-preview { display: none !important; }
     }
 
-    /* Tabs */
     .tab-bar {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
       background: var(--inset); border: 1px solid var(--border); padding: 5px; border-radius: 14px; margin-bottom: 14px;
@@ -138,7 +137,6 @@
     .card-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 11px; line-height: 1.42; }
     .lbl { display: block; font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 5px; }
 
-    /* 30 Video Mode Selector with Category Filter & Scroll */
     .mode-cat-bar { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
     .mode-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
@@ -156,7 +154,6 @@
     .mode-card.active .mode-head { color: var(--m-col, var(--accent)); }
     .mode-desc { font-size: 0.62rem; color: var(--muted); margin-top: 2px; line-height: 1.28; }
 
-    /* MindLib Catalogue Drawer */
     .cat-drawer {
       background: var(--inset); border: 1px solid var(--border-hi); border-left: 3px solid var(--accent);
       border-radius: 14px; padding: 11px; margin-bottom: 11px;
@@ -200,7 +197,6 @@
     }
     .preset-chip:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* 26 Palette Grid */
     .pal-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       max-height: 220px; overflow-y: auto; padding-right: 4px;
@@ -234,9 +230,8 @@
     .secondary-btn:disabled { opacity: 0.5; }
 
     .btn-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 12px; }
-    .status-line { font-size: 0.74rem; color: var(--accent); font-weight: 600; margin-top: 9px; min-height: 16px; line-height: 1.45; }
+    .status-line { font-size: 0.74rem; color: var(--accent); font-weight: 600; margin-top: 9px; min-height: 16px; line-height: 1.45; overflow-wrap: anywhere; word-break: break-word; }
 
-    /* Beat Editor */
     .beat-card {
       background: var(--inset); border: 1px solid var(--border-hi); border-left: 4px solid var(--b-col, var(--accent));
       border-radius: 14px; padding: 11px; margin-bottom: 10px;
@@ -246,7 +241,6 @@
     .beat-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
     @media (min-width: 540px) { .beat-meta-grid { grid-template-columns: 1fr 1fr 1fr; } }
 
-    /* SEO & Direct Tool Links */
     .seo-block { background: var(--inset); border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; margin-bottom: 9px; }
     .seo-block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .seo-val { font-size: 0.81rem; color: var(--text-dim); line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; }
@@ -261,7 +255,6 @@
     .tool-link-sub { font-size: 0.65rem; color: var(--muted); margin-top: 1px; }
     .tool-free-tag { font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(34, 197, 94, 0.15); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.4); flex-shrink: 0; }
 
-    /* Saved List */
     .saved-item {
       background: var(--inset); border: 1px solid var(--border-hi); border-radius: 13px; padding: 11px; margin-bottom: 9px;
       display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
@@ -270,7 +263,6 @@
     .saved-title { font-family: var(--disp-font); font-size: 0.9rem; font-weight: 800; overflow-wrap: break-word; }
     .saved-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 
-    /* Live Monitor Column */
     .preview-card { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 20px; padding: 14px; }
     .stage-wrap {
       position: relative; width: 100%; max-width: 300px; aspect-ratio: 9 / 16;
@@ -297,7 +289,6 @@
     .prog-track { width: 100%; height: 7px; background: var(--inset); border-radius: 99px; overflow: hidden; margin-top: 8px; display: none; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); transition: width 0.12s linear; }
 
-    /* Modal & Toast */
     .modal { position: fixed; inset: 0; z-index: 120; background: rgba(5, 8, 15, 0.84); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 20px; padding: 20px; width: 100%; max-width: 440px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65); }
     .modal-box h3 { font-family: var(--disp-font); margin-bottom: 8px; font-size: 1.12rem; }
@@ -326,7 +317,7 @@
     </div>
     <div>
       <div class="brand-title">Shorts Studio</div>
-      <div class="brand-sub">SUAESTHETIC • 30 Modes · 26 Themes · TTS</div>
+      <div class="brand-sub">SUAESTHETIC • 30 Modes · 26 Themes · Hindi &amp; TTS</div>
     </div>
   </div>
   <div class="top-actions">
@@ -407,9 +398,10 @@
             <input type="text" id="topicBInput" placeholder="e.g. Four Thousand Weeks" value="Four Thousand Weeks" />
           </div>
           <div id="kavyaSubtypeWrap" style="display:none;">
-            <label class="lbl" for="kavyaSubtypeSelect">Style</label>
+            <label class="lbl" for="kavyaSubtypeSelect">Kavya / Loop Style</label>
             <select id="kavyaSubtypeSelect">
-              <option value="hinglish">Hinglish / Urdu-Inspired Poetry</option>
+              <option value="hinglish">Hinglish (Roman Script)</option>
+              <option value="hindi">Hindi (हिन्दी — Devanagari Script)</option>
               <option value="stoic_loop">Stoic Seamless Loop (6–15s)</option>
             </select>
           </div>
@@ -417,7 +409,15 @@
 
         <div class="active-book-links" id="activeBookLinksBar"></div>
 
-        <div class="grid-3">
+        <div class="grid-2" style="margin-bottom:9px;">
+          <div>
+            <label class="lbl" for="langSelect">Script &amp; Preview Language</label>
+            <select id="langSelect">
+              <option value="en" selected>English</option>
+              <option value="hinglish">Hinglish (Roman Script)</option>
+              <option value="hi">Hindi (हिन्दी — Devanagari)</option>
+            </select>
+          </div>
           <div>
             <label class="lbl" for="voicePairSelect">Voice / Pair (Gemini 3.8 TTS)</label>
             <select id="voicePairSelect">
@@ -430,6 +430,9 @@
               <option value="Algieba|Algieba">Algieba Solo (Narrative / Calm)</option>
             </select>
           </div>
+        </div>
+
+        <div class="grid-2">
           <div>
             <label class="lbl" for="lengthSelect">Target Length</label>
             <select id="lengthSelect">
@@ -678,8 +681,9 @@
     { id: 'gemini-2.5-flash-lite', thinkingLevel: null, dropTemp: false }
   ];
   var TTS_MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
+  var FALLBACK_VOICES = { male: ['Orus', 'Charon', 'Algieba'], female: ['Kore', 'Aoede', 'Despina'] };
 
-  // 26 Color & Theme Palettes (Original 6 + 20 New)
+  // 26 Color & Theme Palettes
   var PALETTES = [
     { id: 'midnight',   name: 'Midnight',     bg1: '#070b14', bg2: '#111c33', accent: '#38bdf8', accentB: '#fb7185', text: '#f8fafc', muted: '#94a3b8' },
     { id: 'noir',       name: 'Noir Gold',    bg1: '#070709', bg2: '#17130d', accent: '#f59e0b', accentB: '#ef4444', text: '#fef3c7', muted: '#b0a186' },
@@ -800,16 +804,14 @@
 
   // ALL 30 VIDEO MODES
   var MODES = {
-    // Original 8
     debate:      { icon: '⚔️', label: 'ClashCut',     cat: 'interactive', desc: 'Dual-voice Book vs. Book arena',    color: '#38bdf8', labelA: 'Book A / Side A', labelB: 'Book B / Side B', showB: true,  defaultPal: 'midnight',  defaultVoice: 'Orus|Kore',      presets: [{ a: 'Atomic Habits', b: 'Four Thousand Weeks', lbl: 'Habits vs. Limits' }, { a: 'Meditations', b: 'The 48 Laws of Power', lbl: 'Stoicism vs. Power' }, { a: 'Deep Work', b: 'Range', lbl: 'Depth vs. Breadth' }] },
     story:       { icon: '♟️', label: 'LawDrop',      cat: 'story',       desc: 'Dark psych & power micro-story',    color: '#f59e0b', labelA: 'Law, Tactic or Book', labelB: '', showB: false, defaultPal: 'noir',      defaultVoice: 'Orus|Orus',      presets: [{ a: 'Law 4: Always Say Less Than Necessary', lbl: 'Law 4: Silence' }, { a: 'Why telling friends your goal ruins your odds', lbl: 'Premature Praise' }, { a: 'Benjamin Franklin Effect in persuasion', lbl: 'Franklin Effect' }] },
     quiz:        { icon: '🧠', label: 'BrainTrap',    cat: 'interactive', desc: '3-choice trap + 5s timer reveal',   color: '#22c55e', labelA: 'Bias, Money or Trap', labelB: '', showB: false, defaultPal: 'emerald',   defaultVoice: 'Charon|Charon',  presets: [{ a: 'Anchoring Effect in salary negotiation', lbl: 'Salary Anchoring' }, { a: 'Sunk Cost Fallacy in bad projects', lbl: 'Sunk Cost Trap' }, { a: 'Lifestyle Creep after a raise', lbl: 'Wealth Trap' }] },
-    kavya:       { icon: '✨', label: 'Kavya / Loop', cat: 'mood',        desc: 'Hinglish poetry or Stoic loop',     color: '#f472b6', labelA: 'Emotion or Stoic Idea', labelB: '', showB: false, defaultPal: 'kyoto',     defaultVoice: 'Despina|Despina', presets: [{ a: 'Khamoshi se mehnat karna (Hinglish)', lbl: 'Silent Hustle' }, { a: 'Discipline beats mood (Stoic Loop)', lbl: 'Discipline Loop' }, { a: 'Adhoori baatein aur waqt (Hinglish)', lbl: 'Time & Healing' }] },
+    kavya:       { icon: '✨', label: 'Kavya / Loop', cat: 'mood',        desc: 'Hindi, Hinglish or Stoic loop',     color: '#f472b6', labelA: 'Emotion or Stoic Idea', labelB: '', showB: false, defaultPal: 'kyoto',     defaultVoice: 'Despina|Despina', presets: [{ a: 'Khamoshi se mehnat karna', lbl: 'Silent Hustle' }, { a: 'खामोशी से खुद को बनाना (Hindi)', lbl: 'हिन्दी कविता' }, { a: 'Discipline beats mood (Stoic Loop)', lbl: 'Discipline Loop' }] },
     lens:        { icon: '🔮', label: 'LensFlip',     cat: 'framework',   desc: '1 model across 4 rapid angles',     color: '#a78bfa', labelA: 'Mental Model', labelB: '', showB: false, defaultPal: 'lavender',  defaultVoice: 'Algieba|Algieba', presets: [{ a: 'Antifragility (Nassim Taleb)', lbl: 'Antifragility' }, { a: 'Dichotomy of Control', lbl: 'Control Circle' }, { a: 'Second-Order Thinking', lbl: '2nd-Order Effects' }] },
     council:     { icon: '🏛️', label: 'Council90',    cat: 'framework',   desc: '3-author triangle + consensus',     color: '#2dd4bf', labelA: 'Real-Life Dilemma', labelB: '3 Thinkers (Optional)', showB: true, defaultPal: 'aurora', defaultVoice: 'Orus|Kore', presets: [{ a: 'Side project after work vs. chasing a promotion?', b: 'Marcus Aurelius, Robert Greene, Cal Newport', lbl: 'Side Project vs. Job' }, { a: 'Dealing with an unfair colleague calmly?', b: 'Sun Tzu, Chris Voss, Seneca', lbl: 'Office Politics' }] },
     mindmap:     { icon: '🧬', label: 'MindMap',      cat: 'framework',   desc: '4-node animated constellation',     color: '#60a5fa', labelA: 'Book or Core System', labelB: '', showB: false, defaultPal: 'cobalt',    defaultVoice: 'Charon|Charon',  presets: [{ a: '4 Laws of Atomic Habits', lbl: 'Habit Loop Map' }, { a: 'Stoic Operating System', lbl: 'Stoic OS Map' }, { a: 'Psychology of Money 4 Pillars', lbl: 'Wealth Map' }] },
     myth:        { icon: '⚡', label: 'MythBust',     cat: 'interactive', desc: 'Red-strikeout Lie vs. Truth',       color: '#fb7185', labelA: 'Myth vs. Book Truth', labelB: '', showB: false, defaultPal: 'crimson',   defaultVoice: 'Orus|Orus',      presets: [{ a: 'Multitasking saves time (Deep Work)', lbl: 'Multitasking Myth' }, { a: 'Highlighting textbooks works (Make It Stick)', lbl: 'Study Myth' }, { a: 'High income equals wealth', lbl: 'Income vs. Wealth' }] },
-    // 22 New Modes (9–30)
     timevault:   { icon: '📜', label: 'TimeVault',    cat: 'story',       desc: 'Past year vs. 2026 parallel',       color: '#d97706', labelA: 'Ancient Event / Wisdom', labelB: 'Modern Year / Context', showB: true, defaultPal: 'coffee', defaultVoice: 'Charon|Charon', presets: [{ a: '180 AD: Marcus Aurelius writing Meditations', b: '2026: Doomscrolling & burnout', lbl: 'Rome vs. 2026' }, { a: '500 BC: Sun Tzu on quiet strategy', b: '2026: Workplace politics', lbl: 'Sun Tzu Today' }] },
     unsaid:      { icon: '🎭', label: 'Unsaid',       cat: 'story',       desc: 'Polite quote vs. real subtext',     color: '#f43f5e', labelA: 'Polite Phrase / Social Trap', labelB: '', showB: false, defaultPal: 'plum',      defaultVoice: 'Kore|Orus',      presets: [{ a: 'No worries, do whatever you want', lbl: 'Passive-Aggressive' }, { a: 'Let us circle back next quarter', lbl: 'Corporate Subtext' }, { a: 'I am just being brutally honest', lbl: 'Hidden Ego' }] },
     mirror:      { icon: '🪞', label: 'MirrorCheck',  cat: 'mood',        desc: 'Sharp POV self-confrontation',      color: '#e2e8f0', labelA: 'Hard Truth / Wake-Up Call', labelB: '', showB: false, defaultPal: 'obsidian',  defaultVoice: 'Orus|Orus',      presets: [{ a: 'Waiting for motivation at 9 PM', lbl: '9 PM Excuse' }, { a: 'Mistaking busyness for real progress', lbl: 'Busy Trap' }] },
@@ -873,7 +875,6 @@
     propertyOrdering: ['headline', 'side_a_label', 'side_b_label', 'hook_note', 'seo_title', 'seo_description', 'seo_tags', 'beats']
   };
 
-  // Explicit flagship demos + auto-builder for the remaining modes
   var DEMO_PROJECTS = {
     debate: {
       mode: 'debate', headline: 'Habits vs. Limits', side_a_label: 'Atomic Habits', side_b_label: '4,000 Weeks',
@@ -925,6 +926,18 @@
         { speaker: 'A', tag: 'AKHIRI BAAT', hook_role: 'cta_loop', text: 'Apni raftaar kisi ko mat dikhao — jab nateeja aayega, khamoshi khud bolegi.', voice_style: 'serene resonant poetic close', accent_hex: '#38bdf8', veo_prompt: '9:16 silver dawn rays breaking over mountain clouds, no text' }
       ]
     },
+    kavya_hi: {
+      mode: 'kavya', headline: 'खामोश वक़्त', side_a_label: 'काव्य', side_b_label: '',
+      hook_note: 'देवनागरी हिन्दी की गहरी पंक्तियाँ — देर रात और स्टेटस के लिए खास।',
+      seo_title: 'जो लोग खामोशी से सब बदल देते हैं ✨ #Shorts #Hindi',
+      seo_description: 'अपने लक्ष्य पर चुपचाप काम करने वालों के लिए एक सटीक विचार।',
+      seo_tags: '#hindi #shayari #poetry #motivation #shorts',
+      beats: [
+        { speaker: 'A', tag: 'शुरुआत', hook_role: 'scroll_stopper', text: 'हर शोर का जवाब लफ़्ज़ों में ज़रूरी नहीं होता।', voice_style: 'soft intimate hindi poetry cadence', accent_hex: '#f472b6', veo_prompt: '9:16 slow falling rain on warm twilight window reflecting pink streetlights, no text' },
+        { speaker: 'A', tag: 'एहसास', hook_role: 'tension', text: 'कुछ लोग मुस्कुरा कर ख़ुद को बचा लेते हैं, और कुछ चुपचाप दुनिया बदल देते हैं।', voice_style: 'warm emotional unhurried hindi delivery', accent_hex: '#a78bfa', veo_prompt: '9:16 solitary traveler watching lanterns drift across misty lake, no text' },
+        { speaker: 'A', tag: 'आख़िरी बात', hook_role: 'cta_loop', text: 'अपनी रफ़्तार किसी को मत दिखाओ — जब नतीजा आएगा, ख़ामोशी ख़ुद बोलेगी।', voice_style: 'serene resonant closing', accent_hex: '#38bdf8', veo_prompt: '9:16 silver dawn rays breaking over mountain clouds, no text' }
+      ]
+    },
     myth: {
       mode: 'myth', headline: 'The Multitasking Lie', side_a_label: 'DEEP WORK', side_b_label: '',
       hook_note: 'Instant red-vs-green visual contrast shatters a common habit.',
@@ -959,6 +972,7 @@
   var currentCaptionStyle = 'pop';
   var currentBgStyle = 'auto';
   var currentTransition = 'auto';
+  var currentLang = 'en'; // 'en' | 'hinglish' | 'hi'
   var currentSpeed = 1;
   var currentProject = null;
   var sfxEnabled = true;
@@ -1016,8 +1030,15 @@
     });
   }
 
-  // Auto-demo generator for modes without an explicit DEMO_PROJECTS entry
+  function isDevanagari(str) { return /[\u0900-\u097F]/.test(String(str || '')); }
+
+  // Auto-demo generator (Hindi-aware for Kavya / Loop)
   function getDemoForMode(modeKey) {
+    if (modeKey === 'kavya') {
+      var kavyaSub = ($('kavyaSubtypeSelect') && $('kavyaSubtypeSelect').value) || 'hinglish';
+      if (currentLang === 'hi' || kavyaSub === 'hindi') return deepClone(DEMO_PROJECTS.kavya_hi);
+      return deepClone(DEMO_PROJECTS.kavya);
+    }
     if (DEMO_PROJECTS[modeKey]) return deepClone(DEMO_PROJECTS[modeKey]);
     var cfg = MODES[modeKey] || MODES.story;
     var p0 = (cfg.presets && cfg.presets[0]) || { a: cfg.label, b: '' };
@@ -1027,7 +1048,7 @@
       headline: p0.a,
       side_a_label: (p0.a || cfg.label).slice(0, 22),
       side_b_label: (p0.b || '').slice(0, 22),
-      hook_note: 'Instant demo for ' + cfg.label + '. Click "Generate Hook Script (AI)" for a custom viral script.',
+      hook_note: 'Instant demo for ' + cfg.label + '. Click "Generate Hook Script (AI)" for a custom book-specific script.',
       seo_title: p0.a + ' (' + cfg.label + ') #Shorts',
       seo_description: 'Created with Shorts Studio — ' + cfg.label + ' mode.',
       seo_tags: '#shorts #books #psychology #mindset #selfimprovement',
@@ -1081,6 +1102,11 @@
     if (sp === 'B') return pair.B;
     return pair.A;
   }
+  function getAltVoices(voiceName) {
+    var isFem = FALLBACK_VOICES.female.indexOf(voiceName) !== -1;
+    var pool = isFem ? FALLBACK_VOICES.female.concat(FALLBACK_VOICES.male) : FALLBACK_VOICES.male.concat(FALLBACK_VOICES.female);
+    return [voiceName].concat(pool.filter(function (v) { return v !== voiceName; }));
+  }
   function shuffleArr(arr) {
     var copy = arr.slice();
     for (var i = copy.length - 1; i > 0; i--) {
@@ -1109,6 +1135,17 @@
     a.href = url; a.download = filename;
     document.body.appendChild(a); a.click();
     setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 2500);
+  }
+
+  function formatShortApiError(rawErr, modelLabel) {
+    var s = String(rawErr || '').trim();
+    if (/exceeded your current quota|RESOURCE_EXHAUSTED/i.test(s)) {
+      var wm = /retry(?:\s+in)?\s*([\d.hms]+)/i.exec(s);
+      var wt = wm ? (' Resets in ' + wm[1].replace(/(\.\d+)s/, 's') + '.') : '';
+      return 'Free-tier quota reached on ' + (modelLabel || 'Gemini') + '.' + wt;
+    }
+    if (s.length > 140) return s.slice(0, 140) + '...';
+    return s || 'Temporary API error';
   }
 
   // --- Aspect Ratio Helper ---
@@ -1430,7 +1467,7 @@
     });
   }
 
-  // --- Gemini Structured JSON Caller ---
+  // --- Gemini Structured JSON Caller (All-Options Retry Across Every Model & Config) ---
   function stripMarkdownFences(raw) {
     var s = String(raw || '').trim();
     if (s.toLowerCase().indexOf(FENCE + 'json') === 0) s = s.slice(7).trim();
@@ -1467,46 +1504,81 @@
     return null;
   }
   async function callGeminiStructured(personalKey, prompt, schema, statusCb) {
-    var lastError = 'Service busy. Please retry.';
+    var errors = [];
     for (var m = 0; m < MODEL_CONFIGS.length; m++) {
       var cfg = MODEL_CONFIGS[m], useSchema = Boolean(schema), useThink = Boolean(cfg.thinkingLevel);
-      var req = buildGeminiRequest(cfg.id, personalKey); if (!req) throw new Error('Proxy URL missing.');
-      for (var attempt = 1; attempt <= 2; attempt++) {
+      var req = buildGeminiRequest(cfg.id, personalKey);
+      if (!req) throw new Error('Proxy URL missing.');
+
+      for (var attempt = 1; attempt <= 3; attempt++) {
         var genCfg = { responseMimeType: 'application/json', maxOutputTokens: 16384 };
         if (useSchema) genCfg.responseSchema = schema;
         if (useThink && cfg.thinkingLevel) genCfg.thinkingConfig = { thinkingLevel: cfg.thinkingLevel };
-        if (!cfg.dropTemp) genCfg.temperature = 0.85;
+        if (!cfg.dropTemp) genCfg.temperature = attempt === 1 ? 0.85 : 0.7;
+
         var res, data;
         try {
-          res = await fetch(req.url, { method: 'POST', headers: req.headers, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: genCfg }) });
+          res = await fetch(req.url, {
+            method: 'POST', headers: req.headers,
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: genCfg })
+          });
           data = await res.json();
         } catch (netErr) {
-          if (!personalKey && !isProxyOriginAllowed()) throw new Error('Origin blocked by proxy (' + (location.origin || 'file://') + '). Open GitHub Pages or save a personal key.');
-          lastError = (netErr && netErr.message) || 'Network error';
-          if (statusCb) statusCb('Connection hiccup — retrying (' + cfg.id + ')...');
-          await sleep(1100); continue;
+          if (!personalKey && !isProxyOriginAllowed()) {
+            throw new Error('Origin blocked by proxy (' + (location.origin || 'file://') + '). Open GitHub Pages or save a personal key.');
+          }
+          errors.push(cfg.id + ': network hiccup');
+          if (statusCb) statusCb('Network hiccup — retrying ' + cfg.id + ' (' + attempt + '/3)...');
+          await sleep(800 * attempt);
+          continue;
         }
+
         var errMsg = (data && data.error && data.error.message) || '';
         if (!res.ok || errMsg) {
-          if (res.status === 403 && /origin/i.test(errMsg)) throw new Error('Origin not allowed by proxy (' + (location.origin || 'file://') + '). Deploy on GitHub Pages or save a personal key.');
-          lastError = errMsg || ('HTTP ' + res.status);
+          if (res.status === 403 && /origin/i.test(errMsg)) {
+            throw new Error('Origin not allowed by proxy (' + (location.origin || 'file://') + '). Deploy on GitHub Pages or save a personal key.');
+          }
+          var shortErr = formatShortApiError(errMsg || ('HTTP ' + res.status), cfg.id);
+          errors.push(shortErr);
           if (res.status === 400 && /responseSchema|response_schema|thinkingConfig|thinking_config|thinkingLevel/i.test(errMsg)) {
             if (/responseSchema|response_schema/i.test(errMsg)) useSchema = false;
             if (/thinking/i.test(errMsg)) useThink = false;
+            if (statusCb) statusCb('Adjusting config for ' + cfg.id + '...');
             continue;
           }
-          if (res.status === 429 || res.status === 503 || /high demand|overloaded|unavailable/i.test(errMsg)) { if (statusCb) statusCb('High demand — retrying (' + cfg.id + ')...'); await sleep(1400); continue; }
+          if (res.status === 429 || /exceeded your current quota|RESOURCE_EXHAUSTED/i.test(errMsg)) {
+            if (statusCb) statusCb(cfg.id + ' quota/rate limit — trying next option...');
+            if (attempt === 1) { await sleep(700); break; }
+            break;
+          }
+          if (res.status === 503 || res.status === 500 || /high demand|overloaded|unavailable/i.test(errMsg)) {
+            if (statusCb) statusCb(cfg.id + ' busy — retrying (' + attempt + '/3)...');
+            await sleep(900 * attempt);
+            continue;
+          }
           break;
         }
-        var cand = data.candidates && data.candidates[0], parts = (cand && cand.content && cand.content.parts) || [];
+
+        var cand = data.candidates && data.candidates[0];
+        var parts = (cand && cand.content && cand.content.parts) || [];
         var rawText = parts.filter(function (p) { return !p.thought && typeof p.text === 'string'; }).map(function (p) { return p.text; }).join('');
-        if (!rawText.trim()) { lastError = 'Empty reply'; await sleep(900); continue; }
+        if (!rawText.trim()) {
+          errors.push(cfg.id + ': empty reply');
+          if (statusCb) statusCb('Empty reply from ' + cfg.id + ' — retrying...');
+          await sleep(600);
+          continue;
+        }
         var parsed = tryParseJson(rawText);
         if (parsed && Array.isArray(parsed.beats) && parsed.beats.length) return parsed;
-        lastError = 'Incomplete script JSON — retrying...'; if (statusCb) statusCb(lastError); await sleep(800);
+
+        errors.push(cfg.id + ': invalid JSON');
+        if (statusCb) statusCb('Formatting reply from ' + cfg.id + ' (' + attempt + '/3)...');
+        useSchema = false;
+        await sleep(500);
       }
     }
-    throw new Error(lastError);
+    var summaryErr = errors.length ? errors[errors.length - 1] : 'All models busy';
+    throw new Error('Tried all ' + MODEL_CONFIGS.length + ' AI models. Last error: ' + summaryErr + ' Wait briefly or check API Key.');
   }
 
   // --- Web Audio API SFX & Ambient Drone ---
@@ -1627,13 +1699,13 @@
     return Math.max(0.75, ((bare.match(/[aeiouyAEIOUY]+/g) || []).length || Math.ceil(bare.length / 3)) * 0.65 + bare.length * 0.08);
   }
   function getPauseAfter(word, isLast) {
-    if (isLast) return 0; if (/[.!?]+["'”’)\]]*$/.test(word)) return 1.5;
+    if (isLast) return 0; if (/[.!?।]+["'”’)\]]*$/.test(word)) return 1.5;
     if (/(\.{3}|…|[—–])["'”’)\]]*$/.test(word)) return 1.0; if (/[,;:]["'”’)\]]*$/.test(word)) return 0.6;
     return 0;
   }
   function tokenizeBeat(text) {
     var words = cleanText(text).split(/\s+/).filter(Boolean);
-    return words.map(function (w, i) { return { idx: i, word: w, weight: estimateWordWeight(w), pauseAfter: getPauseAfter(w, i === words.length - 1), isSentEnd: /[.!?]+["'”’)\]]*$/.test(w) }; });
+    return words.map(function (w, i) { return { idx: i, word: w, weight: estimateWordWeight(w), pauseAfter: getPauseAfter(w, i === words.length - 1), isSentEnd: /[.!?।]+["'”’)\]]*$/.test(w) }; });
   }
   function buildWeightedWordTimes(tokens, startT, endT) {
     if (!tokens.length) return [];
@@ -1697,36 +1769,63 @@
     return { isRealAudio: false, totalDur: totalDur, beats: outBeats, energyBins: eBins, binDt: binDt };
   }
 
-  // --- Multi-Voice Gemini 3.8 TTS Synthesizer ---
-  async function fetchGeminiTtsFloat32(personalKey, text, voiceName, toneStyle) {
+  // --- Multi-Voice Gemini 3.8 TTS Synthesizer (All-Options Retry + Solo Batching) ---
+  async function fetchGeminiTtsFloat32(personalKey, text, voiceName, toneStyle, statusCb) {
     var cacheKey = voiceName + '|' + cleanText(toneStyle) + '|' + cleanText(text);
     if (beatAudioCache.has(cacheKey)) return beatAudioCache.get(cacheKey);
-    var trimmed = cleanText(text).slice(0, 3800), lastErr = 'TTS request failed';
+    var trimmed = cleanText(text).slice(0, 3800), errors = [];
+    var voiceCandidates = getAltVoices(voiceName).slice(0, 3);
+
     for (var i = 0; i < TTS_MODELS.length; i++) {
-      var model = TTS_MODELS[i], req = buildGeminiRequest(model, personalKey); if (!req) throw new Error('Proxy URL missing');
-      var res = await fetch(req.url, {
-        method: 'POST', headers: req.headers,
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: trimmed, speechMetadata: { style: toneStyle || 'crisp engaging short video narration' } }] }],
-          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: voiceName } } }
-        })
-      });
-      var data = await res.json();
-      if (res.status === 403 && data && data.error && /origin/i.test(data.error.message || '')) {
-        throw new Error('Origin blocked by proxy (' + (location.origin || 'file://') + '). Open GitHub Pages or save a personal API key.');
+      var model = TTS_MODELS[i], req = buildGeminiRequest(model, personalKey);
+      if (!req) throw new Error('Proxy URL missing');
+      var modelQuotaDead = false;
+
+      for (var vi = 0; vi < voiceCandidates.length && !modelQuotaDead; vi++) {
+        var useVoice = voiceCandidates[vi];
+        var res, data;
+        try {
+          res = await fetch(req.url, {
+            method: 'POST', headers: req.headers,
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: trimmed, speechMetadata: { style: toneStyle || 'crisp engaging short video narration' } }] }],
+              generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: useVoice } } }
+            })
+          });
+          data = await res.json();
+        } catch (netErr) {
+          errors.push(model + ': network error');
+          if (statusCb) statusCb('TTS hiccup on ' + model + ' — retrying...');
+          await sleep(700);
+          continue;
+        }
+        var rawErr = (data && data.error && data.error.message) || '';
+        if (res.status === 403 && /origin/i.test(rawErr)) {
+          throw new Error('Origin blocked by proxy (' + (location.origin || 'file://') + '). Open GitHub Pages or save a personal API key.');
+        }
+        if (res.status === 429 || /exceeded your current quota|RESOURCE_EXHAUSTED/i.test(rawErr)) {
+          errors.push(formatShortApiError(rawErr, model));
+          if (statusCb) statusCb(model + ' hit quota — trying next TTS option...');
+          modelQuotaDead = true;
+          await sleep(500);
+          break;
+        }
+        var parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        var ap = parts.find(function (p) { return (p.inlineData && p.inlineData.data) || (p.inline_data && p.inline_data.data); });
+        if (ap) {
+          var inl = ap.inlineData || ap.inline_data;
+          var wavBlob = bytesToWavBlob(base64ToBytes(inl.data), inl.mimeType || inl.mime_type || '');
+          var f32 = await wavBlobToFloat32(wavBlob, TARGET_SR);
+          beatAudioCache.set(cacheKey, f32);
+          return f32;
+        }
+        errors.push(formatShortApiError(rawErr || ('HTTP ' + res.status), model));
+        if (statusCb) statusCb('Retrying ' + model + ' with alternate voice...');
+        await sleep(550);
       }
-      var parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-      var ap = parts.find(function (p) { return (p.inlineData && p.inlineData.data) || (p.inline_data && p.inline_data.data); });
-      if (ap) {
-        var inl = ap.inlineData || ap.inline_data;
-        var wavBlob = bytesToWavBlob(base64ToBytes(inl.data), inl.mimeType || inl.mime_type || '');
-        var f32 = await wavBlobToFloat32(wavBlob, TARGET_SR);
-        beatAudioCache.set(cacheKey, f32);
-        return f32;
-      }
-      lastErr = (data.error && data.error.message) || ('HTTP ' + res.status);
     }
-    throw new Error(lastErr);
+    var last = errors.length ? errors[errors.length - 1] : 'TTS unavailable';
+    throw new Error('Tried all Gemini TTS models & voices. ' + last);
   }
 
   async function synthesizeFullAudioTimeline(statusCb, progCb) {
@@ -1736,21 +1835,54 @@
     var runId = ++activeSynthRunId, segs = [], outBeats = [], cursorSec = 0.14;
     segs.push(new Float32Array(Math.floor(TARGET_SR * 0.14)));
 
-    for (var i = 0; i < currentProject.beats.length; i++) {
+    // Batch solo-voice scripts into 1 API request (stretches daily quota 4-6×)
+    var voicesUsed = currentProject.beats.map(function (b) { return getVoiceForSpeaker(b.speaker); });
+    var allSameVoice = voicesUsed.every(function (v) { return v === voicesUsed[0]; });
+    var hasCountdown = currentProject.beats.some(function (b) { return Number(b.countdown_sec || 0) > 0; });
+
+    if (allSameVoice && !hasCountdown && currentProject.beats.length > 1) {
+      var soloVoice = voicesUsed[0];
+      var combinedText = currentProject.beats.map(function (b) { return cleanText(b.text); }).join('\n\n');
+      var combinedStyle = currentProject.beats[0].voice_style || 'clear engaging short video narration';
+      if (statusCb) statusCb('Batching all ' + currentProject.beats.length + ' beats in 1 request (' + soloVoice + ')...');
+      if (progCb) progCb(35);
+      var soloF32 = await fetchGeminiTtsFloat32(personalKey, combinedText, soloVoice, combinedStyle, statusCb);
       if (runId !== activeSynthRunId) throw new Error('Cancelled');
-      var b = currentProject.beats[i], voice = getVoiceForSpeaker(b.speaker);
-      if (statusCb) statusCb('Synthesizing beat ' + (i + 1) + ' / ' + currentProject.beats.length + ' (' + voice + ')...');
-      if (progCb) progCb((i / currentProject.beats.length) * 90);
-      var f32 = await fetchGeminiTtsFloat32(personalKey, b.text, voice, b.voice_style);
-      if (runId !== activeSynthRunId) throw new Error('Cancelled');
-      var tokens = tokenizeBeat(b.text), wordTimes = alignSegmentWords(f32, TARGET_SR, tokens, cursorSec), speakDur = f32.length / TARGET_SR;
-      segs.push(f32);
-      var cdSec = Number(b.countdown_sec || 0), gapAfter = cdSec > 0 ? (0.14 + cdSec + 0.28) : 0.28;
-      var cdStart = cdSec > 0 ? (cursorSec + speakDur + 0.14) : -1, cdEnd = cdSec > 0 ? (cdStart + cdSec) : -1;
-      segs.push(new Float32Array(Math.floor(TARGET_SR * gapAfter)));
-      outBeats.push({ beatIdx: i, beat: b, startSec: cursorSec, speechEndSec: cursorSec + speakDur, endSec: cursorSec + speakDur + gapAfter, countdownStartSec: cdStart, countdownEndSec: cdEnd, tokens: tokens, wordTimes: wordTimes });
-      cursorSec += speakDur + gapAfter;
-      if (i < currentProject.beats.length - 1) await sleep(150);
+
+      var allTokens = [];
+      currentProject.beats.forEach(function (b, idx) {
+        tokenizeBeat(b.text).forEach(function (tk) { allTokens.push({ idx: allTokens.length, beatIdx: idx, word: tk.word, weight: tk.weight, pauseAfter: tk.pauseAfter, isSentEnd: tk.isSentEnd }); });
+      });
+      var allTimes = alignSegmentWords(soloF32, TARGET_SR, allTokens, cursorSec);
+      var tCursor = 0;
+      currentProject.beats.forEach(function (b, idx) {
+        var bToks = tokenizeBeat(b.text);
+        var bTimes = allTimes.slice(tCursor, tCursor + bToks.length);
+        tCursor += bToks.length;
+        var stSec = bTimes.length ? bTimes[0].startSec : cursorSec;
+        var enSec = bTimes.length ? bTimes[bTimes.length - 1].endSec : (stSec + 0.5);
+        outBeats.push({ beatIdx: idx, beat: b, startSec: stSec, speechEndSec: enSec, endSec: enSec + 0.08, countdownStartSec: -1, countdownEndSec: -1, tokens: bToks, wordTimes: bTimes });
+      });
+      segs.push(soloF32);
+      if (outBeats.length) outBeats[outBeats.length - 1].endSec = cursorSec + (soloF32.length / TARGET_SR);
+      cursorSec += soloF32.length / TARGET_SR;
+    } else {
+      for (var i = 0; i < currentProject.beats.length; i++) {
+        if (runId !== activeSynthRunId) throw new Error('Cancelled');
+        var b = currentProject.beats[i], voice = voicesUsed[i];
+        if (statusCb) statusCb('Synthesizing beat ' + (i + 1) + ' / ' + currentProject.beats.length + ' (' + voice + ')...');
+        if (progCb) progCb((i / currentProject.beats.length) * 90);
+        var f32 = await fetchGeminiTtsFloat32(personalKey, b.text, voice, b.voice_style, statusCb);
+        if (runId !== activeSynthRunId) throw new Error('Cancelled');
+        var tokens = tokenizeBeat(b.text), wordTimes = alignSegmentWords(f32, TARGET_SR, tokens, cursorSec), speakDur = f32.length / TARGET_SR;
+        segs.push(f32);
+        var cdSec = Number(b.countdown_sec || 0), gapAfter = cdSec > 0 ? (0.14 + cdSec + 0.28) : 0.28;
+        var cdStart = cdSec > 0 ? (cursorSec + speakDur + 0.14) : -1, cdEnd = cdSec > 0 ? (cdStart + cdSec) : -1;
+        segs.push(new Float32Array(Math.floor(TARGET_SR * gapAfter)));
+        outBeats.push({ beatIdx: i, beat: b, startSec: cursorSec, speechEndSec: cursorSec + speakDur, endSec: cursorSec + speakDur + gapAfter, countdownStartSec: cdStart, countdownEndSec: cdEnd, tokens: tokens, wordTimes: wordTimes });
+        cursorSec += speakDur + gapAfter;
+        if (i < currentProject.beats.length - 1) await sleep(150);
+      }
     }
 
     segs.push(new Float32Array(Math.floor(TARGET_SR * 0.35)));
@@ -1776,11 +1908,12 @@
   }
 
   // ===== END OF PART 2 OF 3 (Reply "Part 3" to finish through </html>) =====
-  // --- Canvas & Layout Helpers (Supports 9:16, 4:5, and 1:1) ---
+  // --- Canvas & Layout Helpers (Supports 9:16, 4:5, 1:1 & Hindi Devanagari) ---
   var canvas = $('studioCanvas');
   var cctx = canvas ? canvas.getContext('2d') : null;
   var activeRecordDest = null;
   var activeRecorder = null;
+  var usingBrowserTtsFallback = false;
 
   function getLayoutMetrics() {
     if (currentAspect === '1:1') {
@@ -1863,6 +1996,33 @@
       beatAge: Math.max(0, sec - ob.startSec),
       beatDur: Math.max(0.4, ob.endSec - ob.startSec)
     };
+  }
+
+  // --- Browser SpeechSynthesis Fallback (Preview when all Gemini TTS options hit quota) ---
+  function stopBrowserTts() {
+    usingBrowserTtsFallback = false;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+  function speakBeatWithBrowserTts(text, isHindiText, rateVal) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var utt = new SpeechSynthesisUtterance(cleanText(text));
+      var voices = window.speechSynthesis.getVoices() || [];
+      if (isHindiText) {
+        utt.lang = 'hi-IN';
+        var hiV = voices.find(function (v) { return /hi[-_]IN|hindi/i.test(v.lang + ' ' + v.name); });
+        if (hiV) utt.voice = hiV;
+      } else {
+        utt.lang = 'en-US';
+        var enV = voices.find(function (v) { return /en[-_](IN|US|GB)/i.test(v.lang); });
+        if (enV) utt.voice = enV;
+      }
+      utt.rate = Math.max(0.75, Math.min(1.4, Number(rateVal) || 1));
+      window.speechSynthesis.speak(utt);
+    } catch (e) {}
   }
 
   // --- 12 Procedural Backdrops ---
@@ -2000,48 +2160,52 @@
     ctx.restore();
   }
 
-  // --- 10 Kinetic Caption Styles (Roomy Pill Padding + Typewriter / Bounce / Glitch / SlotFlip) ---
+  // --- 10 Kinetic Caption Styles (Devanagari-Safe Shaping & Roomy Padding) ---
   function drawKineticCaptions(ctx, ob, activeWordIdx, centerY, accent, pal, energy, sec, opts) {
     var tokens = ob.tokens || [];
     if (!tokens.length) return;
+    var hasHindi = tokens.some(function (t) { return isDevanagari(t.word); });
     var style = (opts && opts.forceStyle) || currentCaptionStyle || 'pop';
     var isSerif = style === 'serif';
     var isBold = style === 'bold';
     var isKaraoke = style === 'karaoke';
     var chunkSize = (opts && opts.chunkSize) || (isSerif ? 5 : (isBold ? 2 : 3));
     var maxWidth = (opts && opts.maxWidth) || 900;
-    var baseSize = (opts && opts.fontSize) || (isBold ? 90 : 74);
+    var baseSize = (opts && opts.fontSize) || (isBold ? 88 : 72);
 
     var wi = Math.max(0, activeWordIdx);
     var chunkStart = Math.floor(wi / chunkSize) * chunkSize;
     var slice = tokens.slice(chunkStart, chunkStart + chunkSize);
     if (!slice.length) return;
 
-    var fontFamily = isSerif ? '"Cormorant Garamond", "Playfair Display", Georgia, serif' : '"Outfit", "Plus Jakarta Sans", sans-serif';
-    var fontWeight = isSerif ? '700' : '900';
+    var fontFamily = hasHindi
+      ? (isSerif ? '"Noto Serif Devanagari", "Cormorant Garamond", serif' : '"Noto Sans Devanagari", "Outfit", sans-serif')
+      : (isSerif ? '"Cormorant Garamond", "Playfair Display", Georgia, serif' : '"Outfit", "Plus Jakarta Sans", sans-serif');
+    var fontWeight = isSerif ? '700' : (hasHindi ? '800' : '900');
+
     var fontSize = baseSize;
     for (var s = 0; s < 5; s++) {
       ctx.font = fontWeight + ' ' + fontSize + 'px ' + fontFamily;
       var totalW = 0;
       for (var m = 0; m < slice.length; m++) {
-        var wd = isSerif ? slice[m].word : slice[m].word.toUpperCase();
+        var wd = (isSerif || hasHindi) ? slice[m].word : slice[m].word.toUpperCase();
         totalW += ctx.measureText(wd).width + 38;
       }
-      if (totalW <= maxWidth || fontSize <= 44) break;
+      if (totalW <= maxWidth || fontSize <= 42) break;
       fontSize -= 8;
     }
 
     ctx.font = fontWeight + ' ' + fontSize + 'px ' + fontFamily;
     var rows = [[]], rowW = 0;
     slice.forEach(function (tok, idx) {
-      var wordText = isSerif ? tok.word : tok.word.toUpperCase();
+      var wordText = (isSerif || hasHindi) ? tok.word : tok.word.toUpperCase();
       var w = ctx.measureText(wordText).width + 38;
       if (rowW + w > maxWidth && rows[rows.length - 1].length > 0 && rows.length < 2) { rows.push([]); rowW = 0; }
       rows[rows.length - 1].push({ word: wordText, globalIdx: chunkStart + idx, w: w });
       rowW += w;
     });
 
-    var lineH = fontSize * 1.24;
+    var lineH = fontSize * (hasHindi ? 1.38 : 1.24);
     var startY = centerY - ((rows.length - 1) * lineH) / 2;
     var chunkAge = Math.max(0, sec - ((ob.wordTimes && ob.wordTimes[chunkStart]) ? ob.wordTimes[chunkStart].startSec : ob.startSec));
 
@@ -2051,8 +2215,7 @@
       var rw = row.reduce(function (acc, it) { return acc + it.w; }, 0);
       var x = (CW - rw) / 2, y = startY + rIdx * lineH;
       if (style === 'slotflip') {
-        var flipOff = Math.max(0, 1 - chunkAge / 0.22) * 56;
-        y += flipOff;
+        y += Math.max(0, 1 - chunkAge / 0.22) * 56;
       }
 
       row.forEach(function (item) {
@@ -2065,7 +2228,7 @@
         ctx.translate(x + item.w / 2, y);
         ctx.textAlign = 'center';
 
-        if (style === 'typewriter') {
+        if (style === 'typewriter' && !hasHindi) {
           var dispWord = item.word;
           if (item.globalIdx > activeWordIdx) { ctx.restore(); x += item.w; return; }
           if (isCurrent) {
@@ -2089,20 +2252,20 @@
             ctx.fillStyle = 'rgba(251,113,133,0.75)'; ctx.fillText(item.word, 8, 4);
           }
 
-          if (style === 'pop' || style === 'bounce' || style === 'glitch' || style === 'slotflip') {
+          if (style === 'pop' || style === 'bounce' || style === 'glitch' || style === 'slotflip' || (style === 'typewriter' && hasHindi)) {
             ctx.fillStyle = accent;
-            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * 1.12) / 2, item.w + 10, fontSize * 1.12, 18);
+            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * (hasHindi ? 1.24 : 1.12)) / 2, item.w + 10, fontSize * (hasHindi ? 1.24 : 1.12), 18);
             ctx.fill();
             ctx.shadowColor = rgba(accent, 0.55); ctx.shadowBlur = 22;
             ctx.fillStyle = pal.id === 'paper' ? '#ffffff' : '#050b14';
           } else if (isKaraoke) {
             ctx.fillStyle = accent;
-            drawRoundRect(ctx, -(item.w - 8) / 2, fontSize * 0.44, item.w - 8, 10, 5);
+            drawRoundRect(ctx, -(item.w - 8) / 2, fontSize * 0.48, item.w - 8, 10, 5);
             ctx.fill();
             ctx.fillStyle = pal.id === 'paper' ? accent : '#ffffff';
           } else if (style === 'outline') {
             ctx.fillStyle = rgba(accent, 0.24);
-            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * 1.1) / 2, item.w + 10, fontSize * 1.1, 14);
+            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * 1.15) / 2, item.w + 10, fontSize * 1.15, 14);
             ctx.fill();
             ctx.lineWidth = 4; ctx.strokeStyle = accent; ctx.strokeText(item.word, 0, 2);
             ctx.fillStyle = '#ffffff';
@@ -2111,7 +2274,7 @@
             ctx.strokeText(item.word, 0, 2); ctx.fillStyle = accent;
           } else {
             ctx.fillStyle = rgba(accent, 0.22);
-            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * 1.1) / 2, item.w + 10, fontSize * 1.1, 14);
+            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * 1.16) / 2, item.w + 10, fontSize * 1.16, 14);
             ctx.fill();
             ctx.fillStyle = pal.id === 'paper' ? pal.text : '#ffffff';
           }
@@ -2161,7 +2324,7 @@
     ctx.restore();
   }
 
-  // --- Main Frame Renderer (30 Modes + Beat Transitions + Ken Burns) ---
+  // --- Main Frame Renderer (30 Modes + Beat Transitions + Hindi Font Support) ---
   function renderStudioFrame(sec, forExport) {
     if (!cctx || !currentProject) return;
     var ctx = cctx, pal = getPalette(currentPalId), lm = getLayoutMetrics();
@@ -2222,14 +2385,15 @@
         ctx.strokeStyle = !spA ? colB : rgba(colB, 0.25); ctx.lineWidth = !spA ? 6 + energy * 4 : 2.5; ctx.stroke();
 
         ctx.textAlign = 'center';
-        ctx.font = '800 ' + Math.round(26 * s) + 'px "Outfit", sans-serif';
-        ctx.fillStyle = spA ? colA : rgba(colA, 0.55); ctx.fillText(lblA.toUpperCase().slice(0, 26), CW / 2, topY + Math.round(52 * s));
-        ctx.font = '900 ' + Math.round(48 * s) + 'px "Outfit", sans-serif'; ctx.fillStyle = spA ? pal.text : rgba(pal.text, 0.45);
+        var headFont = (isDevanagari(lblA) || isDevanagari(lblB)) ? '"Noto Sans Devanagari", "Outfit", sans-serif' : '"Outfit", sans-serif';
+        ctx.font = '800 ' + Math.round(26 * s) + 'px ' + headFont;
+        ctx.fillStyle = spA ? colA : rgba(colA, 0.55); ctx.fillText((isDevanagari(lblA) ? lblA : lblA.toUpperCase()).slice(0, 26), CW / 2, topY + Math.round(52 * s));
+        ctx.font = '900 ' + Math.round(48 * s) + 'px ' + headFont; ctx.fillStyle = spA ? pal.text : rgba(pal.text, 0.45);
         wrapLines(ctx, lblA, 840, 2).forEach(function (ln, li) { ctx.fillText(ln, CW / 2, topY + Math.round(panelH * 0.48) + li * Math.round(56 * s)); });
 
-        ctx.font = '800 ' + Math.round(26 * s) + 'px "Outfit", sans-serif';
-        ctx.fillStyle = !spA ? colB : rgba(colB, 0.55); ctx.fillText(lblB.toUpperCase().slice(0, 26), CW / 2, botY + Math.round(52 * s));
-        ctx.font = '900 ' + Math.round(48 * s) + 'px "Outfit", sans-serif'; ctx.fillStyle = !spA ? pal.text : rgba(pal.text, 0.45);
+        ctx.font = '800 ' + Math.round(26 * s) + 'px ' + headFont;
+        ctx.fillStyle = !spA ? colB : rgba(colB, 0.55); ctx.fillText((isDevanagari(lblB) ? lblB : lblB.toUpperCase()).slice(0, 26), CW / 2, botY + Math.round(52 * s));
+        ctx.font = '900 ' + Math.round(48 * s) + 'px ' + headFont; ctx.fillStyle = !spA ? pal.text : rgba(pal.text, 0.45);
         wrapLines(ctx, lblB, 840, 2).forEach(function (ln, li) { ctx.fillText(ln, CW / 2, botY + Math.round(panelH * 0.48) + li * Math.round(56 * s)); });
 
         ctx.fillStyle = pal.id === 'paper' ? 'rgba(255,252,245,0.92)' : '#090c14';
@@ -2240,8 +2404,8 @@
       } else if (mode === 'quiz' || mode === 'spotthelie') {
         ctx.textAlign = 'center';
         ctx.fillStyle = accent; drawRoundRect(ctx, CW / 2 - 210, yStart + 10, 420, 54, 27); ctx.fill();
-        ctx.fillStyle = '#041b0d'; ctx.font = '900 ' + Math.round(25 * s) + 'px "Outfit", sans-serif';
-        ctx.fillText((state.beat.tag || 'TRAP QUIZ').toUpperCase().slice(0, 20), CW / 2, yStart + 46);
+        ctx.fillStyle = '#041b0d'; ctx.font = '900 ' + Math.round(25 * s) + 'px "Noto Sans Devanagari", "Outfit", sans-serif';
+        ctx.fillText((state.beat.tag || 'TRAP QUIZ').slice(0, 20), CW / 2, yStart + 46);
         var quizBeat = currentProject.beats.find(function (b) { return Array.isArray(b.quiz_options) && b.quiz_options.length; });
         var isReveal = state.beatIdx > (quizBeat ? currentProject.beats.indexOf(quizBeat) : 99);
         var ringY = yStart + Math.round(240 * s);
@@ -2262,7 +2426,7 @@
             drawRoundRect(ctx, 74, yOpt, CW - 148, optH, 24); ctx.fill();
             ctx.strokeStyle = isReveal ? (isRight ? '#22c55e' : 'rgba(251,113,133,0.45)') : 'rgba(255,255,255,0.2)';
             ctx.lineWidth = (isReveal && isRight) ? 7 : 3; ctx.stroke();
-            ctx.fillStyle = (isReveal && isRight) ? '#86efac' : pal.text; ctx.font = '800 ' + Math.round(35 * s) + 'px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'left';
+            ctx.fillStyle = (isReveal && isRight) ? '#86efac' : pal.text; ctx.font = '800 ' + Math.round(35 * s) + 'px "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'left';
             wrapLines(ctx, optText, CW - 250, 2).forEach(function (ln, li) { ctx.fillText(ln, 120, yOpt + Math.round(optH * 0.44) + li * Math.round(44 * s)); });
             yOpt += optH + optGap;
           });
@@ -2275,14 +2439,14 @@
         ctx.fillStyle = 'rgba(251,113,133,0.16)'; drawRoundRect(ctx, 64, mythY, CW - 128, boxH, 28); ctx.fill();
         ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 4; ctx.stroke(); ctx.textAlign = 'center';
         ctx.fillStyle = '#fb7185'; ctx.font = '900 ' + Math.round(25 * s) + 'px "JetBrains Mono", monospace'; ctx.fillText(mode === 'unsaid' ? '💬 WHAT THEY SAY' : '✕  THE MYTH', CW / 2, mythY + Math.round(52 * s));
-        ctx.fillStyle = pal.text; ctx.font = '800 ' + Math.round(42 * s) + 'px "Outfit", sans-serif';
+        ctx.fillStyle = pal.text; ctx.font = '800 ' + Math.round(42 * s) + 'px "Noto Sans Devanagari", "Outfit", sans-serif';
         var mLineY = mythY + Math.round(boxH * 0.62);
         wrapLines(ctx, mTxt, 820, 2).forEach(function (ln, li) { ctx.fillText(ln, CW / 2, mLineY + li * 46 - (mTxt.length > 26 ? 18 : 0)); });
         ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(150, mLineY - 12); ctx.lineTo(150 + (CW - 300) * strikeProg, mLineY - 12); ctx.stroke();
         ctx.fillStyle = 'rgba(34,197,94,0.2)'; drawRoundRect(ctx, 64, truthY, CW - 128, boxH, 28); ctx.fill();
         ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 5; ctx.stroke();
         ctx.fillStyle = '#22c55e'; ctx.font = '900 ' + Math.round(25 * s) + 'px "JetBrains Mono", monospace'; ctx.fillText(mode === 'unsaid' ? '🕵️ REAL SUBTEXT' : '✓  THE TRUTH', CW / 2, truthY + Math.round(52 * s));
-        ctx.fillStyle = pal.text; ctx.font = '800 ' + Math.round(42 * s) + 'px "Outfit", sans-serif';
+        ctx.fillStyle = pal.text; ctx.font = '800 ' + Math.round(42 * s) + 'px "Noto Sans Devanagari", "Outfit", sans-serif';
         wrapLines(ctx, tTxt, 820, 2).forEach(function (ln, li) { ctx.fillText(ln, CW / 2, truthY + Math.round(boxH * 0.62) + li * 46 - (tTxt.length > 26 ? 18 : 0)); });
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, Math.min(lm.brandY - 125, truthY + boxH + Math.round(170 * s)), accent, pal, energy, sec, { chunkSize: 3, fontSize: Math.round(68 * s), maxWidth: 880 });
 
@@ -2291,8 +2455,8 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = accent; ctx.font = '900 ' + Math.round(168 * s) + 'px "Outfit", sans-serif';
         ctx.fillText(stVal, CW / 2, yStart + Math.round(280 * s) + energy * 18);
-        ctx.fillStyle = rgba(pal.text, 0.78); ctx.font = '800 ' + Math.round(30 * s) + 'px "JetBrains Mono", monospace';
-        ctx.fillText((state.beat.tag || 'DATA SHOCK').toUpperCase().slice(0, 24), CW / 2, yStart + Math.round(370 * s));
+        ctx.fillStyle = rgba(pal.text, 0.78); ctx.font = '800 ' + Math.round(30 * s) + 'px "Noto Sans Devanagari", "JetBrains Mono", monospace';
+        ctx.fillText((state.beat.tag || 'DATA SHOCK').slice(0, 24), CW / 2, yStart + Math.round(370 * s));
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, yStart + usableH * 0.64, accent, pal, energy, sec, { chunkSize: 3, fontSize: Math.round(74 * s), maxWidth: 880 });
 
       } else if (mode === 'breathe') {
@@ -2305,8 +2469,8 @@
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, yStart + usableH * 0.68, accent, pal, energy, sec, { forceStyle: 'serif', chunkSize: 5, fontSize: Math.round(72 * s), maxWidth: 860 });
 
       } else if (mode === 'council' || mode === 'mindmap' || mode === 'compass') {
-        ctx.textAlign = 'center'; ctx.fillStyle = accent; ctx.font = '900 ' + Math.round(34 * s) + 'px "Outfit", sans-serif';
-        ctx.fillText((currentProject.headline || 'SYSTEM MAP').toUpperCase().slice(0, 30), CW / 2, yStart + 44);
+        ctx.textAlign = 'center'; ctx.fillStyle = accent; ctx.font = '900 ' + Math.round(34 * s) + 'px "Noto Sans Devanagari", "Outfit", sans-serif';
+        ctx.fillText((currentProject.headline || 'SYSTEM MAP').slice(0, 30), CW / 2, yStart + 44);
         var mTop = yStart + Math.round(170 * s), mGap = Math.round(270 * s);
         var mNodes = [{ x: 295, y: mTop }, { x: CW - 295, y: mTop }, { x: 295, y: mTop + mGap }, { x: CW - 295, y: mTop + mGap }];
         for (var ei = 0; ei < 4; ei++) {
@@ -2321,14 +2485,14 @@
           ctx.strokeStyle = isNow ? nCol : rgba(pal.text, 0.25); ctx.lineWidth = isNow ? 6 : 3;
           ctx.beginPath(); ctx.arc(mn.x, mn.y, Math.round((isNow ? 62 + energy * 12 : 50) * s), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + Math.round(30 * s) + 'px "JetBrains Mono", monospace'; ctx.fillText(String(mi + 1), mn.x, mn.y + 10);
-          ctx.fillStyle = nCol; ctx.font = '800 ' + Math.round(24 * s) + 'px "Outfit", sans-serif'; ctx.fillText((bData.tag || '').toUpperCase().slice(0, 15), mn.x, mn.y + Math.round(84 * s));
+          ctx.fillStyle = nCol; ctx.font = '800 ' + Math.round(24 * s) + 'px "Noto Sans Devanagari", "Outfit", sans-serif'; ctx.fillText((bData.tag || '').slice(0, 15), mn.x, mn.y + Math.round(84 * s));
         });
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, Math.min(lm.brandY - 130, mTop + mGap + Math.round(240 * s)), accent, pal, energy, sec, { chunkSize: 3, fontSize: Math.round(68 * s), maxWidth: 880 });
 
       } else if (mode === 'ladder' || mode === 'tierlist' || mode === 'checklist' || mode === 'rule60') {
         var tiers = mode === 'tierlist' ? ['S TIER', 'A TIER', 'B TIER'] : (mode === 'ladder' ? ['MASTER', 'PRACTITIONER', 'STARTER'] : ['STEP 01', 'STEP 02', 'STEP 03']);
-        ctx.textAlign = 'center'; ctx.fillStyle = accent; ctx.font = '900 ' + Math.round(34 * s) + 'px "Outfit", sans-serif';
-        ctx.fillText((currentProject.headline || 'PLAYBOOK').toUpperCase().slice(0, 28), CW / 2, yStart + 44);
+        ctx.textAlign = 'center'; ctx.fillStyle = accent; ctx.font = '900 ' + Math.round(34 * s) + 'px "Noto Sans Devanagari", "Outfit", sans-serif';
+        ctx.fillText((currentProject.headline || 'PLAYBOOK').slice(0, 28), CW / 2, yStart + 44);
         var ry = yStart + Math.round(125 * s), rh = Math.round(135 * s);
         tiers.forEach(function (tl, ti) {
           var lit = ti <= state.beatIdx, bObj = currentProject.beats[ti] || {};
@@ -2337,19 +2501,21 @@
           ctx.strokeStyle = lit ? accent : 'rgba(255,255,255,0.16)'; ctx.lineWidth = lit ? 5 : 2; ctx.stroke();
           ctx.textAlign = 'left'; ctx.fillStyle = lit ? accent : pal.muted; ctx.font = '900 ' + Math.round(32 * s) + 'px "JetBrains Mono", monospace';
           ctx.fillText((mode === 'checklist' && lit ? '✓ ' : '') + tl, 114, ry + Math.round(rh * 0.6));
-          ctx.textAlign = 'right'; ctx.fillStyle = pal.text; ctx.font = '700 ' + Math.round(28 * s) + 'px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText((bObj.tag || '').toUpperCase().slice(0, 20), CW - 114, ry + Math.round(rh * 0.6));
+          ctx.textAlign = 'right'; ctx.fillStyle = pal.text; ctx.font = '700 ' + Math.round(28 * s) + 'px "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif';
+          ctx.fillText((bObj.tag || '').slice(0, 20), CW - 114, ry + Math.round(rh * 0.6));
           ry += rh + 22;
         });
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, Math.min(lm.brandY - 125, ry + Math.round(120 * s)), accent, pal, energy, sec, { chunkSize: 3, fontSize: Math.round(68 * s), maxWidth: 880 });
 
       } else {
-        // Editorial / QuoteWall / NightLetter / MirrorCheck / PlotTwist / WordOrigin / Trailer / LensFlip
         var isSerifMode = mode === 'kavya' || mode === 'nightletter' || mode === 'quotewall' || mode === 'wordorigin';
+        var tagStr = state.beat.tag || currentProject.headline || '';
+        var tagIsHi = isDevanagari(tagStr);
         ctx.textAlign = 'center';
         ctx.fillStyle = rgba(accent, 0.92);
-        ctx.font = (isSerifMode ? 'italic 600 ' : '900 ') + Math.round(36 * s) + 'px ' + (isSerifMode ? '"Cormorant Garamond", Georgia, serif' : '"Outfit", sans-serif');
-        ctx.fillText((state.beat.tag || currentProject.headline || '').toUpperCase().slice(0, 26), CW / 2, yStart + Math.round(88 * s));
+        ctx.font = (isSerifMode && !tagIsHi ? 'italic 600 ' : '800 ') + Math.round(36 * s) + 'px ' +
+          (tagIsHi ? '"Noto Serif Devanagari", "Noto Sans Devanagari", serif' : (isSerifMode ? '"Cormorant Garamond", Georgia, serif' : '"Outfit", sans-serif'));
+        ctx.fillText((tagIsHi ? tagStr : tagStr.toUpperCase()).slice(0, 26), CW / 2, yStart + Math.round(88 * s));
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, yStart + usableH * 0.54, accent, pal, energy, sec, {
           forceStyle: isSerifMode && currentCaptionStyle === 'pop' ? 'serif' : currentCaptionStyle,
           chunkSize: isSerifMode ? 5 : 3, fontSize: Math.round(76 * s), maxWidth: 860
@@ -2363,7 +2529,7 @@
     ctx.restore();
   }
 
-  // --- Playback & MediaRecorder Video Export (FIXED: keepRecorder + 1 Hz keep-alive + requestData flush) ---
+  // --- Playback & MediaRecorder Video Export (keepRecorder + 1 Hz keep-alive + requestData flush) ---
   function pickSupportedVideoMime() {
     if (typeof MediaRecorder === 'undefined') return null;
     var list = [
@@ -2385,6 +2551,7 @@
     isPlaying = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     if (activeVoiceNode) { try { activeVoiceNode.onended = null; activeVoiceNode.stop(); activeVoiceNode.disconnect(); } catch (e) {} activeVoiceNode = null; }
+    stopBrowserTts();
     stopAmbientDrone();
     if (!keepRecorder && activeRecorder && activeRecorder.state === 'recording') {
       try { activeRecorder.stop(); } catch (e) {}
@@ -2403,6 +2570,7 @@
     playOffsetSec = Math.max(0, Math.min(fromSec || 0, Math.max(0, timeline.totalDur - 0.05)));
     playheadSec = playOffsetSec;
     isPlaying = true;
+    usingBrowserTtsFallback = !masterAudioBuffer && !extraDest && ('speechSynthesis' in window);
     resetSfxTrackers();
     if ($('playPreviewBtn')) $('playPreviewBtn').textContent = '⏸ Pause';
 
@@ -2437,6 +2605,9 @@
           lastBeatIdxFired = st.beatIdx;
           beatFlashStartSec = playheadSec;
           currentBeatFlashColor = st.beat.accent_hex || getPalette().accent;
+          if (usingBrowserTtsFallback) {
+            speakBeatWithBrowserTts(st.beat.text, currentLang === 'hi' || isDevanagari(st.beat.text), currentSpeed);
+          }
         }
         if (st.inCountdown) {
           var tickSec = Math.ceil(st.countdownRem);
@@ -2460,6 +2631,7 @@
         isPlaying = false;
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         if (activeVoiceNode) { try { activeVoiceNode.stop(); activeVoiceNode.disconnect(); } catch (e) {} activeVoiceNode = null; }
+        stopBrowserTts();
         stopAmbientDrone();
         if (brollType === 'video' && $('brollVideo')) { try { $('brollVideo').pause(); } catch (e) {} }
         if ($('playPreviewBtn')) $('playPreviewBtn').textContent = '▶ Preview';
@@ -2504,7 +2676,7 @@
     ensureAudioCtx();
     var hasVoice = await ensureAudioReadyForExport($('exportVideoBtn'));
     if (!hasVoice) {
-      if (!confirm('Gemini TTS voice is not synthesized yet (blocked origin or API error). Record a visual + SFX/drone preview video without voiceover?')) return;
+      if (!confirm('All Gemini TTS options hit quota or failed. Record a visual + SFX/drone preview video without Gemini voiceover?')) return;
     }
     var pick = pickSupportedVideoMime();
     var ctx = ensureAudioCtx();
@@ -2681,7 +2853,7 @@
     }).join('');
   }
 
-  // --- AI Script Generator ---
+  // --- Sharper Book-Specific Viral Script Generator (English / Hinglish / Hindi Devanagari) ---
   async function generateScriptWithAI() {
     var topicA = $('topicInput').value.trim(), topicB = $('topicBInput').value.trim();
     if (!topicA) { showToast('Enter or pick a book/topic first'); return; }
@@ -2691,23 +2863,42 @@
 
     var lenMap = { short: '3 to 4 beats (~20-30s)', medium: '5 to 6 beats (~35-48s)', long: '7 to 8 beats (~50-65s)' };
     var modeCfg = MODES[currentMode] || MODES.story;
-    var prompt = 'You are an elite viral Shorts & Reels director. Write a high-retention vertical script in mode "' + modeCfg.label + '" (' + modeCfg.desc + ').\n' +
-      'Topic A: "' + topicA + '"' + (topicB ? (' | Topic B: "' + topicB + '"') : '') + '\n' +
-      (currentMode === 'kavya' ? ('Subtype: ' + ($('kavyaSubtypeSelect') ? $('kavyaSubtypeSelect').value : 'hinglish') + '\n') : '') +
-      (activeBookMetaA && activeBookMetaA.hook && topicA.indexOf(activeBookMetaA.title) !== -1 ? ('Book Insight Seed: ' + activeBookMetaA.hook + '\n') : '') +
-      'Length: ' + (lenMap[$('lengthSelect').value] || lenMap.medium) + '. Each beat "text" MUST be punchy spoken language (8-18 words, ZERO markdown).\n' +
-      'For quiz/spotthelie, include countdown_sec: 5, quiz_options (3 choices), quiz_correct (0/1/2), quiz_reveal. For myth/hottake/unsaid, fill myth_line & truth_line. For statshock, fill stat_value.\n' +
-      'FORBID slow intros. Beat 1 hook_role="scroll_stopper". Include a "veo_prompt" per beat with "9:16" and "no text". Return valid JSON.';
+    var effectiveLang = currentLang;
+    if (currentMode === 'kavya') {
+      var kSub = ($('kavyaSubtypeSelect') && $('kavyaSubtypeSelect').value) || 'hinglish';
+      if (kSub === 'hindi') effectiveLang = 'hi';
+      else if (kSub === 'hinglish' && effectiveLang === 'en') effectiveLang = 'hinglish';
+    }
+    var langRule = effectiveLang === 'hi'
+      ? 'LANGUAGE: Write ALL beat "text", "tag", "headline", "myth_line", "truth_line", "quiz_options", "seo_title", and "seo_description" in crisp, natural **Hindi (हिन्दी — Devanagari script)** using authentic conversational words and "।" at sentence endings.'
+      : (effectiveLang === 'hinglish'
+        ? 'LANGUAGE: Write ALL beat "text", "tag", and "headline" in crisp, modern **Hinglish (Roman script — Hindi mixed naturally with sharp English keywords)**, easy to read fast on mobile.'
+        : 'LANGUAGE: Crisp, punchy modern English.');
 
-    $('generateBtn').disabled = true; $('genStatus').textContent = 'Writing high-retention hook script...';
+    var prompt = 'You are an elite viral YouTube Shorts & Reels scriptwriter famous for pulling the SINGLE sharpest, most counterintuitive, screenshot-worthy insight out of non-fiction books.\n' +
+      'MODE: "' + modeCfg.label + '" — ' + modeCfg.desc + '\n' +
+      'TOPIC A: "' + topicA + '"' + (topicB ? (' | TOPIC B: "' + topicB + '"') : '') + '\n' +
+      (activeBookMetaA && activeBookMetaA.hook && topicA.indexOf(activeBookMetaA.title) !== -1 ? ('BOOK INSIGHT SEED: ' + activeBookMetaA.hook + '\n') : '') +
+      langRule + '\n' +
+      'LENGTH: ' + (lenMap[$('lengthSelect').value] || lenMap.medium) + '.\n' +
+      'VIRAL HOOK & DEPTH RULES:\n' +
+      '1. Pick a REAL, specific paradox, named law, cognitive bias, experiment, or mechanism from the book — NO vague generic advice ("work hard", "stay positive").\n' +
+      '2. Beat 1 (hook_role="scroll_stopper") must stop scrolling in 1.5 seconds with a sharp sting, contradiction, or relatable scene. STRICTLY FORBID slow intros ("Today we are talking about", "Did you know", "In this video", "This book teaches").\n' +
+      '3. Keep each beat "text" tight and rhythmic (8–16 spoken words, natural pauses, ZERO markdown, ZERO stage directions).\n' +
+      '4. Escalate curiosity on every beat (problem → hidden trap → exact book insight → punchy payoff).\n' +
+      '5. Final beat (hook_role="cta_loop") must either force a specific comment debate ("A or B?") or loop cleanly back into Beat 1.\n' +
+      '6. For quiz/spotthelie: include countdown_sec: 5, quiz_options (3 short choices), quiz_correct (0/1/2), quiz_reveal. For myth/hottake/unsaid: fill myth_line & truth_line. For statshock: fill stat_value.\n' +
+      '7. Include a vivid 9:16 "veo_prompt" per beat specifying "9:16" and "no text" for Veo/Kling/Whisk. Return valid JSON.';
+
+    $('generateBtn').disabled = true; $('genStatus').textContent = 'Mining sharpest book hook...';
     try {
       var parsed = await callGeminiStructured(personalKey, prompt, SCRIPT_SCHEMA, function (m) { $('genStatus').textContent = m; });
       parsed.mode = currentMode;
       if (!parsed.side_a_label) parsed.side_a_label = topicA.slice(0, 22);
       if (!parsed.side_b_label) parsed.side_b_label = topicB.slice(0, 22);
       loadProject(parsed, false);
-      $('genStatus').textContent = 'Ready! Click "1. Synthesize Gemini TTS Audio" or edit in Beats.';
-    } catch (e) { $('genStatus').textContent = 'Failed: ' + ((e && e.message) || 'error'); showToast('Generation failed'); }
+      $('genStatus').textContent = 'Script ready! Tap "1. Synthesize Gemini TTS Audio" or preview now with device voice.';
+    } catch (e) { $('genStatus').textContent = 'Failed: ' + ((e && e.message) || 'error'); showToast('All retries exhausted'); }
     finally { $('generateBtn').disabled = false; }
   }
 
@@ -2717,7 +2908,8 @@
     var rec = {
       id: 'ss_' + slugKey(currentProject.headline || 'short') + '_' + Date.now().toString(36),
       savedAt: Date.now(), mode: currentMode, palId: currentPalId, aspect: currentAspect,
-      captionStyle: currentCaptionStyle, bgStyle: currentBgStyle, transition: currentTransition, speed: currentSpeed,
+      captionStyle: currentCaptionStyle, bgStyle: currentBgStyle, transition: currentTransition,
+      lang: currentLang, speed: currentSpeed,
       voicePair: $('voicePairSelect').value, watermark: $('watermarkInput').value.trim() || 'SUAESTHETIC',
       project: deepClone(currentProject)
     };
@@ -2773,6 +2965,22 @@
     currentPalId = p.id; renderPaletteGrid(); renderStudioFrame(playheadSec, false); showToast('Theme: ' + p.name);
   });
 
+  $('langSelect').addEventListener('change', function () {
+    currentLang = $('langSelect').value || 'en';
+    if (currentMode === 'kavya') {
+      if (currentLang === 'hi' && $('kavyaSubtypeSelect')) $('kavyaSubtypeSelect').value = 'hindi';
+      else if (currentLang === 'hinglish' && $('kavyaSubtypeSelect')) $('kavyaSubtypeSelect').value = 'hinglish';
+      loadProject(getDemoForMode('kavya'), true);
+    }
+    showToast('Language: ' + (currentLang === 'hi' ? 'Hindi (हिन्दी)' : (currentLang === 'hinglish' ? 'Hinglish' : 'English')));
+  });
+  $('kavyaSubtypeSelect').addEventListener('change', function () {
+    var ks = $('kavyaSubtypeSelect').value;
+    if (ks === 'hindi') { currentLang = 'hi'; if ($('langSelect')) $('langSelect').value = 'hi'; }
+    else if (ks === 'hinglish') { currentLang = 'hinglish'; if ($('langSelect')) $('langSelect').value = 'hinglish'; }
+    loadProject(getDemoForMode('kavya'), false);
+  });
+
   $('toggleCatDrawerBtn').addEventListener('click', function () { var open = $('catDrawer').classList.toggle('open'); $('toggleCatDrawerBtn').textContent = open ? 'Hide' : 'Browse Books'; });
   $('catGenreSelect').addEventListener('change', function () { loadCatalogueByGenre($('catGenreSelect').value); });
   $('catSearchBtn').addEventListener('click', function () { searchMindLibCatalogues($('catSearchInput').value); });
@@ -2803,7 +3011,9 @@
   $('presetRow').addEventListener('click', function (e) {
     var ch = e.target.closest('.preset-chip'); if (!ch) return;
     var pr = MODES[currentMode].presets[parseInt(ch.getAttribute('data-pidx'), 10)]; if (!pr) return;
-    $('topicInput').value = pr.a || ''; if (pr.b) $('topicBInput').value = pr.b; renderActiveBookLinks();
+    $('topicInput').value = pr.a || ''; if (pr.b) $('topicBInput').value = pr.b;
+    if (currentMode === 'kavya' && isDevanagari(pr.a)) { currentLang = 'hi'; $('langSelect').value = 'hi'; $('kavyaSubtypeSelect').value = 'hindi'; loadProject(getDemoForMode('kavya'), true); }
+    renderActiveBookLinks();
   });
   $('paletteGrid').addEventListener('click', function (e) { var b = e.target.closest('.pal-btn'); if (!b) return; currentPalId = b.getAttribute('data-pal'); renderPaletteGrid(); renderStudioFrame(playheadSec, false); });
 
@@ -2849,7 +3059,7 @@
     invalidateAudioSync(); renderBeatsEditor(); renderSeoPanel(); renderStudioFrame(0, false);
   });
   $('addBeatBtn').addEventListener('click', function () {
-    currentProject.beats.push({ speaker: currentMode === 'debate' && currentProject.beats.length % 2 === 1 ? 'B' : (currentMode === 'council' ? ['A', 'B', 'C'][currentProject.beats.length % 3] : 'A'), tag: 'NEXT POINT', hook_role: 'tension', text: 'Write your sharp spoken punchline here.', myth_line: 'Common Belief', truth_line: 'Sharp Truth', stat_value: '2×', voice_style: 'clear focused delivery', accent_hex: getPalette().accent, veo_prompt: '9:16 minimalist moody glowing light sweep over dark slate, no text' });
+    currentProject.beats.push({ speaker: currentMode === 'debate' && currentProject.beats.length % 2 === 1 ? 'B' : (currentMode === 'council' ? ['A', 'B', 'C'][currentProject.beats.length % 3] : 'A'), tag: 'NEXT POINT', hook_role: 'tension', text: currentLang === 'hi' ? 'यहाँ अपनी सबसे तेज़ पंक्ति लिखें।' : 'Write your sharp spoken punchline here.', myth_line: 'Common Belief', truth_line: 'Sharp Truth', stat_value: '2×', voice_style: 'clear focused delivery', accent_hex: getPalette().accent, veo_prompt: '9:16 minimalist moody glowing light sweep over dark slate, no text' });
     invalidateAudioSync(); renderBeatsEditor(); renderSeoPanel();
   });
   $('rebuildAudioBtn').addEventListener('click', function () { $('renderAudioBtn').click(); });
@@ -2870,6 +3080,7 @@
         if (rec.captionStyle) { currentCaptionStyle = rec.captionStyle; $('captionStyleSelect').value = rec.captionStyle; }
         if (rec.bgStyle) { currentBgStyle = rec.bgStyle; $('bgStyleSelect').value = rec.bgStyle; }
         if (rec.transition) { currentTransition = rec.transition; $('transitionSelect').value = rec.transition; }
+        if (rec.lang) { currentLang = rec.lang; $('langSelect').value = rec.lang; }
         if (rec.speed) { currentSpeed = Number(rec.speed) || 1; $('speedSelect').value = String(currentSpeed); }
         if (rec.voicePair) $('voicePairSelect').value = rec.voicePair;
         if (rec.watermark) $('watermarkInput').value = rec.watermark;
@@ -2884,7 +3095,12 @@
   $('stopPreviewBtn').addEventListener('click', function () { stopPlayback(false); playheadSec = 0; if ($('timelineRange')) $('timelineRange').value = '0'; if ($('timeCur')) $('timeCur').textContent = '0:00'; renderStudioFrame(0.3, false); });
   $('timelineRange').addEventListener('input', function () { isScrubbing = true; if (!timeline) return; playheadSec = (Number($('timelineRange').value) / 1000) * timeline.totalDur; if ($('timeCur')) $('timeCur').textContent = formatSec(playheadSec / currentSpeed); renderStudioFrame(playheadSec, false); });
   $('timelineRange').addEventListener('change', function () { isScrubbing = false; if (isPlaying) startPlayback(playheadSec); });
-  $('renderAudioBtn').addEventListener('click', async function () { stopPlayback(false); $('renderAudioBtn').disabled = true; $('exportProgBar').style.display = 'block'; try { await synthesizeFullAudioTimeline(function (m) { $('exportStatus').textContent = m; }, function (p) { $('exportProgFill').style.width = p.toFixed(0) + '%'; }); showToast('Gemini TTS audio synced!'); } catch (e) { $('exportStatus').textContent = (e && e.message) || 'Audio error'; showToast('Synthesis failed'); } finally { $('renderAudioBtn').disabled = false; } });
+  $('renderAudioBtn').addEventListener('click', async function () {
+    stopPlayback(false); $('renderAudioBtn').disabled = true; $('exportProgBar').style.display = 'block';
+    try { await synthesizeFullAudioTimeline(function (m) { $('exportStatus').textContent = m; }, function (p) { $('exportProgFill').style.width = p.toFixed(0) + '%'; }); showToast('Gemini TTS audio synced!'); }
+    catch (e) { $('exportStatus').textContent = ((e && e.message) || 'Audio error') + ' (Tip: ▶ Preview still uses your device voice!)'; showToast('Gemini TTS quota hit — device voice active'); }
+    finally { $('renderAudioBtn').disabled = false; }
+  });
   $('exportVideoBtn').addEventListener('click', exportVideoFile);
   $('exportWavBtn').addEventListener('click', async function () { var ok = await ensureAudioReadyForExport($('exportWavBtn')); if (ok && masterWavBlob) { triggerDownload(masterWavBlob, slugKey((currentProject && currentProject.headline) || 'short') + '_audio.wav'); showToast('Combined .wav downloaded!'); } else showToast('Synthesize Gemini TTS audio first'); });
   $('exportThumbBtn').addEventListener('click', exportThumbnailCover);
@@ -2900,6 +3116,8 @@
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space' && tag !== 'BUTTON') { e.preventDefault(); $('playPreviewBtn').click(); }
   });
+
+  if ('speechSynthesis' in window) { try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); }; } catch (e) {} }
 
   // Boot Sequence
   idbOpen(); renderOriginBanner(); populateCatGenres(); updateMindLibVaultCount(); renderStaticToolLinks();
