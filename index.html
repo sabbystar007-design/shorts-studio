@@ -292,7 +292,7 @@
     .modal-box { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 20px; padding: 20px; width: 100%; max-width: 440px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65); }
     .modal-box h3 { font-family: var(--disp-font); margin-bottom: 8px; font-size: 1.12rem; }
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(18px);
+      position: fixed; bottom: 22px; left: 50%; transform:translateX(-50%) translateY(18px);
       background: var(--text); color: #090c14; padding: 9px 17px; border-radius: 999px;
       font-size: 0.78rem; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
       max-width: 92vw; text-align: center;
@@ -381,7 +381,6 @@
       <div class="card">
         <div class="card-title"><span>2. Pick Book from MindLib Catalogues or Type Topic</span></div>
 
-        <!-- MindLib Live Catalogue & Vault Drawer -->
         <div class="cat-drawer open" id="catDrawer">
           <div class="cat-drawer-head">
             <span style="font-size:0.75rem;font-weight:800;color:var(--accent);">📚 MindLib Book Catalogues (Open Library · Archive · Gutenberg · Crossref)</span>
@@ -430,7 +429,6 @@
           </div>
         </div>
 
-        <!-- Direct Links Bar for Active Book(s) -->
         <div class="active-book-links" id="activeBookLinksBar"></div>
 
         <div class="grid-3">
@@ -678,7 +676,6 @@
     { id: 'paper',    name: 'Paper', bg1: '#f4efe2', bg2: '#e7dcc5', accent: '#b45309', accentB: '#0f766e', text: '#1c150e', muted: '#6b5a47' }
   ];
 
-  // MindLib's 30 Non-Fiction Genres
   var MINDLIB_GENRES = [
     { id: 'all', name: 'All 30 Genres (Curated Classics)', subject: 'non-fiction' },
     { id: 'self-help', name: 'Self-Help & Growth', subject: 'self-help' },
@@ -713,7 +710,6 @@
     { id: 'sports', name: 'Sports & Performance', subject: 'sports' }
   ];
 
-  // Curated Books Across MindLib Catalogues with Direct Links & Core Insight Hooks
   var CATALOG_BOOKS = [
     { title: 'Atomic Habits', author: 'James Clear', genre: 'productivity', source: 'Open Library', hook: '1% daily systems outperform heroic willpower every single week', url: 'https://openlibrary.org/search?q=Atomic+Habits+James+Clear' },
     { title: 'Deep Work', author: 'Cal Newport', genre: 'productivity', source: 'Open Library', hook: '90 minutes of distraction-free focus beats 6 hours of shallow multitasking', url: 'https://openlibrary.org/search?q=Deep+Work+Cal+Newport' },
@@ -746,12 +742,11 @@
     { title: 'The Odyssey', author: 'Homer', genre: 'writing', source: 'Project Gutenberg', hook: 'Clever restraint and patience outlast brute force on every long journey', url: 'https://www.gutenberg.org/ebooks/1727' }
   ];
 
-  // Direct Links to Free B-Roll & AI Video Tools
   var FREE_BROLL_TOOLS = [
-    { name: 'Pexels Vertical Videos', sub: 'Free 9:16 dark, city & nature clips (no watermark)', url: 'https://www.pexels.com/search/videos/vertical%20dark%20minimal/', tag: '100% FREE' },
-    { name: 'Pixabay Vertical Clips', sub: 'Free 9:16 abstract, space & rain loops', url: 'https://pixabay.com/videos/search/?orientation=vertical', tag: '100% FREE' },
-    { name: 'Mixkit Vertical Stock', sub: 'Free vertical lifestyle, tech & moody B-roll', url: 'https://mixkit.co/free-stock-video/vertical/', tag: '100% FREE' },
-    { name: 'Coverr Free Footage', sub: 'Clean cinematic background clips for creators', url: 'https://coverr.co/', tag: '100% FREE' }
+    { name: 'Pexels Vertical Videos', sub: 'Free 9:16 dark, city & nature clips (no watermark)', url: 'https://www.pexels.com/search/videos/vertical%20dark%20minimal/', tag: 'FREE' },
+    { name: 'Pixabay Vertical Clips', sub: 'Free 9:16 abstract, space & rain loops', url: 'https://pixabay.com/videos/search/?orientation=vertical', tag: 'FREE' },
+    { name: 'Mixkit Vertical Stock', sub: 'Free vertical lifestyle, tech & moody B-roll', url: 'https://mixkit.co/free-stock-video/vertical/', tag: 'FREE' },
+    { name: 'Coverr Free Footage', sub: 'Clean cinematic background clips for creators', url: 'https://coverr.co/', tag: 'FREE' }
   ];
   var AI_VIDEO_TOOLS = [
     { name: 'Google AI Studio / Veo', sub: 'Generate 9:16 cinematic clips from your prompts', url: 'https://aistudio.google.com/', tag: 'FREE TIER' },
@@ -762,13 +757,12 @@
     { name: 'Pika Art', sub: 'Stylized vertical clips & visual effects', url: 'https://pika.art/', tag: 'FREE CREDITS' }
   ];
   var CATALOGUE_SITES = [
-    { name: 'Open Library', sub: '40M+ editions, reading logs & subject catalogues', url: 'https://openlibrary.org/', tag: 'FREE' },
+    { name: 'Open Library', sub: 'Editions, reading logs & subject catalogues', url: 'https://openlibrary.org/', tag: 'FREE' },
     { name: 'Internet Archive Texts', sub: 'Millions of downloadable & borrowable books', url: 'https://archive.org/details/texts', tag: 'FREE' },
-    { name: 'Project Gutenberg', sub: '70,000+ free public-domain philosophy & classics', url: 'https://www.gutenberg.org/', tag: 'FREE' },
+    { name: 'Project Gutenberg', sub: 'Public-domain philosophy & classic books', url: 'https://www.gutenberg.org/', tag: 'FREE' },
     { name: 'DOAB Open Access', sub: 'Peer-reviewed open-access academic books', url: 'https://www.doabooks.org/', tag: 'FREE' }
   ];
 
-  // 8 Video Modes with Rich Presets
   var MODES = {
     debate: {
       label: 'ClashCut Debate', color: '#38bdf8', labelA: 'Book A / Side A', labelB: 'Book B / Side B', showB: true, defaultPal: 'midnight', defaultVoice: 'Orus|Kore',
@@ -1947,7 +1941,7 @@
     ctx.restore();
   }
 
-  // --- Kinetic Captions (4 Styles: Pop Box, Karaoke, Big Bold, Editorial Serif) ---
+  // --- Kinetic Captions (Roomier Pill Padding for Trailing Punctuation) ---
   function drawKineticCaptions(ctx, ob, activeWordIdx, centerY, accent, pal, energy, opts) {
     var tokens = ob.tokens || [];
     if (!tokens.length) return;
@@ -1973,7 +1967,7 @@
       var totalW = 0;
       for (var m = 0; m < slice.length; m++) {
         var wd = isSerif ? slice[m].word : slice[m].word.toUpperCase();
-        totalW += ctx.measureText(wd).width + 26;
+        totalW += ctx.measureText(wd).width + 38;
       }
       if (totalW <= maxWidth || fontSize <= 44) break;
       fontSize -= 8;
@@ -1983,7 +1977,7 @@
     var rows = [[]], rowW = 0;
     slice.forEach(function (tok, idx) {
       var wordText = isSerif ? tok.word : tok.word.toUpperCase();
-      var w = ctx.measureText(wordText).width + 26;
+      var w = ctx.measureText(wordText).width + 38;
       if (rowW + w > maxWidth && rows[rows.length - 1].length > 0 && rows.length < 2) { rows.push([]); rowW = 0; }
       rows[rows.length - 1].push({ word: wordText, globalIdx: chunkStart + idx, w: w });
       rowW += w;
@@ -2010,13 +2004,13 @@
           ctx.scale(pop, pop);
           if (style === 'pop') {
             ctx.fillStyle = accent;
-            drawRoundRect(ctx, -(item.w + 8) / 2, -(fontSize * 1.1) / 2, item.w + 8, fontSize * 1.1, 18);
+            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * 1.12) / 2, item.w + 10, fontSize * 1.12, 18);
             ctx.fill();
             ctx.shadowColor = rgba(accent, 0.55); ctx.shadowBlur = 22;
             ctx.fillStyle = pal.id === 'paper' ? '#ffffff' : '#050b14';
           } else if (isKaraoke) {
             ctx.fillStyle = accent;
-            drawRoundRect(ctx, -(item.w - 6) / 2, fontSize * 0.44, item.w - 6, 10, 5);
+            drawRoundRect(ctx, -(item.w - 8) / 2, fontSize * 0.44, item.w - 8, 10, 5);
             ctx.fill();
             ctx.shadowColor = rgba(accent, 0.72); ctx.shadowBlur = 24;
             ctx.fillStyle = pal.id === 'paper' ? accent : '#ffffff';
@@ -2026,7 +2020,7 @@
             ctx.fillStyle = accent;
           } else {
             ctx.fillStyle = rgba(accent, 0.22);
-            drawRoundRect(ctx, -(item.w + 8) / 2, -(fontSize * 1.08) / 2, item.w + 8, fontSize * 1.08, 14);
+            drawRoundRect(ctx, -(item.w + 10) / 2, -(fontSize * 1.1) / 2, item.w + 10, fontSize * 1.1, 14);
             ctx.fill();
             ctx.shadowColor = rgba(accent, 0.55); ctx.shadowBlur = 18;
             ctx.fillStyle = pal.id === 'paper' ? pal.text : '#ffffff';
@@ -2095,7 +2089,6 @@
     var s = lm.scale;
 
     ctx.save();
-    // 1. Background
     var hasCustomVid = brollType === 'video' && $('brollVideo') && $('brollVideo').readyState >= 2 && $('brollVideo').videoWidth > 0;
     var hasCustomImg = brollType === 'image' && brollImgEl && brollImgEl.complete && brollImgEl.naturalWidth > 0;
     var subtleZoom = 1.0 + Math.min(0.08, state ? (state.beatAge / state.beatDur) * 0.065 : 0);
@@ -2120,7 +2113,6 @@
       ctx.fillRect(0, 0, CW, CH);
     }
 
-    // 2. Mode Choreography
     if (state) {
       var usableH = CH - lm.topSafe - lm.botSafe - 80;
       var yStart = lm.topSafe + 24;
@@ -2131,12 +2123,10 @@
         var panelH = Math.max(220, Math.round((usableH - seamH - gap * 2) / 2));
         var topY = yStart, seamY = topY + panelH + gap, botY = seamY + seamH + gap;
 
-        // Top Panel A
         ctx.fillStyle = spA ? rgba(colA, 0.16 + energy * 0.1) : 'rgba(5,8,15,0.42)';
         drawRoundRect(ctx, 46, topY, CW - 92, panelH, 32); ctx.fill();
         ctx.strokeStyle = spA ? colA : rgba(colA, 0.25); ctx.lineWidth = spA ? 6 + energy * 4 : 2.5; ctx.stroke();
 
-        // Bottom Panel B
         ctx.fillStyle = !spA ? rgba(colB, 0.16 + energy * 0.1) : 'rgba(5,8,15,0.42)';
         drawRoundRect(ctx, 46, botY, CW - 92, panelH, 32); ctx.fill();
         ctx.strokeStyle = !spA ? colB : rgba(colB, 0.25); ctx.lineWidth = !spA ? 6 + energy * 4 : 2.5; ctx.stroke();
@@ -2167,7 +2157,6 @@
           drawRoundRect(ctx, CW / 2 + bi * 28 - 8, barY - bh / 2, 16, bh, 8); ctx.fill();
         }
 
-        // Center VS Caption Seam
         ctx.fillStyle = pal.id === 'paper' ? 'rgba(255,252,245,0.92)' : '#090c14';
         drawRoundRect(ctx, 28, seamY, CW - 56, seamH, 26); ctx.fill();
         ctx.strokeStyle = spA ? colA : colB; ctx.lineWidth = 4; ctx.stroke();
@@ -2262,7 +2251,6 @@
         });
 
       } else if (mode === 'council') {
-        // 3-Author Triangle Arena
         ctx.textAlign = 'center';
         ctx.fillStyle = rgba(pal.text, 0.78);
         ctx.font = '800 ' + Math.round(34 * s) + 'px "Outfit", sans-serif';
@@ -2284,7 +2272,6 @@
         ];
         var isConsensus = (state.beat.tag || '').toUpperCase().indexOf('CONSENSUS') !== -1 || state.beat.hook_role === 'cta_loop';
 
-        // Connecting lines
         ctx.save();
         for (var ci = 0; ci < 3; ci++) {
           var na = nodes[ci], nb = nodes[(ci + 1) % 3];
@@ -2317,7 +2304,6 @@
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, Math.min(lm.brandY - 140, capY), isConsensus ? '#2dd4bf' : accent, pal, energy, { chunkSize: 3, fontSize: Math.round(70 * s), maxWidth: 880 });
 
       } else if (mode === 'mindmap') {
-        // Animated 4-Node Concept Constellation
         ctx.textAlign = 'center';
         ctx.fillStyle = accent;
         ctx.font = '900 ' + Math.round(34 * s) + 'px "Outfit", sans-serif';
@@ -2330,7 +2316,6 @@
         ];
         var activeNodeIdx = Math.min(3, state.beatIdx);
 
-        // Edges
         for (var ei = 0; ei < 4; ei++) {
           var ea = mNodes[ei], eb = mNodes[(ei + 1) % 4];
           var edgeLit = ei < activeNodeIdx || (activeNodeIdx === 3 && ei === 3);
@@ -2338,7 +2323,6 @@
           ctx.lineWidth = edgeLit ? 8 : 4;
           ctx.beginPath(); ctx.moveTo(ea.x, ea.y); ctx.lineTo(eb.x, eb.y); ctx.stroke();
         }
-        // Subtle inner cross links
         ctx.strokeStyle = rgba(pal.text, 0.1); ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.moveTo(mNodes[0].x, mNodes[0].y); ctx.lineTo(mNodes[3].x, mNodes[3].y);
         ctx.moveTo(mNodes[1].x, mNodes[1].y); ctx.lineTo(mNodes[2].x, mNodes[2].y); ctx.stroke();
@@ -2368,14 +2352,12 @@
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, Math.min(lm.brandY - 130, mmCapY), accent, pal, energy, { chunkSize: 3, fontSize: Math.round(68 * s), maxWidth: 880 });
 
       } else if (mode === 'myth') {
-        // Red Strikeout MYTH vs. Green Check TRUTH
         var boxH = Math.round(230 * s), gapM = Math.round(30 * s);
         var mythY = yStart + Math.round(52 * s), truthY = mythY + boxH + gapM;
         var mythTxt = state.beat.myth_line || 'Common Belief Fails';
         var truthTxt = state.beat.truth_line || state.beat.tag || 'The Real Mechanism';
         var strikeProg = Math.min(1, Math.max(0, state.beatAge / Math.max(0.8, state.beatDur * 0.45)));
 
-        // MYTH Box
         ctx.fillStyle = 'rgba(251, 113, 133, 0.16)';
         drawRoundRect(ctx, 64, mythY, CW - 128, boxH, 28); ctx.fill();
         ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 4; ctx.stroke();
@@ -2385,12 +2367,10 @@
         ctx.fillStyle = pal.text; ctx.font = '800 ' + Math.round(44 * s) + 'px "Outfit", sans-serif';
         var mLineY = mythY + Math.round(boxH * 0.62);
         wrapLines(ctx, mythTxt, 820, 2).forEach(function (ln, li) { ctx.fillText(ln, CW / 2, mLineY + li * 48 - (mythTxt.length > 26 ? 20 : 0)); });
-        // Animated red strikeout bar
         var sx1 = 150, sx2 = sx1 + (CW - 300) * strikeProg;
         ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 8; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(sx1, mLineY - 12); ctx.lineTo(sx2, mLineY - 12); ctx.stroke();
 
-        // TRUTH Box
         var truthGlow = strikeProg > 0.55;
         ctx.fillStyle = truthGlow ? 'rgba(34, 197, 94, 0.22)' : 'rgba(34, 197, 94, 0.08)';
         drawRoundRect(ctx, 64, truthY, CW - 128, boxH, 28); ctx.fill();
@@ -2403,7 +2383,6 @@
         drawKineticCaptions(ctx, state.ob, state.activeWordIdx, Math.min(lm.brandY - 125, truthY + boxH + Math.round(180 * s)), truthGlow ? '#22c55e' : accent, pal, energy, { chunkSize: 3, fontSize: Math.round(70 * s), maxWidth: 880 });
 
       } else {
-        // LensFlip: rotating prism + angle pill
         ctx.save(); ctx.translate(CW / 2, yStart + Math.round(220 * s)); ctx.rotate(sec * 0.25);
         ctx.strokeStyle = rgba(accent, 0.54); ctx.lineWidth = 5;
         var sq = Math.round((115 + energy * 28) * s);
@@ -2430,7 +2409,7 @@
     ctx.restore();
   }
 
-  // --- Playback & MediaRecorder Video Export (Speed-Aware!) ---
+  // --- Playback & MediaRecorder Video Export (FIXED: keepRecorder + 1 Hz keep-alive + requestData flush) ---
   function pickSupportedVideoMime() {
     if (typeof MediaRecorder === 'undefined') return null;
     var list = [
@@ -2448,21 +2427,21 @@
 
   function resetSfxTrackers() { lastBeatIdxFired = -1; lastCountdownTickFired = -1; lastRevealFiredBeat = -1; beatFlashStartSec = -99; }
 
-  function stopPlayback() {
+  function stopPlayback(keepRecorder) {
     isPlaying = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     if (activeVoiceNode) { try { activeVoiceNode.onended = null; activeVoiceNode.stop(); activeVoiceNode.disconnect(); } catch (e) {} activeVoiceNode = null; }
     stopAmbientDrone();
-    if (activeRecorder && activeRecorder.state === 'recording') {
+    if (!keepRecorder && activeRecorder && activeRecorder.state === 'recording') {
       try { activeRecorder.stop(); } catch (e) {}
     }
-    activeRecordDest = null;
+    if (!keepRecorder) activeRecordDest = null;
     if (brollType === 'video' && $('brollVideo')) { try { $('brollVideo').pause(); } catch (e) {} }
     if ($('playPreviewBtn')) $('playPreviewBtn').textContent = '▶ Preview';
   }
 
   function startPlayback(fromSec, onComplete, extraDest) {
-    stopPlayback();
+    stopPlayback(Boolean(extraDest));
     if (!timeline) timeline = buildTimedPreviewTimeline(currentProject);
     if (!timeline) return;
     var ctx = ensureAudioCtx();
@@ -2567,6 +2546,7 @@
       showToast('Video recording is not supported in this browser');
       return;
     }
+    stopPlayback(false);
     ensureAudioCtx();
     var hasVoice = await ensureAudioReadyForExport($('exportVideoBtn'));
     if (!hasVoice) {
@@ -2575,6 +2555,19 @@
     var pick = pickSupportedVideoMime();
     var ctx = ensureAudioCtx();
     var recordDest = ctx ? ctx.createMediaStreamDestination() : null;
+    var keepAliveOsc = null;
+    if (ctx && recordDest) {
+      try {
+        var keepGain = ctx.createGain();
+        keepGain.gain.value = 0.0001;
+        keepAliveOsc = ctx.createOscillator();
+        keepAliveOsc.frequency.value = 1;
+        keepAliveOsc.connect(keepGain);
+        keepGain.connect(recordDest);
+        keepAliveOsc.start();
+      } catch (e) { keepAliveOsc = null; }
+    }
+
     var videoStream = canvas.captureStream(30);
     var tracks = videoStream.getVideoTracks().slice();
     if (recordDest) tracks = tracks.concat(recordDest.stream.getAudioTracks());
@@ -2592,13 +2585,15 @@
 
     recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
     recorder.onerror = function () {
-      isRecording = false; activeRecorder = null;
+      if (keepAliveOsc) { try { keepAliveOsc.stop(); keepAliveOsc.disconnect(); } catch (e) {} keepAliveOsc = null; }
+      isRecording = false; activeRecorder = null; activeRecordDest = null;
       $('exportVideoBtn').disabled = false; $('renderAudioBtn').disabled = false;
       $('exportStatus').textContent = 'Recording failed on this browser.';
     };
     recorder.onstop = function () {
+      if (keepAliveOsc) { try { keepAliveOsc.stop(); keepAliveOsc.disconnect(); } catch (e) {} keepAliveOsc = null; }
       stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
-      isRecording = false; activeRecorder = null;
+      isRecording = false; activeRecorder = null; activeRecordDest = null;
       $('exportVideoBtn').disabled = false; $('renderAudioBtn').disabled = false;
       if (!chunks.length) { $('exportStatus').textContent = 'Recording cancelled (no frames).'; return; }
       var outType = (pick && pick.mime) || recorder.mimeType || 'video/webm';
@@ -2613,11 +2608,15 @@
       renderStudioFrame(0.3, false);
     };
 
+    renderStudioFrame(0, true);
     recorder.start(200);
     startPlayback(0, function () {
       setTimeout(function () {
-        if (activeRecorder && activeRecorder.state === 'recording') activeRecorder.stop();
-      }, 280);
+        if (activeRecorder && activeRecorder.state === 'recording') {
+          try { activeRecorder.requestData(); } catch (e) {}
+          activeRecorder.stop();
+        }
+      }, 300);
     }, recordDest);
   }
 
@@ -2669,7 +2668,7 @@
   }
 
   function loadProject(proj, silent) {
-    stopPlayback();
+    stopPlayback(false);
     currentProject = proj;
     if (proj.mode && MODES[proj.mode]) currentMode = proj.mode;
     invalidateAudioSync();
@@ -2814,7 +2813,7 @@
 
   // --- Settings Modal ---
   function openSettings() {
-    stopPlayback();
+    stopPlayback(false);
     $('keyModalInfo').textContent = hasProxyConfigured()
       ? 'Built-in access is active on GitHub Pages via your Cloudflare proxy — no personal key needed. Add one only for local testing or backup.'
       : 'Proxy URL is missing. Paste a personal Gemini API key below.';
@@ -2834,7 +2833,6 @@
     if (tab === 'seo') renderActiveBookLinks();
   });
 
-  // Catalogue Drawer Listeners
   $('toggleCatDrawerBtn').addEventListener('click', function () {
     var open = $('catDrawer').classList.toggle('open');
     $('toggleCatDrawerBtn').textContent = open ? 'Hide' : 'Browse Books';
@@ -2911,7 +2909,6 @@
   $('voicePairSelect').addEventListener('change', function () { invalidateAudioSync(); showToast('Voice changed — re-synthesize audio to sync'); });
   $('watermarkInput').addEventListener('input', function () { renderStudioFrame(playheadSec, false); });
 
-  // Custom B-Roll Loader
   $('brollInput').addEventListener('change', function (e) {
     var file = e.target.files && e.target.files[0]; if (!file) return;
     if (brollUrl) { try { URL.revokeObjectURL(brollUrl); } catch (err) {} brollUrl = ''; }
@@ -2947,7 +2944,6 @@
   $('saveProjectBtn').addEventListener('click', saveCurrentProject);
   $('mobJumpPreviewBtn').addEventListener('click', function () { $('previewSection').scrollIntoView({ behavior: 'smooth' }); });
 
-  // Beat Editor
   $('beatsList').addEventListener('input', function (e) {
     var el = e.target, field = el.getAttribute('data-bfield'); if (!field) return;
     var idx = parseInt(el.getAttribute('data-bidx'), 10);
@@ -2982,7 +2978,6 @@
   });
   $('rebuildAudioBtn').addEventListener('click', function () { $('renderAudioBtn').click(); });
 
-  // SEO Copy
   $('panel_seo').addEventListener('click', function (e) {
     var cBtn = e.target.closest('[data-copy]');
     if (cBtn) { var target = $(cBtn.getAttribute('data-copy')); if (target) copyText(target.textContent, 'Copied!'); return; }
@@ -2994,7 +2989,6 @@
     copyText('TITLE:\n' + (currentProject.seo_title || '') + '\n\nDESCRIPTION:\n' + (currentProject.seo_description || '') + '\n\nTAGS:\n' + (currentProject.seo_tags || ''), 'Full SEO pack copied!');
   });
 
-  // Saved Projects
   $('savedList').addEventListener('click', async function (e) {
     var ld = e.target.closest('[data-sload]');
     if (ld) {
@@ -3016,13 +3010,12 @@
     if (dl) { await idbDelete('projects', dl.getAttribute('data-sdel')); renderSavedProjects(); showToast('Deleted project'); }
   });
 
-  // Transport & Export
   $('playPreviewBtn').addEventListener('click', function () {
-    if (isPlaying) stopPlayback();
+    if (isPlaying) stopPlayback(false);
     else startPlayback(playheadSec >= ((timeline && timeline.totalDur) || 1) - 0.15 ? 0 : playheadSec);
   });
   $('stopPreviewBtn').addEventListener('click', function () {
-    stopPlayback(); playheadSec = 0;
+    stopPlayback(false); playheadSec = 0;
     if ($('timelineRange')) $('timelineRange').value = '0';
     if ($('timeCur')) $('timeCur').textContent = '0:00';
     renderStudioFrame(0.3, false);
@@ -3035,7 +3028,7 @@
   });
   $('timelineRange').addEventListener('change', function () { isScrubbing = false; if (isPlaying) startPlayback(playheadSec); });
   $('renderAudioBtn').addEventListener('click', async function () {
-    stopPlayback(); $('renderAudioBtn').disabled = true; $('exportProgBar').style.display = 'block';
+    stopPlayback(false); $('renderAudioBtn').disabled = true; $('exportProgBar').style.display = 'block';
     try {
       await synthesizeFullAudioTimeline(function (m) { $('exportStatus').textContent = m; }, function (p) { $('exportProgFill').style.width = p.toFixed(0) + '%'; });
       showToast('Gemini TTS audio synced!');
@@ -3050,7 +3043,6 @@
   });
   $('exportThumbBtn').addEventListener('click', exportThumbnailCover);
 
-  // Settings Modal
   $('keyBtn').addEventListener('click', openSettings);
   $('closeSettingsBtn').addEventListener('click', closeSettings);
   $('settingsModal').addEventListener('click', function (e) { if (e.target === $('settingsModal')) closeSettings(); });
